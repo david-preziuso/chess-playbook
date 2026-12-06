@@ -1,30 +1,25 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { openings } from "../data/openings.ts";
-import { cleanPicks } from "../lib/printPicks.ts";
 import { readPrintPicks, writePrintPicks } from "../lib/storage.ts";
 
 const KNOWN_IDS = openings.map((opening) => opening.id);
 
-/** The openings picked for the printed sheet, remembered between visits. */
+/** The openings picked for the printed sheet, remembered between visits. `toggle` and `clear` keep one identity. */
 export function usePrintPicks() {
-  const [picks, setPicks] = useState<Set<string>>(() => new Set(cleanPicks(readPrintPicks(), KNOWN_IDS)));
+  const [picks, setPicks] = useState<ReadonlySet<string>>(() => new Set(readPrintPicks(KNOWN_IDS)));
 
-  const update = useCallback((next: Set<string>) => {
-    setPicks(next);
-    writePrintPicks(KNOWN_IDS.filter((id) => next.has(id)));
-  }, []);
+  useEffect(() => writePrintPicks([...picks]), [picks]);
 
-  const toggle = useCallback(
-    (id: string) => {
-      const next = new Set(picks);
+  const toggle = useCallback((id: string) => {
+    setPicks((current) => {
+      const next = new Set(current);
       if (next.has(id)) next.delete(id);
       else next.add(id);
-      update(next);
-    },
-    [picks, update],
-  );
+      return next;
+    });
+  }, []);
 
-  const clear = useCallback(() => update(new Set()), [update]);
+  const clear = useCallback(() => setPicks(new Set()), []);
 
   return { picks, toggle, clear };
 }

@@ -174,12 +174,30 @@ export function DemoPlayer({
     writeAutoplayNext(on);
   }, []);
 
+  // Shortcuts apply only while at least half the player is on screen (or it holds focus),
+  // so Space, Home and End still scroll the page once the board is out of view.
+  const inView = useRef(true);
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView.current = entry ? entry.intersectionRatio >= 0.5 : true;
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   // Keyboard shortcuts, read through a ref so the listener is attached once.
   const onKeyRef = useRef<(event: KeyboardEvent) => void>(() => undefined);
   useEffect(() => {
     onKeyRef.current = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isTypingTarget(event.target)) return;
+      const focusInside = event.target instanceof Node && Boolean(containerRef.current?.contains(event.target));
+      if (!inView.current && !focusInside && !fullscreen.isFullscreen) return;
       const key = event.key;
       let handled = true;
       if (key === " " || key === "Enter") {
@@ -291,7 +309,7 @@ export function DemoPlayer({
                 playback.play();
               }}
               aria-label={ply >= length ? "Replay from the start" : "Play"}
-              className="grid h-16 w-16 place-items-center rounded-full bg-[#e2b15a]/95 text-3xl text-[#1c1408] shadow-xl shadow-black/50 transition hover:scale-105 hover:bg-[#e8bf70] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @md:h-20 @md:w-20 @md:text-4xl"
+              className="grid h-16 w-16 place-items-center rounded-full bg-player-accent/95 text-3xl text-player-ink shadow-xl shadow-black/50 transition hover:scale-105 hover:bg-player-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @md:h-20 @md:w-20 @md:text-4xl"
             >
               {ply >= length ? <ReplayIcon /> : <PlayIcon className="translate-x-[6%]" />}
             </button>

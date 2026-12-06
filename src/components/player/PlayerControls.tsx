@@ -53,7 +53,7 @@ interface PlayerControlsProps {
 
 const CONTROL_BUTTON = cx(
   "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[1.1rem] text-white/90 transition @md:h-9 @md:w-9 @md:text-[1.25rem]",
-  "hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#e2b15a]",
+  "hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-player-accent",
   "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent",
 );
 
@@ -154,7 +154,7 @@ export function PlayerControls(props: PlayerControlsProps) {
             className={cx(
               "relative",
               props.captionsOn &&
-                "after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-[#e2b15a]",
+                "after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:w-4 after:-translate-x-1/2 after:rounded-full after:bg-player-accent",
             )}
           >
             <CaptionsIcon />

@@ -1,81 +1,54 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
-import { familySectionId } from "../data/categories.ts";
 import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
 import type { FamilyGroups } from "../lib/filterOpenings.ts";
 import { keyPositionLabel, titleCase } from "../lib/notation.ts";
 import type { Opening } from "../types.ts";
+import { FamilySections } from "./FamilySections.tsx";
 import { MiniBoard } from "./MiniBoard.tsx";
 import { MovePairs } from "./MovePairs.tsx";
 
 interface SheetViewProps {
   families: FamilyGroups;
-  /** Openings that will print. Anything else is hidden on paper and dimmed on screen while picks are active. */
+  /** Openings that will print. Anything else is hidden on paper and dimmed on screen. */
   printed: ReadonlySet<string>;
-  picking: boolean;
   picks: ReadonlySet<string>;
+  /** Must keep one identity between renders, so ticking one card re-renders only that card. */
   onTogglePick: (id: string) => void;
 }
 
 /** The compact, printable view of the library: every opening's key position, first moves, two ideas and its main trap. */
-export function SheetView({ families, printed, picking, picks, onTogglePick }: SheetViewProps) {
+export function SheetView({ families, printed, picks, onTogglePick }: SheetViewProps) {
   return (
-    <div className="space-y-6 print:space-y-[3mm]">
-      {families
-        .filter((family) => family.count > 0)
-        .map((family) => {
-          const familyPrints = family.groups.some((group) => group.openings.some((opening) => printed.has(opening.id)));
-          return (
-            <section
-              key={family.id}
-              id={familySectionId(family.id)}
-              className={cx("scroll-mt-32", familyPrints ? undefined : "print:hidden")}
-            >
-              <h2 className="font-serif text-2xl text-ink print:text-[14pt]">{family.title}</h2>
-              {family.groups.map((group) => (
-                <div
-                  key={group.id}
-                  className={cx(
-                    "mt-2 print:mt-[1.5mm]",
-                    group.openings.some((opening) => printed.has(opening.id)) ? undefined : "print:hidden",
-                  )}
-                >
-                  <h3 className="mb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted print:mb-[1.5mm] print:break-after-avoid print:text-[7pt]">
-                    {group.shortTitle}
-                  </h3>
-                  <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 print:grid-cols-2 print:gap-[3mm]">
-                    {group.openings.map((opening) => (
-                      <SheetCard
-                        key={opening.id}
-                        opening={opening}
-                        prints={printed.has(opening.id)}
-                        picked={picks.has(opening.id)}
-                        dimmed={picking && !picks.has(opening.id)}
-                        onTogglePick={() => onTogglePick(opening.id)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </section>
-          );
-        })}
-    </div>
+    <FamilySections
+      families={families}
+      variant="sheet"
+      printed={printed}
+      renderCard={(opening) => (
+        <SheetCard
+          key={opening.id}
+          opening={opening}
+          prints={printed.has(opening.id)}
+          picked={picks.has(opening.id)}
+          onTogglePick={onTogglePick}
+        />
+      )}
+    />
   );
 }
 
-function SheetCard({
+const SheetCard = memo(function SheetCard({
   opening,
   prints,
   picked,
-  dimmed,
   onTogglePick,
 }: {
   opening: Opening;
+  /** False only when other openings are picked: the card is left off the paper and dimmed on screen. */
   prints: boolean;
   picked: boolean;
-  dimmed: boolean;
-  onTogglePick: () => void;
+  onTogglePick: (id: string) => void;
 }) {
   const trap = opening.traps?.[0];
   return (
@@ -86,8 +59,7 @@ function SheetCard({
         "print:rounded-[2mm] print:p-[2.5mm] print:opacity-100",
         difficultyTone[opening.difficulty].edge,
         picked ? "ring-1 ring-brass print:ring-0" : undefined,
-        dimmed ? "opacity-55 hover:opacity-100" : undefined,
-        prints ? undefined : "print:hidden",
+        prints ? undefined : "opacity-55 hover:opacity-100 print:hidden",
       )}
     >
       <header className="flex items-start gap-2">
@@ -107,7 +79,7 @@ function SheetCard({
           <input
             type="checkbox"
             checked={picked}
-            onChange={onTogglePick}
+            onChange={() => onTogglePick(opening.id)}
             className="h-3 w-3 accent-[var(--accent)]"
             aria-label={`Print ${opening.name}`}
           />
@@ -151,4 +123,4 @@ function SheetCard({
       ) : null}
     </article>
   );
-}
+});

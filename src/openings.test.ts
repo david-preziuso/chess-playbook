@@ -144,13 +144,14 @@ describe("card text", () => {
       "Petrov answers 2.Nf3 with 2...Nf6, attacking e4.",
     );
     expect(summaryLead("One sentence only")).toBe("One sentence only");
+    expect(summaryLead("After 5...Nxd5?! 6.Nxf7 the king walks. Then more.")).toBe("After 5...Nxd5?! 6.Nxf7 the king walks.");
   });
 
   it("opens every summary with a sentence short enough for a library card", () => {
     for (const opening of openings) {
       const lead = summaryLead(opening.summary);
       expect(lead.length, opening.id).toBeLessThanOrEqual(140);
-      expect(lead, opening.id).toMatch(/[.!?]$/);
+      expect(lead, opening.id).toMatch(/\.$/);
       expect(lead.length, opening.id).toBeLessThan(opening.summary.length);
     }
   });

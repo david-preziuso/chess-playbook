@@ -134,7 +134,7 @@ export function Timeline({ moves, ply, fraction, chapters, orientation, onSeek, 
         onKeyDown={onKeyDown}
         className={cx(
           "group/timeline relative flex h-5 cursor-pointer touch-none select-none items-center rounded-sm pointer-coarse:h-7",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b15a]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-player-accent",
         )}
         data-dragging={dragging || undefined}
       >
@@ -148,7 +148,7 @@ export function Timeline({ moves, ply, fraction, chapters, orientation, onSeek, 
           {hover && !dragging ? (
             <div className="absolute inset-y-0 left-0 rounded-full bg-white/30" style={{ width: hoverFill }} />
           ) : null}
-          <div className="absolute inset-y-0 left-0 rounded-full bg-[#e2b15a]" style={{ width: fill }} />
+          <div className="absolute inset-y-0 left-0 rounded-full bg-player-accent" style={{ width: fill }} />
           {Array.from({ length: Math.max(0, length - 1) }, (_, index) => (
             <span
               key={index}
@@ -161,14 +161,14 @@ export function Timeline({ moves, ply, fraction, chapters, orientation, onSeek, 
             <span
               key={chapter.ply}
               title={chapter.label}
-              className="absolute top-1/2 h-[calc(100%+6px)] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f3d27a] shadow-[0_0_0_1px_rgba(0,0,0,0.55)]"
+              className="absolute top-1/2 h-[calc(100%+6px)] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-player-marker shadow-[0_0_0_1px_rgba(0,0,0,0.55)]"
               style={{ left: `${Math.min(100, (chapter.ply / Math.max(1, length)) * 100)}%` }}
               aria-hidden="true"
             />
           ))}
           <span
             className={cx(
-              "absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e2b15a] shadow-md shadow-black/50 transition-transform duration-150",
+              "absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-player-accent shadow-md shadow-black/50 transition-transform duration-150",
               "scale-0 group-hover/timeline:scale-100 group-focus-visible/timeline:scale-100 group-data-dragging/timeline:scale-100",
               "pointer-coarse:h-6 pointer-coarse:w-6 pointer-coarse:scale-100",
             )}

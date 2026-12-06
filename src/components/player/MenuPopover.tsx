@@ -107,7 +107,7 @@ export function MenuPopover({
           aria-label={title}
           onKeyDown={onMenuKey}
           className={cx(
-            "player-pop absolute bottom-full z-40 mb-3 max-h-[min(18rem,60cqh)] w-max min-w-44 max-w-[min(18rem,calc(100cqw-1.5rem))] overflow-auto rounded-xl border border-white/10 bg-[#15130f]/95 p-1.5 text-left shadow-2xl shadow-black/60 backdrop-blur",
+            "player-pop absolute bottom-full z-40 mb-3 max-h-[min(18rem,60cqh)] w-max min-w-44 max-w-[min(18rem,calc(100cqw-1.5rem))] overflow-auto rounded-xl border border-white/10 bg-player-surface/95 p-1.5 text-left shadow-2xl shadow-black/60 backdrop-blur",
             align === "right" ? "right-0" : "left-0",
           )}
         >
@@ -128,7 +128,7 @@ export function MenuPopover({
               className={cx(
                 "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm outline-none",
                 "hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none",
-                item.selected ? "text-[#e2b15a]" : "text-white/90",
+                item.selected ? "text-player-accent" : "text-white/90",
               )}
             >
               <span className="w-3.5 shrink-0 text-center" aria-hidden="true">

@@ -34,7 +34,7 @@ export function ShortcutsOverlay({ onClose }: { onClose: () => void }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-full w-full max-w-sm overflow-auto rounded-2xl border border-white/10 bg-[#15130f] p-4 text-white shadow-2xl">
+      <div className="max-h-full w-full max-w-sm overflow-auto rounded-2xl border border-white/10 bg-player-surface p-4 text-white shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <h2 id="player-shortcuts-title" className="font-serif text-xl">
             Keyboard shortcuts
@@ -44,7 +44,7 @@ export function ShortcutsOverlay({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-lg text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#e2b15a]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-lg text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-player-accent"
           >
             <CloseIcon />
           </button>

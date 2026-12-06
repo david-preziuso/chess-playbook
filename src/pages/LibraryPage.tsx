@@ -1,35 +1,36 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { DifficultyLegend } from "../components/DifficultyLegend.tsx";
 import { Filters } from "../components/Filters.tsx";
+import { FamilySections } from "../components/FamilySections.tsx";
 import { OpeningCard } from "../components/OpeningCard.tsx";
+import { CardsIcon, PrintIcon, SheetIcon } from "../components/player/icons.tsx";
 import { SheetView } from "../components/SheetView.tsx";
 import { familySectionId } from "../data/categories.ts";
-import { getOpening } from "../data/openings.ts";
+import { getOpening, openings } from "../data/openings.ts";
 import { usePracticeScores } from "../hooks/useScores.ts";
 import { usePrintPicks } from "../hooks/usePrintPicks.ts";
 import { useReducedMotion } from "../hooks/useReducedMotion.ts";
 import { useVisibleOpenings } from "../hooks/useVisibleOpenings.ts";
 import { cx } from "../lib/cx.ts";
 import type { FamilyGroups } from "../lib/filterOpenings.ts";
-import { printedIds } from "../lib/printPicks.ts";
-import { bestForOpening, readLastOpening } from "../lib/storage.ts";
+import { printSelection } from "../lib/printPicks.ts";
+import { bestForOpening, readLastOpening, type ScoreMap } from "../lib/storage.ts";
 
 type View = "cards" | "sheet";
 
 export function LibraryPage() {
   const [params, setParams] = useSearchParams();
   const view: View = params.get("view") === "sheet" ? "sheet" : "cards";
-  const { filters, patch, reset, active, visible, families, total } = useVisibleOpenings();
+  const { filters, patch, reset, active, visible, families } = useVisibleOpenings();
   const scores = usePracticeScores();
   const { picks, toggle, clear } = usePrintPicks();
   const reducedMotion = useReducedMotion();
-  const last = getOpening(readLastOpening() ?? "");
+  const [last] = useState(() => getOpening(readLastOpening() ?? ""));
 
   const visibleIds = useMemo(() => visible.map((opening) => opening.id), [visible]);
-  const printed = useMemo(() => printedIds(visibleIds, picks), [visibleIds, picks]);
-  const pickedHere = visibleIds.filter((id) => picks.has(id)).length;
-  const hiddenPicks = picks.size - pickedHere;
+  const { printed, pickedCount } = useMemo(() => printSelection(visibleIds, picks), [visibleIds, picks]);
+  const hiddenPicks = picks.size - pickedCount;
 
   useEffect(() => {
     document.title = view === "sheet" ? "Sheet view · Chess Openings Cheat Sheet" : "Chess Openings Cheat Sheet";
@@ -65,13 +66,13 @@ export function LibraryPage() {
           onChange={patch}
           onReset={reset}
           active={active}
-          countLabel={`${visible.length} of ${total}`}
+          countLabel={`${visible.length} of ${openings.length}`}
         />
       </div>
 
       <nav
         aria-label="Library view and sections"
-        className="no-print sticky top-[61px] z-20 -mx-4 mt-3 flex items-center gap-1.5 overflow-x-auto border-y border-line bg-canvas/90 px-4 py-2 backdrop-blur-md"
+        className="no-print sticky top-[61px] z-20 -mx-4 mt-3 flex flex-wrap items-center gap-1.5 gap-y-2 border-y border-line bg-canvas/90 px-4 py-2 backdrop-blur-md"
       >
         <ViewToggle view={view} onChange={setView} />
         <span className="mx-1 h-5 w-px shrink-0 bg-line" aria-hidden="true" />
@@ -81,7 +82,7 @@ export function LibraryPage() {
             <>
               {picks.size > 0 ? (
                 <span className="whitespace-nowrap text-xs text-muted">
-                  {pickedHere} picked
+                  {pickedCount} picked
                   {hiddenPicks > 0 ? ` (+${hiddenPicks} hidden by filters)` : ""}
                   {" · "}
                   <button type="button" onClick={clear} className="font-medium text-brass hover:underline">
@@ -99,8 +100,8 @@ export function LibraryPage() {
                 disabled={printed.size === 0}
                 className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brass px-3.5 py-1.5 text-sm font-medium text-on-brass disabled:opacity-50"
               >
-                <PrintIcon />
-                {pickedHere > 0 ? `Print ${pickedHere} picked` : `Print all ${printed.size}`}
+                <PrintIcon className="h-3.5 w-3.5" />
+                {pickedCount > 0 ? `Print ${pickedCount} picked` : `Print all ${printed.size}`}
               </button>
             </>
           ) : last ? (
@@ -115,13 +116,14 @@ export function LibraryPage() {
         </div>
       </nav>
 
-      <DifficultyLegend className="mt-3 print:hidden" />
       {view === "sheet" ? (
-        <header className="mb-[2mm] hidden items-baseline justify-between print:flex">
+        <header className="mb-[1mm] hidden items-baseline justify-between print:flex">
           <p className="font-serif text-[16pt]">Chess Openings Cheat Sheet</p>
-          <p className="text-[7pt] text-muted">Boards show each opening's key position. Card edge shows difficulty.</p>
+          <p className="text-[7pt] text-muted">Boards show each opening's key position.</p>
         </header>
       ) : null}
+      {/* On the printed sheet this is the key to the colored card edges. */}
+      <DifficultyLegend className={cx("mt-3", view === "sheet" ? "print:mt-0 print:mb-[2mm]" : "print:hidden")} />
 
       <div className="mt-4 print:mt-[2mm]">
         {visible.length === 0 ? (
@@ -130,51 +132,24 @@ export function LibraryPage() {
             whole library.
           </p>
         ) : view === "sheet" ? (
-          <SheetView
-            families={families}
-            printed={printed}
-            picking={pickedHere > 0}
-            picks={picks}
-            onTogglePick={toggle}
-          />
+          <SheetView families={families} printed={printed} picks={picks} onTogglePick={toggle} />
         ) : (
-          <CardsView families={families} scoreFor={(id) => bestForOpening(scores, id)} />
+          <CardsView families={families} scores={scores} />
         )}
       </div>
     </div>
   );
 }
 
-function CardsView({
-  families,
-  scoreFor,
-}: {
-  families: FamilyGroups;
-  scoreFor: (id: string) => { correct: number; total: number } | null;
-}) {
+function CardsView({ families, scores }: { families: FamilyGroups; scores: ScoreMap }) {
   return (
-    <div className="space-y-8">
-      {families
-        .filter((family) => family.count > 0)
-        .map((family) => (
-          <section key={family.id} id={familySectionId(family.id)} className="scroll-mt-32">
-            <h2 className="font-serif text-2xl text-ink">{family.title}</h2>
-            {family.groups.map((group) => (
-              <div key={group.id} className="mt-3">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <h3 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{group.shortTitle}</h3>
-                  <p className="text-xs text-muted">{group.blurb}</p>
-                </div>
-                <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.openings.map((opening) => (
-                    <OpeningCard key={opening.id} opening={opening} score={scoreFor(opening.id)} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </section>
-        ))}
-    </div>
+    <FamilySections
+      families={families}
+      variant="cards"
+      renderCard={(opening) => (
+        <OpeningCard key={opening.id} opening={opening} score={bestForOpening(scores, opening.id)} />
+      )}
+    />
   );
 }
 
@@ -196,7 +171,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (view: View) => 
             view === option.id ? "bg-brass text-on-brass" : "text-ink hover:bg-panel-2",
           )}
         >
-          {option.id === "cards" ? <CardsIcon /> : <SheetIcon />}
+          {option.id === "cards" ? <CardsIcon className="h-3.5 w-3.5" /> : <SheetIcon className="h-3.5 w-3.5" />}
           {option.label}
         </button>
       ))}
@@ -228,39 +203,5 @@ function JumpLinks({ families, onJump }: { families: FamilyGroups; onJump: (id: 
         </a>
       ))}
     </>
-  );
-}
-
-function CardsIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-      <rect x="2" y="2.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="9" y="2.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="2" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="9" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.3" />
-    </svg>
-  );
-}
-
-function SheetIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-      <path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-      <path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function PrintIcon() {
-  return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-      <path
-        d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2M4.5 9.5h7v4h-7z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

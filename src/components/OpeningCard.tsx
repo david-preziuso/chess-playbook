@@ -6,6 +6,7 @@ import { MovePairs } from "./MovePairs.tsx";
 import { UsageStat } from "./UsageStat.tsx";
 import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
+import type { BestScore } from "../lib/storage.ts";
 import { formatApproxShare, usageOf } from "../lib/usage.ts";
 import { keyPositionLabel, titleCase } from "../lib/notation.ts";
 import { summaryLead } from "../lib/summaryLead.ts";
@@ -13,7 +14,7 @@ import type { Opening } from "../types.ts";
 
 interface OpeningCardProps {
   opening: Opening;
-  score?: { correct: number; total: number } | null;
+  score?: BestScore | null;
   active?: boolean;
   layout?: "grid" | "row";
   onNavigate?: () => void;

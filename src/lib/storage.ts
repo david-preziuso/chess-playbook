@@ -1,3 +1,5 @@
+import { cleanPicks } from "./printPicks.ts";
+
 export interface PracticeScore {
   correct: number;
   total: number;
@@ -97,11 +99,11 @@ export function writeAutoplayNext(on: boolean): void {
   localStorage.setItem(AUTOPLAY_NEXT_KEY, on ? "on" : "off");
 }
 
-/** Opening ids picked for printing, unvalidated: pass them through cleanPicks. */
-export function readPrintPicks(): unknown {
+/** Opening ids picked for printing: only ids in `knownIds`, in their order, without duplicates. */
+export function readPrintPicks(knownIds: readonly string[]): string[] {
   if (!canStore()) return [];
   try {
-    return JSON.parse(localStorage.getItem(PRINT_PICKS_KEY) ?? "[]");
+    return cleanPicks(JSON.parse(localStorage.getItem(PRINT_PICKS_KEY) ?? "[]"), knownIds);
   } catch {
     return [];
   }
@@ -180,10 +182,12 @@ export function recordScore(key: string, correct: number, total: number): Practi
   return next;
 }
 
-export function bestForOpening(
-  scores: ScoreMap,
-  id: string,
-): { correct: number; total: number } | null {
+export interface BestScore {
+  correct: number;
+  total: number;
+}
+
+export function bestForOpening(scores: ScoreMap, id: string): BestScore | null {
   const prefix = `${id}::`;
   let best: { correct: number; total: number; ratio: number } | null = null;
   for (const [key, score] of Object.entries(scores)) {

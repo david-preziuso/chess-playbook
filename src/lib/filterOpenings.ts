@@ -48,8 +48,9 @@ export function groupOpenings(list: readonly Opening[]) {
   })).filter((group) => group.openings.length > 0);
 }
 
-export function groupFamilies(list: readonly Opening[]) {
-  const groups = groupOpenings(list);
+export type OpeningGroups = ReturnType<typeof groupOpenings>;
+
+export function groupFamilies(groups: OpeningGroups) {
   return FAMILIES.map((family) => {
     const inFamily = groups.filter((group) => CATEGORY_FAMILY[group.id] === family.id);
     return {

@@ -162,3 +162,31 @@ export function FasterIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function CardsIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.3} {...props}>
+      <rect x="2" y="2.5" width="5" height="5" rx="1" />
+      <rect x="9" y="2.5" width="5" height="5" rx="1" />
+      <rect x="2" y="9.5" width="5" height="5" rx="1" />
+      <rect x="9" y="9.5" width="5" height="5" rx="1" />
+    </Icon>
+  );
+}
+
+export function SheetIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M3.5 1.5h6l3 3v10h-9z" />
+      <path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" />
+    </Icon>
+  );
+}
+
+export function PrintIcon(props: IconProps) {
+  return (
+    <Icon viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinejoin="round" {...props}>
+      <path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2M4.5 9.5h7v4h-7z" />
+    </Icon>
+  );
+}

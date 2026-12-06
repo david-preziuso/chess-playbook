@@ -31,10 +31,19 @@ export function EndScreen({
 }: EndScreenProps) {
   const [cancelled, setCancelled] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(NEXT_COUNTDOWN_MS / 1000);
-  const counting = Boolean(nextName) && autoplayNext && !cancelled;
+  // The countdown only runs while the tab is in view, and starts over when it comes back.
+  const [hidden, setHidden] = useState(() => typeof document !== "undefined" && document.hidden);
+  const counting = Boolean(nextName) && autoplayNext && !cancelled && !hidden;
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
 
   useEffect(() => {
     if (!counting) return;
+    setSecondsLeft(NEXT_COUNTDOWN_MS / 1000);
     const started = Date.now();
     const timer = window.setTimeout(onNext, NEXT_COUNTDOWN_MS);
     const ticker = window.setInterval(() => {
@@ -54,7 +63,7 @@ export function EndScreen({
   return (
     <div className="player-fade absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/70 px-4 pb-20 text-center backdrop-blur-[1.5px]">
       <div aria-live="polite">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-[#e2b15a]">Line complete</p>
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-player-accent">Line complete</p>
         <p className="mt-1 font-serif text-xl leading-tight text-white @md:text-2xl">{lineName}</p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
@@ -78,19 +87,19 @@ export function EndScreen({
           <button
             type="button"
             onClick={onNext}
-            className="group inline-flex items-center gap-3 rounded-full bg-[#e2b15a] py-1.5 pl-1.5 pr-4 text-left text-sm font-semibold text-[#1c1408] shadow-lg shadow-black/40 hover:brightness-110"
+            className="group inline-flex items-center gap-3 rounded-full bg-player-accent py-1.5 pl-1.5 pr-4 text-left text-sm font-semibold text-player-ink shadow-lg shadow-black/40 hover:brightness-110"
           >
-            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1c1408]/15">
+            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-player-ink/15">
               {counting ? (
                 <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-                  <circle cx="24" cy="24" r={RING_RADIUS} fill="none" stroke="rgba(28,20,8,0.2)" strokeWidth="3" />
+                  <circle cx="24" cy="24" r={RING_RADIUS} fill="none" stroke="currentColor" strokeOpacity={0.2} strokeWidth="3" />
                   <circle
                     className="countdown-ring"
                     cx="24"
                     cy="24"
                     r={RING_RADIUS}
                     fill="none"
-                    stroke="#1c1408"
+                    stroke="currentColor"
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeDasharray={RING_LENGTH}
@@ -121,7 +130,7 @@ export function EndScreen({
                 type="checkbox"
                 checked={autoplayNext}
                 onChange={(event) => onAutoplayNextChange(event.target.checked)}
-                className="accent-[#e2b15a]"
+                className="accent-player-accent"
               />
               Autoplay next opening
             </label>

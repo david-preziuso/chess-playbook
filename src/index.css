@@ -6,6 +6,12 @@
   --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
   --font-serif: "Fraunces", "Iowan Old Style", Palatino, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* The demo player's overlay sits on a dark scrim in both themes, so its colors are fixed. */
+  --color-player-accent: #e2b15a;
+  --color-player-accent-hover: #e8bf70;
+  --color-player-marker: #f3d27a;
+  --color-player-ink: #1c1408;
+  --color-player-surface: #15130f;
   --color-canvas: var(--bg);
   --color-panel: var(--surface);
   --color-panel-2: var(--surface-2);

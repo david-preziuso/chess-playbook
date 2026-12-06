@@ -22,11 +22,11 @@ export function TimelinePreview({ moves, ply, orientation, chapter, left }: Time
       style={{ left }}
       aria-hidden="true"
     >
-      <div className="overflow-hidden rounded-lg border border-white/15 bg-[#15130f] shadow-2xl shadow-black/60">
+      <div className="overflow-hidden rounded-lg border border-white/15 bg-player-surface shadow-2xl shadow-black/60">
         <MiniBoard moves={moves} ply={ply} orientation={orientation} label="" className="rounded-none ring-0" />
         <div className="space-y-0.5 px-2 py-1.5 text-center">
           {chapter ? (
-            <p className="truncate text-[0.7rem] font-medium leading-tight text-[#e2b15a]">{chapter}</p>
+            <p className="truncate text-[0.7rem] font-medium leading-tight text-player-accent">{chapter}</p>
           ) : null}
           <p className="font-mono text-xs font-medium text-white">
             {ply === 0 || !san ? (

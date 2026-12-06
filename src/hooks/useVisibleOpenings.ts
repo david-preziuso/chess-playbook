@@ -9,6 +9,6 @@ export function useVisibleOpenings() {
   const { filters } = filterState;
   const visible = useMemo(() => openings.filter((opening) => matchesOpening(opening, filters)), [filters]);
   const groups = useMemo(() => groupOpenings(visible), [visible]);
-  const families = useMemo(() => groupFamilies(visible), [visible]);
-  return { ...filterState, visible, groups, families, total: openings.length };
+  const families = useMemo(() => groupFamilies(groups), [groups]);
+  return { ...filterState, visible, groups, families };
 }
