@@ -1,4 +1,4 @@
-import { CATEGORIES } from "../data/categories.ts";
+import { CATEGORIES, CATEGORY_FAMILY, FAMILIES } from "../data/categories.ts";
 import type { Difficulty, Opening, Side, Style } from "../types.ts";
 
 export interface OpeningFilters {
@@ -46,4 +46,22 @@ export function groupOpenings(list: readonly Opening[]) {
     ...category,
     openings: list.filter((opening) => opening.category === category.id),
   })).filter((group) => group.openings.length > 0);
+}
+
+export function groupFamilies(list: readonly Opening[]) {
+  const groups = groupOpenings(list);
+  return FAMILIES.map((family) => {
+    const inFamily = groups.filter((group) => CATEGORY_FAMILY[group.id] === family.id);
+    return {
+      ...family,
+      groups: inFamily,
+      count: inFamily.reduce((total, group) => total + group.openings.length, 0),
+    };
+  });
+}
+
+export type FamilyGroups = ReturnType<typeof groupFamilies>;
+
+export function activeFilterCount(filters: OpeningFilters): number {
+  return [filters.side, filters.style, filters.difficulty].filter((value) => value !== "all").length;
 }

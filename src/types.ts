@@ -37,6 +37,8 @@ export interface Opening {
   style: Style;
   difficulty: Difficulty;
   moves: string[];
+  /** Ply count of the main line that reaches the opening's defining position (shown on mini boards). */
+  keyPositionPly: number;
   summary: string;
   keyIdeas: string[];
   traps?: Trap[];

@@ -1,10 +1,35 @@
 import type { CategoryId } from "../types.ts";
 
+export type FamilyId = "e4" | "d4" | "flank";
+
+export interface Family {
+  id: FamilyId;
+  title: string;
+}
+
+export const FAMILIES: readonly Family[] = [
+  { id: "e4", title: "1.e4" },
+  { id: "d4", title: "1.d4" },
+  { id: "flank", title: "Flank" },
+];
+
+export function familySectionId(family: FamilyId): string {
+  return `sheet-${family}`;
+}
+
 export interface Category {
   id: CategoryId;
   title: string;
   blurb: string;
 }
+
+export const CATEGORY_FAMILY: Record<CategoryId, FamilyId> = {
+  open: "e4",
+  "semi-open": "e4",
+  closed: "d4",
+  indian: "d4",
+  flank: "flank",
+};
 
 export const CATEGORIES: readonly Category[] = [
   {

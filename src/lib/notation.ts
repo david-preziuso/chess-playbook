@@ -1,4 +1,8 @@
-import type { Side } from "../types.ts";
+import type { Opening, Side } from "../types.ts";
+
+export function keyPositionLabel(opening: Opening): string {
+  return `${opening.name}, key position after ${formatPly(opening.moves, opening.keyPositionPly - 1)}`;
+}
 
 export function formatMoves(moves: readonly string[]): string {
   const parts: string[] = [];
@@ -9,6 +13,29 @@ export function formatMoves(moves: readonly string[]): string {
     parts.push(black ? `${number}. ${white} ${black}` : `${number}. ${white}`);
   }
   return parts.join(" ");
+}
+
+export interface MovePair {
+  number: number;
+  white: string;
+  black?: string;
+}
+
+export function movePairs(moves: readonly string[]): MovePair[] {
+  const pairs: MovePair[] = [];
+  for (let index = 0; index < moves.length; index += 2) {
+    const white = moves[index] ?? "";
+    const black = moves[index + 1];
+    pairs.push(black ? { number: index / 2 + 1, white, black } : { number: index / 2 + 1, white });
+  }
+  return pairs;
+}
+
+/** Whole move pairs only, so a line is never cut between White's move and Black's reply. */
+export function limitMovePairs(moves: readonly string[], limit: number): { shown: MovePair[]; hidden: number } {
+  const pairs = movePairs(moves);
+  const shown = pairs.slice(0, Math.max(0, limit));
+  return { shown, hidden: pairs.length - shown.length };
 }
 
 export function formatPly(moves: readonly string[], index: number): string {

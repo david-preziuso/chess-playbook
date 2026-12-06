@@ -1,11 +1,13 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { categoryById } from "../data/categories.ts";
 import { DifficultyMark } from "./DifficultyMark.tsx";
+import { MiniBoard } from "./MiniBoard.tsx";
+import { MovePairs } from "./MovePairs.tsx";
 import { UsageStat } from "./UsageStat.tsx";
 import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
-import { formatShare, usageOf } from "../lib/usage.ts";
-import { formatMoves, titleCase } from "../lib/notation.ts";
+import { formatApproxShare, usageOf } from "../lib/usage.ts";
+import { keyPositionLabel, titleCase } from "../lib/notation.ts";
 import type { Opening } from "../types.ts";
 
 interface OpeningCardProps {
@@ -23,7 +25,8 @@ export function OpeningCard({
   layout = "grid",
   onNavigate,
 }: OpeningCardProps) {
-  const category = categoryById(opening.category);
+  const [hovered, setHovered] = useState(false);
+
   if (layout === "row") {
     return (
       <Link
@@ -44,7 +47,9 @@ export function OpeningCard({
           {titleCase(opening.side)}
           <span className={cx("h-2 w-2 rounded-full", difficultyTone[opening.difficulty].dot)} aria-hidden="true" />
           <span className={difficultyTone[opening.difficulty].text}>{titleCase(opening.difficulty)}</span>
-          <span className="ml-auto font-mono text-ink">{formatShare(usageOf(opening.id))}</span>
+          <span className="ml-auto font-mono text-ink" title="Approximate share of master games">
+            {formatApproxShare(usageOf(opening.id))}
+          </span>
           {score ? <span className="font-mono text-good">{score.correct}/{score.total}</span> : null}
         </span>
       </Link>
@@ -52,41 +57,62 @@ export function OpeningCard({
   }
 
   return (
-    <Link
-      to={`/opening/${opening.id}`}
+    <article
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
       className={cx(
-        "group flex h-full flex-col rounded-2xl border border-line border-l-4 bg-panel p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-y-brass hover:border-r-brass",
+        "group relative flex h-full flex-col rounded-2xl border border-line border-l-4 bg-panel p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-y-brass hover:border-r-brass",
         difficultyTone[opening.difficulty].edge,
       )}
     >
-      <span className="flex items-center justify-between gap-2">
-        <span className="font-mono text-xs tracking-wide text-brass">{opening.eco}</span>
-        <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-          <SideDot side={opening.side} />
-          {titleCase(opening.side)}
-        </span>
-      </span>
-      <span className="mt-2 font-serif text-2xl leading-tight text-ink group-hover:text-brass">
-        {opening.name}
-      </span>
-      <span className="mt-1 text-xs uppercase tracking-[0.14em] text-muted">{category.title}</span>
-      <span className="mt-3 line-clamp-2 font-mono text-xs leading-relaxed text-ink/80">
-        {formatMoves(opening.moves)}
-      </span>
-      <span className="mt-3 line-clamp-2 text-sm leading-snug text-muted">{opening.keyIdeas[0]}</span>
-      <span className="mt-4 block">
+      <div className="flex gap-3">
+        <MiniBoard
+          moves={opening.moves}
+          ply={opening.keyPositionPly}
+          orientation={opening.side}
+          playing={hovered}
+          label={keyPositionLabel(opening)}
+          className="w-[108px] shrink-0"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-mono tracking-wide text-brass">{opening.eco}</span>
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <SideDot side={opening.side} />
+              {titleCase(opening.side)}
+            </span>
+          </div>
+          <h3 className="mt-1 font-serif text-xl leading-tight text-ink group-hover:text-brass">
+            <Link
+              to={`/opening/${opening.id}`}
+              className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-brass"
+            >
+              {opening.name}
+            </Link>
+          </h3>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
+            <span className="rounded-full border border-line px-2 py-0.5">{titleCase(opening.style)}</span>
+            <DifficultyMark difficulty={opening.difficulty} />
+          </div>
+        </div>
+      </div>
+      <MovePairs
+        moves={opening.moves}
+        limit={Math.ceil(opening.keyPositionPly / 2)}
+        className="mt-2.5 text-[11px] text-ink/85"
+      />
+      <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-muted">{opening.keyIdeas[0]}</p>
+      <div className="mt-auto pt-3">
         <UsageStat openingId={opening.id} />
-      </span>
-      <span className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted">
-        <Chip>{titleCase(opening.style)}</Chip>
-        <DifficultyMark difficulty={opening.difficulty} />
         {score ? (
-          <span className="ml-auto font-mono text-good">
-            Best {score.correct}/{score.total}
-          </span>
+          <p className="mt-1.5 text-right font-mono text-[11px] text-good">
+            Best practice {score.correct}/{score.total}
+          </p>
         ) : null}
-      </span>
-    </Link>
+      </div>
+    </article>
   );
 }
 
@@ -100,8 +126,4 @@ function SideDot({ side }: { side: Opening["side"] }) {
       aria-hidden="true"
     />
   );
-}
-
-function Chip({ children }: { children: string }) {
-  return <span className="rounded-full border border-line px-2 py-0.5">{children}</span>;
 }

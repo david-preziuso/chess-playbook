@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "./data/categories.ts";
 import { openings } from "./data/openings.ts";
 import { MASTER_GAMES, openingUsage } from "./data/usage.ts";
-import { validateOpenings } from "./lib/line.ts";
+import { keyPositionInRange, validateOpenings } from "./lib/line.ts";
+import { limitMovePairs } from "./lib/notation.ts";
 
 const REQUIRED_NAMES = [
   "Italian Game",
@@ -63,6 +64,33 @@ describe("opening book", () => {
 
   it("plays every main line and variation with only legal moves", () => {
     expect(validateOpenings(openings)).toEqual([]);
+  });
+
+  it("puts every keyPositionPly inside its main line", () => {
+    for (const opening of openings) {
+      expect(Number.isInteger(opening.keyPositionPly), opening.id).toBe(true);
+      expect(opening.keyPositionPly, opening.id).toBeGreaterThanOrEqual(1);
+      expect(opening.keyPositionPly, opening.id).toBeLessThanOrEqual(opening.moves.length);
+      expect(keyPositionInRange(opening), opening.id).toBe(true);
+    }
+  });
+
+  it("writes castling with the letter O", () => {
+    for (const opening of openings) {
+      const lines = [opening.moves, ...opening.variations.map((variation) => variation.moves)];
+      for (const move of lines.flat()) {
+        expect(move, opening.id).not.toMatch(/0-0/);
+      }
+    }
+  });
+
+  it("only shortens move lists between full move pairs", () => {
+    const { shown, hidden } = limitMovePairs(["e4", "e5", "Nf3", "Nc6", "Bc4"], 2);
+    expect(shown).toEqual([
+      { number: 1, white: "e4", black: "e5" },
+      { number: 2, white: "Nf3", black: "Nc6" },
+    ]);
+    expect(hidden).toBe(1);
   });
 
   it("has master-game usage for every opening", () => {

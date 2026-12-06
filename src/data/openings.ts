@@ -27,6 +27,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "beginner",
     moves: san("e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a6 O-O d6 Re1 Ba7 h3 O-O Nbd2"),
+    keyPositionPly: 8,
     summary:
       "The Italian is the friendliest way into open games. White puts the bishop on c4, aims at f7, and only then decides whether to keep the position quiet or blow the center open. The main line here is the Giuoco Pianissimo: small moves, a safe king, and a prepared d4.",
     keyIdeas: [
@@ -91,6 +92,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7"),
+    keyPositionPly: 10,
     summary:
       "The Ruy Lopez is the great positional opening of 1.e4. White's bishop on b5 puts indirect pressure on the knight that defends e5, and the Closed line that follows is a full strategic battle. White prepares d4 with c3, Re1, and h3; Black expands with ...b5, ...Na5, and ...c5.",
     keyIdeas: [
@@ -152,6 +154,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3"),
+    keyPositionPly: 8,
     summary:
       "The Scotch opens the center on move three. White trades on d4, then usually damages Black's queenside with Nxc6 in the Mieses variation. Black's queen comes to e7, pinning the advanced e-pawn, and the resulting position is open, concrete, and rich in small tactics.",
     keyIdeas: [
@@ -214,6 +217,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5"),
+    keyPositionPly: 6,
     summary:
       "The King's Gambit offers the f-pawn for a half-open f-file and a faster attack. In the Kieseritzky line Black holds the pawn with ...g5 and ...g4, and White plants a knight on e5. It is sharp, old, and still perfectly playable if both sides know why the king on e1 needs air.",
     keyIdeas: [
@@ -276,6 +280,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "intermediate",
     moves: san("e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bc5 d4 Bb4 Bd2"),
+    keyPositionPly: 6,
     summary:
       "The Vienna develops the queen's knight before choosing a plan. The gambit with 3.f4 is a cousin of the King's Gambit, with the knight already on c3 so that ...Qh4+ is less frightening. Black accepts, plants a knight on e4, and pins c3 with ...Bb4.",
     keyIdeas: [
@@ -322,6 +327,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6"),
+    keyPositionPly: 8,
     summary:
       "Petrov's Defense answers 2.Nf3 with 2...Nf6, attacking e4 instead of defending e5. The position stays symmetrical for a move, then Black kicks the knight with ...d6 and only then captures on e4. The result is a solid, classical center with few early tactics and a lot of maneuvering.",
     keyIdeas: [
@@ -378,6 +384,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7"),
+    keyPositionPly: 10,
     summary:
       "The Najdorf is the great fighting defense against 1.e4. Black plays ...a6 to control b5, then ...e5 to kick the d4-knight, accepting a hole on d5 in return for space and the half-open c-file. In the English Attack both sides castle on opposite wings and pawn-storm the enemy king.",
     keyIdeas: [
@@ -439,6 +446,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5"),
+    keyPositionPly: 10,
     summary:
       "The Dragon puts the dark-squared bishop on g7, where it stares down the long diagonal. White's sharpest answer is the Yugoslav Attack: Be3, f3, Qd2, Bc4, and queenside castling, then a pawn storm with h4–h5. Black's counterplay is a rook on the c-file and a knight on e5, often with a sacrifice on c3.",
     keyIdeas: [
@@ -499,6 +507,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "intermediate",
     moves: san("e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5"),
+    keyPositionPly: 6,
     summary:
       "The French challenges e4 with ...d5 after 1...e6. White usually pushes e5, and the pawn chain e5–d4 against d5 and c5 defines the opening. Black accepts a restricted light-squared bishop in return for a solid center and a clear plan against d4.",
     keyIdeas: [
@@ -561,6 +570,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "beginner",
     moves: san("e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O"),
+    keyPositionPly: 8,
     summary:
       "The Caro-Kann supports ...d5 with ...c6, so the light-squared bishop is not locked in the way it is in the French. In the classical line Black develops that bishop to f5, meets h4–h5 with a small retreat, and reaches a solid position with no structural weaknesses. It is one of the soundest defenses to 1.e4.",
     keyIdeas: [
@@ -623,6 +633,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "intermediate",
     moves: san("e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7"),
+    keyPositionPly: 6,
     summary:
       "The Pirc lets White build a classical center and then counterattacks it with a kingside fianchetto. Black does not occupy the center with pawns on move one. The plan is to castle, play ...c6 or ...e5, and chip at d4 once the pieces are out. It is flexible, a little passive if you delay the breaks, and very sound.",
     keyIdeas: [
@@ -679,6 +690,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "beginner",
     moves: san("e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 c6 Bd2 e6 Qe2 Bb4"),
+    keyPositionPly: 6,
     summary:
       "The Scandinavian challenges e4 on the first move. Black recaptures on d5 with the queen, loses a tempo to Nc3, and then develops quickly around that queen on a5. It is direct, easy to learn, and gives Black active pieces if the queen is not left wandering in the center.",
     keyIdeas: [
@@ -731,6 +743,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6"),
+    keyPositionPly: 6,
     summary:
       "Alekhine's Defense invites White's pawns forward with 1...Nf6 and then attacks the overextended center. It is a hypermodern opening with a concrete sting: if White pushes too many pawns without developing, they become targets; if Black never undermines them, the space advantage just rolls forward.",
     keyIdeas: [
@@ -784,6 +797,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Qe2 b5 Bb3 Bb7 Rd1 Nbd7"),
+    keyPositionPly: 6,
     summary:
       "The Queen's Gambit offers the c-pawn, and in the Accepted Black actually takes it. The pawn is a loan: Black gives it back with ...c5 and ...a6, and in return the pieces come out freely, including the light-squared bishop to b7. White recaptures, castles, and uses the half-open c-file and a central pawn majority.",
     keyIdeas: [
@@ -832,6 +846,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7"),
+    keyPositionPly: 8,
     summary:
       "The Queen's Gambit Declined is the classical answer to 1.d4. Black holds d5 with ...e6, develops solidly, and looks for the right moment to capture on c4 and play ...Nd5 or ...e5. White pins the f6-knight with Bg5 and puts a rook on the c-file. It is the blueprint for closed positional chess.",
     keyIdeas: [
@@ -888,6 +903,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "intermediate",
     moves: san("d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2"),
+    keyPositionPly: 8,
     summary:
       "The Slav supports d5 with ...c6 so the light-squared bishop can develop to f5, the piece the Queen's Gambit Declined struggles to activate. White stops ...b5 with a4, recaptures the pawn, and Black pins the knight with ...Bb4. It is solid, concrete, and one of the most reliable answers to 1.d4.",
     keyIdeas: [
@@ -945,6 +961,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7"),
+    keyPositionPly: 8,
     summary:
       "The King's Indian lets White build a broad center and then strikes back with ...e5 and a kingside attack. In the classical Mar del Plata, White closes the center with d5 and expands on the queenside, while Black reroutes a knight via e7 and prepares ...f5. It is a race, and both plans are clear.",
     keyIdeas: [
@@ -1006,6 +1023,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 Nc6"),
+    keyPositionPly: 6,
     summary:
       "The Nimzo-Indian pins the c3-knight with ...Bb4 and threatens to double White's c-pawns. In the Rubinstein variation White ignores the pin for a move, plays e3 and Bd3, and fights in the center. Black strikes with ...d5 and ...c5, gives the pawn back, and develops the knight to c6. It is the most classical of the Indian defenses.",
     keyIdeas: [
@@ -1061,6 +1079,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 Nc6"),
+    keyPositionPly: 6,
     summary:
       "The Grünfeld looks like a King's Indian for two moves, then strikes with ...d5. In the Exchange variation White builds a huge pawn center and Black attacks it with ...c5, ...Nc6, and the bishop on g7. White's rook on b1 is the modern way to use the half-open b-file while the center pawns stay mobile.",
     keyIdeas: [
@@ -1118,6 +1137,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4"),
+    keyPositionPly: 6,
     summary:
       "The Queen's Indian fights for e4 with a bishop on b7 instead of pinning the knight as in the Nimzo. White fianchettoes, Black develops calmly, and ...Ne4 is the move that plants a piece in the center. It is positional, resilient, and a natural partner to the Nimzo-Indian when White has played Nf3 instead of Nc3.",
     keyIdeas: [
@@ -1164,6 +1184,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7"),
+    keyPositionPly: 8,
     summary:
       "The Catalan is a Queen's Gambit with a fianchetto. White gives up the c-pawn in the Open variation and trusts the bishop on g2 to make Black's queenside uncomfortable. Black takes, plays ...a6 and ...b5, and opposes the long diagonal with ...Bb7. The pawn comes back; the diagonal is the real argument.",
     keyIdeas: [
@@ -1211,6 +1232,7 @@ export const openings: readonly Opening[] = [
     style: "solid",
     difficulty: "beginner",
     moves: san("d4 d5 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O Nbd2 c5 c3 Nc6"),
+    keyPositionPly: 6,
     summary:
       "The London develops the dark-squared bishop to f4 before the e-pawn steps to e3, so the bishop is not buried. The setup is the same against almost anything: d4, Nf3, Bf4, e3, c3, Nbd2. It is easy to learn, hard to refute, and only dull if White never chooses between e4 and a queenside plan.",
     keyIdeas: [
@@ -1263,6 +1285,7 @@ export const openings: readonly Opening[] = [
     style: "aggressive",
     difficulty: "intermediate",
     moves: san("d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6"),
+    keyPositionPly: 6,
     summary:
       "The Dutch stakes a claim on e4 with 1...f5 and accepts a looser king in return. The Leningrad, the line here, is a King's Indian with ...f5 already played: fianchetto, castle, and prepare ...e5. It is aggressive and unbalancing, and it punishes a White player who treats it like a normal closed game.",
     keyIdeas: [
@@ -1324,6 +1347,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7"),
+    keyPositionPly: 6,
     summary:
       "The English starts with 1.c4, a Sicilian played a move early with an extra tempo. Against 1...e5 the main line is a reversed Dragon: White fianchettoes, Black occupies d5, and the bishop on g2 does the long-range work. It is flexible, positional, and full of Sicilian ideas seen from the other side.",
     keyIdeas: [
@@ -1380,6 +1404,7 @@ export const openings: readonly Opening[] = [
     style: "positional",
     difficulty: "intermediate",
     moves: san("Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6"),
+    keyPositionPly: 6,
     summary:
       "The Réti refuses to occupy the center on move one and attacks it from the flanks instead. Nf3, c4, a kingside fianchetto, and often b3 and Bb2 put both bishops on long diagonals aimed at d5 and e5. It is hypermodern, flexible, and at its best when White does eventually strike with d4 or cxd5.",
     keyIdeas: [

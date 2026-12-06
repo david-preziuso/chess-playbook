@@ -1,4 +1,5 @@
 import { cx } from "../lib/cx.ts";
+import { San } from "./San.tsx";
 
 interface MoveListProps {
   moves: readonly string[];
@@ -76,7 +77,7 @@ function MoveCell({
   if (!interactive || !onSelect) {
     return (
       <span className={className} aria-current={current ? "step" : undefined}>
-        {san}
+        <San move={san} />
       </span>
     );
   }
@@ -87,7 +88,7 @@ function MoveCell({
       aria-current={current ? "step" : undefined}
       onClick={() => onSelect(index + 1)}
     >
-      {san}
+      <San move={san} />
     </button>
   );
 }

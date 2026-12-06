@@ -82,9 +82,6 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
           ) : null}
         </div>
         <p className="mt-4 text-base leading-relaxed text-ink/90">{opening.summary}</p>
-        <div className="mt-4">
-          <UsageStat openingId={opening.id} variant="detail" />
-        </div>
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]">
@@ -223,6 +220,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
               </ul>
             </section>
           ) : null}
+          <UsageStat openingId={opening.id} variant="detail" />
         </aside>
       </div>
     </article>

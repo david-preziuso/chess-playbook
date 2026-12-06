@@ -25,6 +25,7 @@ export function Sidebar({ activeId, onNavigate }: SidebarProps) {
         onReset={reset}
         active={active}
         countLabel={`${visible.length} opening${visible.length === 1 ? "" : "s"}`}
+        layout="panel"
       />
       <div className="space-y-4">
         {groups.length === 0 ? (

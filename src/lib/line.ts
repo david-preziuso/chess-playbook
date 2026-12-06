@@ -150,9 +150,19 @@ function checkMarks(
   return errors;
 }
 
+export function keyPositionInRange(opening: Opening): boolean {
+  const ply = opening.keyPositionPly;
+  return Number.isInteger(ply) && ply >= 1 && ply <= opening.moves.length;
+}
+
 export function validateOpenings(openings: readonly Opening[]): string[] {
   const errors: string[] = [];
   for (const opening of openings) {
+    if (!keyPositionInRange(opening)) {
+      errors.push(
+        `[openings] ${opening.name}: keyPositionPly ${opening.keyPositionPly} is outside the main line (1–${opening.moves.length}).`,
+      );
+    }
     errors.push(...checkLine(opening.moves, opening.name));
     errors.push(...checkMarks(opening.moves, opening.name, opening.annotations, opening.arrows));
     for (const variation of opening.variations) {
