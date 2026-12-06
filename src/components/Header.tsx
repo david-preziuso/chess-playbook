@@ -22,9 +22,6 @@ export function Header() {
           <NavLink to="/" end className={navClass}>
             Library
           </NavLink>
-          <NavLink to="/cheatsheet" className={navClass}>
-            Cheat sheet
-          </NavLink>
           <button
             type="button"
             onClick={toggle}

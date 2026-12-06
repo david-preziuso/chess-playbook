@@ -8,6 +8,7 @@ import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
 import { formatApproxShare, usageOf } from "../lib/usage.ts";
 import { keyPositionLabel, titleCase } from "../lib/notation.ts";
+import { summaryLead } from "../lib/summaryLead.ts";
 import type { Opening } from "../types.ts";
 
 interface OpeningCardProps {
@@ -84,14 +85,14 @@ export function OpeningCard({
               {titleCase(opening.side)}
             </span>
           </div>
-          <h3 className="mt-1 font-serif text-xl leading-tight text-ink group-hover:text-brass">
+          <h4 className="mt-1 font-serif text-xl leading-tight text-ink group-hover:text-brass">
             <Link
               to={`/opening/${opening.id}`}
               className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-brass"
             >
               {opening.name}
             </Link>
-          </h3>
+          </h4>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
             <span className="rounded-full border border-line px-2 py-0.5">{titleCase(opening.style)}</span>
             <DifficultyMark difficulty={opening.difficulty} />
@@ -103,7 +104,7 @@ export function OpeningCard({
         limit={Math.ceil(opening.keyPositionPly / 2)}
         className="mt-2.5 text-[11px] text-ink/85"
       />
-      <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-muted">{opening.keyIdeas[0]}</p>
+      <p className="mt-1.5 text-xs leading-snug text-ink/80">{summaryLead(opening.summary)}</p>
       <div className="mt-auto pt-3">
         <UsageStat openingId={opening.id} />
         {score ? (

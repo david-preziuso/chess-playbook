@@ -13,15 +13,15 @@ The dev server starts on port **4731**. `npm test` checks that every main line a
 
 ## Features
 
-- **Library** of 25 openings, grouped by first move: 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty. Beginner, intermediate, and advanced are color-coded. Each opening shows an approximate share of master games from the Lichess masters database, and a mini board of its key position that replays the moves on hover.
-- **Cheat sheet**: three or four compact cards per row, a sticky 1.e4 / 1.d4 / Flank jump bar, and a Print / Save PDF button that lays out about six openings per page on a light background.
+- **Library** of 25 openings, grouped by first move: 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty. Beginner, intermediate, and advanced are color-coded. A sticky bar switches between two views and jumps to the 1.e4 / 1.d4 / Flank sections. Every card in both views opens its opening.
+  - **Cards** (the default): a mini board of the key position that replays the moves on hover, the first moves, the main idea, an approximate share of master games from the Lichess masters database, and your best practice score.
+  - **Sheet** (`/?view=sheet`): the cheat sheet. Four or five compact cards per row on desktop, each with the key position, the first six moves, two key ideas and the main trap. Tick **Print** on the openings you play to print only those, or print the whole filtered sheet. Print / Save PDF lays out about six openings per page on a light background.
 - **Opening page** with the ECO code, who the line is for, a short summary, key ideas, and the common traps.
 - **Demo player**: the board plays the line like a video. A control bar over the bottom of the board has play/pause, previous and next move, the move and clock readout, captions (the per-move notes as subtitles), speed (0.5x to 2x, 1x is 1.5 s a move), an Episodes menu for the main line and its variations, flip, full screen, and a shortcuts list. The timeline fills smoothly, marks every ply and the gold chapters of the line, previews the position under the pointer, and snaps to the nearest move when you click or drag. The controls fade while playing and come back on mouse move, focus or tap. At the end you can replay, practise the line, or let the next opening start after a five-second countdown (cancellable; turn it off and the choice is remembered). Shortcuts: Space/K, ←/→ or J/L, Home/End, 0–9, F, C, Shift+< / Shift+>, and ? for the list.
 - **Practice**: you play your side, the app answers with the book move. A wrong move shakes the board. Hint shows the right move. The score is correct-on-the-first-try over the moves you had to find.
-- **Cheat sheet**: a compact card for each opening — final position, ECO, moves, and the top two ideas — with print styles for a few pages.
-- The board starts from the side the opening is for. Flip it whenever you want. The last opening you opened, the demo speed, captions on or off, the autoplay-next choice, the theme, and practice scores stay in `localStorage`.
+- The board starts from the side the opening is for. Flip it whenever you want. The last opening you opened, the demo speed, captions on or off, the autoplay-next choice, the theme, practice scores, and the openings picked for printing stay in `localStorage`.
 
-Routes: `/`, `/opening/:id`, `/cheatsheet`.
+Routes: `/` (add `?view=sheet` for the Sheet view), `/opening/:id`. The old `/cheatsheet` link redirects to the Sheet view.
 
 ## Add an opening
 

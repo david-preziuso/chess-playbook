@@ -18,6 +18,9 @@ export type Square = `${"a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"}${
 
 export interface Trap {
   name: string;
+  /** One line, at most 90 characters: the warning and the fix, for the Sheet view. */
+  short: string;
+  /** The full explanation, for the opening page. */
   description: string;
 }
 

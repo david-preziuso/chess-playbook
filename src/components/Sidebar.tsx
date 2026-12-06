@@ -1,7 +1,5 @@
-import { openings } from "../data/openings.ts";
-import { useFilters } from "../context/FiltersContext.tsx";
 import { usePracticeScores } from "../hooks/useScores.ts";
-import { groupOpenings, matchesOpening } from "../lib/filterOpenings.ts";
+import { useVisibleOpenings } from "../hooks/useVisibleOpenings.ts";
 import { bestForOpening } from "../lib/storage.ts";
 import { Filters } from "./Filters.tsx";
 import { OpeningCard } from "./OpeningCard.tsx";
@@ -12,10 +10,8 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activeId, onNavigate }: SidebarProps) {
-  const { filters, patch, reset, active } = useFilters();
+  const { filters, patch, reset, active, visible, groups } = useVisibleOpenings();
   const scores = usePracticeScores();
-  const visible = openings.filter((opening) => matchesOpening(opening, filters));
-  const groups = groupOpenings(visible);
 
   return (
     <div className="flex flex-col gap-4">

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A client-only React app (Vite, TypeScript, Tailwind v4) for studying 25 chess openings: a filterable library, a printable cheat sheet, a per-opening page with a video-style demo player, and a practice mode. There is no backend. Everything the app remembers is in `localStorage`. Routes: `/`, `/opening/:id`, `/cheatsheet`.
+A client-only React app (Vite, TypeScript, Tailwind v4) for studying 25 chess openings: a filterable library with a Cards view and a printable Sheet view, a per-opening page with a video-style demo player, and a practice mode. There is no backend. Everything the app remembers is in `localStorage`. Routes: `/` (the Library; `?view=sheet` selects the Sheet view), `/opening/:id`. `/cheatsheet` only redirects to `/?view=sheet`.
 
 ## Commands
 
@@ -44,6 +44,7 @@ That usage file is a static snapshot of the Lichess masters database. Its white,
 **State outside a component:**
 - `src/lib/storage.ts` is the only code that touches `localStorage`: theme, last opening, demo speed, captions, autoplay-next and practice scores, all under `cocs-*` keys. Every read checks its value and falls back to a default.
 - Practice scores are keyed `${openingId}::${lineName}`. A small listener set lets `useScores` subscribe to changes.
-- Library filters live in `FiltersContext`, which wraps the whole router, so they survive moving between pages.
+- Library filters live in `FiltersContext`, which wraps the whole router, so they survive moving between pages. `useVisibleOpenings` applies them and groups the result by category and by first-move family; the Library's two views and the opening page's sidebar all read from it.
+- In the Sheet view, `printedIds` (`src/lib/printPicks.ts`) decides what prints: only the picked openings if any visible one is picked, otherwise everything visible. Anything that shouldn't print gets `print:hidden`.
 
-**Styling:** Tailwind v4 with no config file. `src/index.css` maps theme variables (`--bg`, `--accent`, the difficulty colors) to Tailwind color names such as `bg-canvas`, `text-ink`, `bg-brass` and `text-beginner`. Dark mode works by toggling the `.dark` class on `<html>` (`useTheme`), which redefines those variables, so use the named colors rather than hex values. The same file has the print styles for the cheat sheet.
+**Styling:** Tailwind v4 with no config file. `src/index.css` maps theme variables (`--bg`, `--accent`, the difficulty colors) to Tailwind color names such as `bg-canvas`, `text-ink`, `bg-brass` and `text-beginner`. Dark mode works by toggling the `.dark` class on `<html>` (`useTheme`), which redefines those variables, so use the named colors rather than hex values. The same file has the print styles for the Sheet view.

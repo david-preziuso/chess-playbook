@@ -4,6 +4,7 @@ import { openings, studyLines } from "./data/openings.ts";
 import { MASTER_GAMES, openingUsage } from "./data/usage.ts";
 import { chaptersInRange, keyPositionInRange, validateOpenings } from "./lib/line.ts";
 import { limitMovePairs } from "./lib/notation.ts";
+import { summaryLead } from "./lib/summaryLead.ts";
 
 const REQUIRED_NAMES = [
   "Italian Game",
@@ -133,6 +134,44 @@ describe("opening book", () => {
       expect(usage.games).toBeGreaterThan(0);
       expect(usage.games).toBeLessThan(MASTER_GAMES);
       expect(usage.white + usage.draws + usage.black).toBe(usage.games);
+    }
+  });
+});
+
+describe("card text", () => {
+  it("cuts the summary at the end of its first sentence, not at a move number", () => {
+    expect(summaryLead("Petrov answers 2.Nf3 with 2...Nf6, attacking e4. It is solid.")).toBe(
+      "Petrov answers 2.Nf3 with 2...Nf6, attacking e4.",
+    );
+    expect(summaryLead("One sentence only")).toBe("One sentence only");
+  });
+
+  it("opens every summary with a sentence short enough for a library card", () => {
+    for (const opening of openings) {
+      const lead = summaryLead(opening.summary);
+      expect(lead.length, opening.id).toBeLessThanOrEqual(140);
+      expect(lead, opening.id).toMatch(/[.!?]$/);
+      expect(lead.length, opening.id).toBeLessThan(opening.summary.length);
+    }
+  });
+
+  it("gives every trap a one-line short version for the sheet", () => {
+    for (const opening of openings) {
+      for (const trap of opening.traps ?? []) {
+        const label = `${opening.id} / ${trap.name}`;
+        expect(trap.short.length, label).toBeGreaterThan(20);
+        expect(trap.short.length, label).toBeLessThanOrEqual(90);
+        expect(trap.short, label).toMatch(/[.!?]$/);
+        expect(trap.short.length, label).toBeLessThan(trap.description.length);
+      }
+    }
+  });
+
+  it("never starts a key idea with a bare pawn move, which reads like a typo", () => {
+    for (const opening of openings) {
+      for (const idea of opening.keyIdeas) {
+        expect(idea, opening.id).not.toMatch(/^[a-h][1-8]/);
+      }
     }
   });
 });

@@ -39,18 +39,20 @@ export const openings: readonly Opening[] = [
       "The Italian is the friendliest way into open games. White puts the bishop on c4, aims at f7, and only then decides whether to keep the position quiet or blow the center open. The main line here is the Giuoco Pianissimo: small moves, a safe king, and a prepared d4.",
     keyIdeas: [
       "White wants the bishop on the a2–g8 diagonal and a later d3–d4 break.",
-      "c3 gives the bishop a retreat and stops ...Nd4.",
+      "White's c3 gives the bishop a retreat and stops ...Nd4.",
       "Black develops with ...Nf6, ...d6, and ...a6, then tucks the bishop to a7.",
       "The Nbd2–f1–g3 maneuver is White's typical knight tour before any pawn storm.",
     ],
     traps: [
       {
         name: "Fried Liver",
+        short: "After 4.Ng5 d5 5.exd5, play 5...Na5. 5...Nxd5?! invites 6.Nxf7.",
         description:
           "In the Two Knights, 4.Ng5 d5 5.exd5 Nxd5?! 6.Nxf7 drags the king to e6. The sound answer is 5...Na5, not the capture on d5.",
       },
       {
         name: "Leaving f7 loose",
+        short: "Bc4 and Ng5 both hit f7. Castle before pawn-hunting, and watch any knight on g5.",
         description:
           "Bc4 and Ng5 both stare at f7. Castle before you go pawn-hunting, and don't ignore a knight that lands on g5.",
       },
@@ -108,17 +110,19 @@ export const openings: readonly Opening[] = [
     keyIdeas: [
       "The bishop on b5 ties Black to the defense of e5 without committing White to an early trade.",
       "Re1 stands behind the e-pawn so that d4 will not hang e4.",
-      "h3 stops ...Bg4 from pinning the knight before the center opens.",
+      "White's h3 stops ...Bg4 from pinning the knight before the center opens.",
       "Black's counterplay is ...c5 and pressure along the half-open files, not a passive defense of e5.",
     ],
     traps: [
       {
         name: "Noah's Ark",
+        short: "After an early d4, ...c5 and ...c4 can trap the b3-bishop. Keep c3 and a retreat to c2.",
         description:
           "If White opens with an early d4 and leaves the bishop on b3 without an escape, ...c5 and ...c4 can trap it. c3 and a timely retreat to c2 are how the main line avoids the trap.",
       },
       {
         name: "The Berlin endgame",
+        short: "4.O-O Nxe4 can force an early queen trade. Go in only if you want that endgame.",
         description:
           "3...Nf6 4.O-O Nxe4 leads to a queen trade. Play it because you want the endgame, not because you stumbled into 8.Qxd8+.",
       },
@@ -171,7 +175,7 @@ export const openings: readonly Opening[] = [
     summary:
       "The Scotch opens the center on move three. White trades on d4, then usually damages Black's queenside with Nxc6 in the Mieses variation. Black's queen comes to e7, pinning the advanced e-pawn, and the resulting position is open, concrete, and rich in small tactics.",
     keyIdeas: [
-      "d4 on move three trades a pawn for fast piece play and an open d-file.",
+      "White's d4 on move three trades a pawn for fast piece play and an open d-file.",
       "Nxc6 leaves Black with doubled c-pawns and a half-open b-file as compensation.",
       "Qe7 pins the e5-pawn to the king, so Qe2 is the move that unpins it.",
       "...Ba6 pins c4 against the queen. Defend that pawn before you develop the b1-knight.",
@@ -179,11 +183,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The pin on c4",
+        short: "After 8.c4 Ba6 the c4-pawn is pinned to the queen on e2. Defend it with 9.b3.",
         description:
           "After 8.c4 Ba6, the c4-pawn is pinned to the queen on e2. 9.Nc3 loses the pawn. 9.b3, as in the main line, defends it.",
       },
       {
         name: "An early queen",
+        short: "Meet 4...Qh4 with Nc3 or Nb5, gaining time on the queen.",
         description:
           "4...Qh4 looks scary and usually loses time. Nc3 or Nb5 develops with tempo against the queen. Don't move the same piece twice to 'save' the e-pawn without looking.",
       },
@@ -245,11 +251,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Queen check on h4",
+        short: "3.Bc4 allows 3...Qh4+ and Kf1. 3.Nf3 stops the check.",
         description:
           "3.Bc4 looks natural and allows 3...Qh4+. The king steps to f1 and White's attack is already clumsy. 3.Nf3 prevents the check.",
       },
       {
         name: "Grabbing on f4 too soon",
+        short: "A bishop that takes on f4 early gets kicked by ...g5. Develop and castle first.",
         description:
           "The bishop that takes on f4 early often gets kicked by ...g5 or d4. Develop, castle, and only then decide whether the pawn is worth taking.",
       },
@@ -311,6 +319,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The pin on c3",
+        short: "When ...Nxe4 and ...Bb4 both hit c3, break the pin with Bd2 before taking on e4.",
         description:
           "After ...Nxe4 and ...Bb4, the knight on c3 is pinned to the king and attacked. Capturing on e4 before you break the pin opens the e-file onto an uncastled king.",
       },
@@ -360,6 +369,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "3...Nxe4",
+        short: "After 3.Nxe5, 3...Nxe4?? 4.Qe2 costs a pawn. Play 3...d6 first.",
         description:
           "After 3.Nxe5, 3...Nxe4?? loses to 4.Qe2. The knight on e4 is pinned to the king, and 4...Qe7 5.Qxe4 d6 6.d4 is just a pawn down. Play 3...d6 first.",
       },
@@ -420,11 +430,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The poisoned pawn",
+        short: "Against 6.Bg5, 7...Qb6 grabbing b2 needs deep theory. Don't play it half-learned.",
         description:
           "Against 6.Bg5, 7...Qb6 grabs the b2-pawn and demands a memorized line. Don't play it from a book you haven't finished.",
       },
       {
         name: "The d5 hole",
+        short: "...e5 weakens d5. Keep a piece covering it, or a white knight settles there.",
         description:
           "...e5 leaves d5 weak. If the bishop on e6 is traded and a white knight lands on d5 unchallenged, Black's position sags. Keep a piece watching that square.",
       },
@@ -485,11 +497,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "A slow move in the Yugoslav",
+        short: "Once White castles long it's a race. A quiet ...a6 lets h4–h5 and Bh6 land first.",
         description:
           "Once White has castled long, the attack is a race. A quiet move like ...a6 without ...Rc8 or ...Ne5 lets h4–h5 and Bh6 land first.",
       },
       {
         name: "Trading the Dragon bishop for nothing",
+        short: "Don't let Bh6 trade off the g7-bishop for free. Answer with c-file counterplay.",
         description:
           "If White plays Bh6 and you trade on h6 without compensation, the dark squares around your king collapse. Make White earn that trade, or meet it with counterplay on the c-file.",
       },
@@ -549,11 +563,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Winawer queen raid",
+        short: "Against 7.Qg4, play 7...Qc7 only if you know the poisoned pawn. 7...O-O is simpler.",
         description:
           "In the Winawer, 7.Qg4 attacks g7. If you don't know the poisoned-pawn line (7...Qc7 8.Qxg7 Rg8 9.Qxh7), don't grab pawns — develop with 7.Nf3 ideas or learn the line properly first.",
       },
       {
         name: "The bad bishop",
+        short: "Don't leave the c8-bishop buried. Plan ...b6 and ...Ba6, or a pawn break, early.",
         description:
           "Closing the center with ...e6 and ...d5 and then never finding a square for the c8-bishop leaves you a piece down in spirit. Plan ...b6 or a pawn break before you run out of moves.",
       },
@@ -609,17 +625,19 @@ export const openings: readonly Opening[] = [
     keyIdeas: [
       "...c6 supports d5 without blocking the c8-bishop.",
       "Develop the bishop to f5 or g4 before you play ...e6.",
-      "h4–h5 is White's try to bother the bishop. ...h6 gives it a retreat square on h7.",
+      "White's h4–h5 is the try to bother the bishop. ...h6 gives it a retreat square on h7.",
       "After the bishops are traded, Black castles and looks for ...c5 or a quiet endgame.",
     ],
     traps: [
       {
         name: "Nd6 mate",
+        short: "After 4...Nd7 5.Qe2, 5...Ngf6?? allows 6.Nd6 mate. Play 5...Ndf6.",
         description:
           "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6?? 6.Nd6 is mate. Develop the bishop, or play ...Ndf6, before ...Ngf6.",
       },
       {
         name: "The bishop hunt",
+        short: "In the Advance, h4–h5 and g4 can trap a bishop on f5. Play ...h6 or plan its retreat.",
         description:
           "In the Advance, h4–h5–g4 can trap a bishop on f5 that has no retreat. Play ...h6 or know which square the bishop is going to before you ignore the pawns.",
       },
@@ -675,12 +693,13 @@ export const openings: readonly Opening[] = [
     keyIdeas: [
       "White is allowed a pawn center. Black's compensation is the bishop on g7 and a later pawn break.",
       "...c6 prepares ...b5 and keeps ...d5 or ...e5 available.",
-      "a4 is White's useful restraining move against ...b5.",
+      "White's a4 is a useful restraining move against ...b5.",
       "Choose a break — ...e5, ...c5, or ...b5 — and play it. A Pirc with no break is just a smaller position.",
     ],
     traps: [
       {
         name: "No pawn break",
+        short: "Shuffling while White plays e5 or f4–f5 invites a pawn storm. Play ...e5 or ...c5.",
         description:
           "Castling and then shuffling pieces while White plays e5 or f4–f5 leaves the king under a pawn storm. ...e5 or ...c5 has to happen.",
       },
@@ -741,11 +760,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The wandering queen",
+        short: "After 3.Nc3, put the queen on a5 or d6 and develop. Don't move it a third time.",
         description:
           "3...Qe6? or a queen that stays on d5 gets hit again and again. Qa5 or Qd6, then develop. Don't move the queen a third time without a reason.",
       },
       {
         name: "Nd5 ideas",
+        short: "With Bc4 and Bd2 in, Nd5 can fork a queen on a5 and the c7-pawn. Keep ...c6 in.",
         description:
           "Once White has Bc4 and Bd2, Nd5 can fork a queen that stayed on a5 and a loose c7. Keep ...c6 in, and don't ignore a knight jump into the center.",
       },
@@ -796,11 +817,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Four pawns, no pieces",
+        short: "The Four Pawns needs White's pieces behind the pawns. Hit the center before they arrive.",
         description:
           "The Four Pawns Attack (4.c4 and 5.f4) is crushing if White finishes development, and collapsing if White doesn't. Don't play it as a pawn avalanche with the king still on e1.",
       },
       {
         name: "Chasing without a break",
+        short: "Moving only the knight lets White's center set like a wall. Follow up with ...d6 or ...c5.",
         description:
           "If Black only moves the knight — f6, d5, b6, d7 — and never plays ...d6 or ...c5, White's center is just a wall. The provocation has to be followed by a pawn break.",
       },
@@ -852,6 +875,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Holding the pawn",
+        short: "An early ...b5 to keep c4 drops it to a4. Give the pawn back and develop.",
         description:
           "...b5 too early, without ...a6 and a developed kingside, drops the pawn to a4 or loses the queen's time. Give the pawn back and get the pieces out.",
       },
@@ -903,6 +927,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Elephant Trap",
+        short: "After 5.cxd5 exd5, 6.Nxd5?? loses a piece to 6...Nxd5 7.Bxd8 Bb4+.",
         description:
           "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5?? Nxd5 7.Bxd8 Bb4+ and Black wins a piece after 8.Qd2 Bxd2+ 9.Kxd2 Kxd8. Don't take on d5 while your bishop is loose on g5 and the king can be checked from b4.",
       },
@@ -957,12 +982,13 @@ export const openings: readonly Opening[] = [
     keyIdeas: [
       "...c6 holds d5 without shutting in the c8-bishop.",
       "Take on c4 only when the bishop can come to f5.",
-      "a4 stops ...b5, the move that would try to hold the extra pawn.",
+      "White's a4 stops ...b5, the move that would try to hold the extra pawn.",
       "...Bb4 pins the c3-knight. White breaks the pin with Qe2 or Bd2 and plays for e4.",
     ],
     traps: [
       {
         name: "...b5 too soon",
+        short: "After ...dxc4, an unsupported ...b5 loses to a4. Get the bishop to f5 first.",
         description:
           "After ...dxc4, ...b5 without ...a6 or a developed bishop drops the pawn to a4, often with a check or a loose piece. a4 in the main line is White stopping that idea in advance.",
       },
@@ -1024,11 +1050,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Defending the wrong wing",
+        short: "In the Mar del Plata, race White's c5 with ...f5. Slow defense loses the race.",
         description:
           "In the Mar del Plata, meeting c5 with slow defensive moves and never playing ...f5 lets White's queenside pawns arrive first. The attack on the king is your compensation. Play it.",
       },
       {
         name: "Sämisch wall",
+        short: "Against f3 and Be3, follow ...e5 with ...f5, often prepared by ...Nh5.",
         description:
           "Against f3 and Be3, ...e5 followed by no pawn break leaves the g7-bishop staring at its own pawn. ...f5, often prepared by ...Nh5, is the break.",
       },
@@ -1089,6 +1117,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Trading and forgetting the pawns",
+        short: "If you take on c3, attack the doubled pawns with ...c5 and ...d5, or keep the pin.",
         description:
           "...Bxc3 without ...c5 and ...d5 just hands White the bishop pair and a repaired center. If you double the pawns, attack them. If you keep the pin, keep it.",
       },
@@ -1148,6 +1177,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The queen on a2",
+        short: "In the Exchange lines, take on a2 with the queen only if you know its way out.",
         description:
           "In some exchange lines ...Qa5 and ...Qxa2 win a pawn and walk into a whole theory of queen traps. Don't take on a2 unless you know the escape squares.",
       },
@@ -1209,6 +1239,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "A buried bishop",
+        short: "Against 4.a3 and d5, free the b7-bishop with ...c5 or trades before it's shut in.",
         description:
           "The Petrosian system with 4.a3 and Nc3 tries to shut the bishop on b7 with d5. If you play ...d5, follow up with ...c5 or piece trades so the bishop is not a tall pawn.",
       },
@@ -1258,6 +1289,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The long diagonal",
+        short: "Black's ...b5 or ...c5 can open the g2-bishop onto a8 or c6. Watch for it.",
         description:
           "...b5 and ...c5 can uncover the bishop on g2 against a rook on a8 or a knight on c6. Check the diagonal before the pawn push, not after the piece falls.",
       },
@@ -1302,17 +1334,19 @@ export const openings: readonly Opening[] = [
     keyIdeas: [
       "Bishop to f4 first, then e3. That is the whole move-order trick.",
       "Against ...Bd6, Bg3 keeps the bishop. Trading on d6 gives Black the half-open e-file.",
-      "c3, Nbd2, and then either e4 or a slow queenside expansion is the plan.",
+      "The plan is c3, Nbd2, and then either e4 or a slow queenside expansion.",
       "Black's counterplay is ...c5. Meet it with c3 and calm development, not a panicked c4.",
     ],
     traps: [
       {
         name: "c4 too soon",
+        short: "An early c4 makes it a worse Queen's Gambit. Keep the c3 triangle instead.",
         description:
           "Playing c4 early turns the London into a slightly worse Queen's Gambit and leaves the bishop on f4 offside. Keep the triangle with c3 unless you have a concrete reason to change systems.",
       },
       {
         name: "Trading on d6 by reflex",
+        short: "Meet ...Bd6 with Bg3 rather than trading on d6 by habit.",
         description:
           "Bxd6 cxd6 hands Black a pawn toward your king and the e-file. Bg3 keeps the tension and is usually the better recapture-avoidance.",
       },
@@ -1363,11 +1397,13 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "Staunton Gambit",
+        short: "Meet 2.e4 by developing. Grabbing pawns with the king on e8 is how the gambit wins.",
         description:
           "2.e4 opens the position while Black's king is still loose. Meet it with a developing move. Grabbing pawns with the king on e8 is how the gambit scores.",
       },
       {
         name: "The buried Stonewall bishop",
+        short: "Plan for the c8-bishop: ...b6 and ...Bb7, or ...Bd7–e8–h5.",
         description:
           "In the Stonewall, ...d5, ...e6, and ...f5 can leave the bishop on c8 inside the chain. ...Bd6 and ...Qe7 are right; forgetting the light bishop is not.",
       },
@@ -1428,6 +1464,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The kicked knight",
+        short: "After ...Bb4 and ...e4, move the f3-knight: Ng5 attacks, Ne1 holds.",
         description:
           "After ...Bb4 and ...e4 the knight on f3 has to move. Ng5 hits e4 and f7; Ne1 is the solid retreat. Don't drop the knight or open the e-file with your king still in the center.",
       },
@@ -1488,6 +1525,7 @@ export const openings: readonly Opening[] = [
     traps: [
       {
         name: "The knight left on a3",
+        short: "In the gambit, 3.Na3 is there to take on c4. Follow through with Nxc4.",
         description:
           "In the gambit line, 3.Na3 is played to recapture on c4. If you put the knight there and then refuse to take, it is just a knight on the rim. Na3 means Nxc4.",
       },

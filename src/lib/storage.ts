@@ -14,6 +14,7 @@ const SCORES_KEY = "cocs-practice-scores";
 const RATE_KEY = "cocs-demo-rate";
 const CAPTIONS_KEY = "cocs-demo-captions";
 const AUTOPLAY_NEXT_KEY = "cocs-autoplay-next";
+const PRINT_PICKS_KEY = "cocs-print-picks";
 
 export type ThemeName = "dark" | "light";
 
@@ -94,6 +95,21 @@ export function readAutoplayNext(): boolean {
 export function writeAutoplayNext(on: boolean): void {
   if (!canStore()) return;
   localStorage.setItem(AUTOPLAY_NEXT_KEY, on ? "on" : "off");
+}
+
+/** Opening ids picked for printing, unvalidated: pass them through cleanPicks. */
+export function readPrintPicks(): unknown {
+  if (!canStore()) return [];
+  try {
+    return JSON.parse(localStorage.getItem(PRINT_PICKS_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function writePrintPicks(ids: readonly string[]): void {
+  if (!canStore()) return;
+  localStorage.setItem(PRINT_PICKS_KEY, JSON.stringify(ids));
 }
 
 export function scoreKey(openingId: string, lineName: string): string {
