@@ -1,3 +1,4 @@
+import { formatMoves } from "./notation.ts";
 import { MASTER_GAMES, openingUsage, type OpeningUsage } from "../data/usage.ts";
 
 export function usageOf(id: string): OpeningUsage {
@@ -12,10 +13,11 @@ export function usageShare(usage: OpeningUsage): number {
   return usage.games / MASTER_GAMES;
 }
 
-/** Rounded on purpose: these are database snapshots, not exact frequencies. */
+/** Rounded on purpose: these are database snapshots, not exact frequencies. One decimal under 10%. */
 export function formatApproxShare(usage: OpeningUsage): string {
   const percent = usageShare(usage) * 100;
-  return percent < 1 ? "<1%" : `≈${Math.round(percent)}%`;
+  if (percent < 0.05) return "<0.1%";
+  return `≈${percent < 9.95 ? percent.toFixed(1) : Math.round(percent)}%`;
 }
 
 export function formatApproxCount(count: number): string {
@@ -38,10 +40,20 @@ export function usageBar(usage: OpeningUsage): number {
   return Math.round((usage.games / peak) * 100);
 }
 
-export function usageNote(peakName: string): string {
+/** The counted move orders in words, joined with "or". */
+export function describeLines(usage: OpeningUsage): string {
+  const lines = usage.lines.map((line) => formatMoves(line));
+  return lines.length < 3 ? lines.join(" or ") : `${lines.slice(0, -1).join(", ")} or ${lines.at(-1)}`;
+}
+
+export function usageNote(usage: OpeningUsage, peakName: string): string {
+  const counted =
+    usage.lines.length > 1
+      ? `games that reach any of these positions: ${describeLines(usage)}`
+      : `games that reach the position after ${describeLines(usage)}`;
   return (
-    `Approximate share of master games that reach this opening's defining moves, from the Lichess masters database ` +
-    `(about ${formatApproxCount(MASTER_GAMES)} over-the-board games, pulled December 2026). ` +
+    `Approximate share of master games in the Lichess masters database (about ${formatApproxCount(MASTER_GAMES)} ` +
+    `over-the-board games, pulled December 2026). Counts ${counted}, by any move order. ` +
     `The bar is scaled 0–100% relative to the most played opening on this sheet, the ${peakName}.`
   );
 }

@@ -35,7 +35,7 @@ npx vitest run -t "keeps every chapter"       # tests whose name matches
 - a `"Key position"` chapter on the main line
 - an entry in `src/data/usage.ts` for every opening id
 
-That usage file is a static snapshot of the Lichess masters database. Its white, draw and black counts must add up to `games`.
+That usage file is a static snapshot of the Lichess masters database. Its white, draw and black counts must add up to `games`. An opening can count several move orders (`lines`); its lines must be the same length and end in different positions, so their sums count no game twice.
 
 **Positions are recomputed from moves, not stored.** `src/lib/line.ts` builds board positions by replaying SAN with chess.js: `positionAt` returns the FEN and last move, `peekMove` the next book move, and `gradeMove` is what practice mode uses to judge an attempt. Components pass a `moves` array and a ply around; there is no FEN state to keep in sync.
 

@@ -1,7 +1,7 @@
 import { getOpening } from "../data/openings.ts";
-import { formatMoves } from "../lib/notation.ts";
 import {
   PEAK_USAGE_ID,
+  describeLines,
   formatApproxCount,
   formatApproxShare,
   formatSlice,
@@ -11,12 +11,13 @@ import {
 } from "../lib/usage.ts";
 import { InfoTip } from "./InfoTip.tsx";
 
-const NOTE = usageNote(getOpening(PEAK_USAGE_ID)?.name ?? "most played opening");
+const PEAK_NAME = getOpening(PEAK_USAGE_ID)?.name ?? "most played opening";
 
 export function UsageStat({ openingId, variant = "card" }: { openingId: string; variant?: "card" | "detail" }) {
   const usage = usageOf(openingId);
   const share = formatApproxShare(usage);
   const width = `${usageBar(usage)}%`;
+  const note = usageNote(usage, PEAK_NAME);
 
   if (variant === "detail") {
     return (
@@ -24,7 +25,7 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="flex items-center gap-2 font-serif text-xl">
             How often it is played
-            <InfoTip label="Where this number comes from" text={NOTE} align="left" />
+            <InfoTip label="Where this number comes from" text={note} align="left" />
           </h2>
           <p className="font-mono text-lg text-brass">{share}</p>
         </div>
@@ -32,8 +33,9 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
           <div className="h-full min-w-[3px] rounded-full bg-brass" style={{ width }} />
         </div>
         <p className="mt-3 text-sm leading-relaxed text-ink">
-          Roughly {share.replace("≈", "")} of master games reach this opening, the position after{" "}
-          {formatMoves(usage.moves)}. That is about {formatApproxCount(usage.games)} games.
+          Roughly {share.replace("≈", "")} of master games reach this opening,{" "}
+          {usage.lines.length > 1 ? "counting the positions after " : "the position after "}
+          {describeLines(usage)}. That is about {formatApproxCount(usage.games)} games.
         </p>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           <Result label="White wins" value={formatSlice(usage.white, usage.games)} />
@@ -52,7 +54,7 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
       <span className="flex items-center justify-between gap-2 text-[11px]">
         <span className="inline-flex items-center gap-1.5 text-muted">
           Master games, approx.
-          <InfoTip label="Where the master games figure comes from" text={NOTE} align="left" />
+          <InfoTip label="Where the master games figure comes from" text={note} align="left" />
         </span>
         <span className="font-mono text-ink">{share}</span>
       </span>

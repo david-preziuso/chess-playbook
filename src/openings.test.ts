@@ -1,3 +1,4 @@
+import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "./data/categories.ts";
 import { openings, studyLines } from "./data/openings.ts";
@@ -5,6 +6,7 @@ import { MASTER_GAMES, openingUsage } from "./data/usage.ts";
 import { chaptersInRange, keyPositionInRange, validateOpenings } from "./lib/line.ts";
 import { limitMovePairs } from "./lib/notation.ts";
 import { summaryLead } from "./lib/summaryLead.ts";
+import { formatApproxShare } from "./lib/usage.ts";
 
 const REQUIRED_NAMES = [
   "Italian Game",
@@ -130,11 +132,37 @@ describe("opening book", () => {
       const usage = openingUsage[opening.id];
       expect(usage, opening.id).toBeDefined();
       if (!usage) continue;
-      expect(usage.moves.length).toBeGreaterThan(0);
+      expect(usage.lines.length, opening.id).toBeGreaterThan(0);
       expect(usage.games).toBeGreaterThan(0);
       expect(usage.games).toBeLessThan(MASTER_GAMES);
       expect(usage.white + usage.draws + usage.black).toBe(usage.games);
     }
+  });
+
+  it("counts no game twice: an opening's lines are legal, equally long and end in different positions", () => {
+    for (const [id, usage] of Object.entries(openingUsage)) {
+      const lengths = new Set(usage.lines.map((line) => line.length));
+      expect(lengths.size, `${id} lines differ in length`).toBe(1);
+      const positions = usage.lines.map((line) => {
+        const chess = new Chess();
+        for (const move of line) {
+          expect(() => chess.move(move), `${id}: ${line.join(" ")}`).not.toThrow();
+        }
+        // Board, side to move, castling and en passant: what the database keys a position on.
+        return chess.fen().split(" ").slice(0, 4).join(" ");
+      });
+      expect(new Set(positions).size, `${id} has two lines to one position`).toBe(positions.length);
+    }
+  });
+
+  it("shows one decimal place under 10%", () => {
+    const share = (games: number) => formatApproxShare({ lines: [], games, white: games, draws: 0, black: 0 });
+    expect(share(56_327)).toBe("≈1.9%");
+    expect(share(206_316)).toBe("≈6.9%");
+    expect(share(400_000)).toBe("≈13%");
+    expect(share(298_000)).toBe("≈9.9%");
+    expect(share(299_000)).toBe("≈10%");
+    expect(share(1_000)).toBe("<0.1%");
   });
 });
 
