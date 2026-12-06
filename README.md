@@ -1,0 +1,60 @@
+# Chess Openings Cheat Sheet
+
+A single-page repertoire of classical chess openings. Pick a line, watch it play on the board, then sit on your side and play the book moves. Everything lives in the browser: no account, no server.
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server starts on port **4731**. `npm test` checks that every main line and variation is legal. `npm run build` typechecks and builds the static app.
+
+## Features
+
+- **Library** of 25 openings, grouped by first move: 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty.
+- **Opening page** with the ECO code, who the line is for, a short summary, key ideas, and the common traps.
+- **Demo**: play, pause, step, reset, jump to the end, and a speed slider from 0.5s to 3s per move. Arrow keys step. Space plays and pauses. The last move is highlighted, idea arrows show up when the line has them, and the move list jumps to any position.
+- **Practice**: you play your side, the app answers with the book move. A wrong move shakes the board. Hint shows the right move. The score is correct-on-the-first-try over the moves you had to find.
+- **Cheat sheet**: a compact card for each opening — final position, ECO, moves, and the top two ideas — with print styles for a few pages.
+- The board starts from the side the opening is for. Flip it whenever you want. The last opening you opened, the demo speed, the theme, and practice scores stay in `localStorage`.
+
+Routes: `/`, `/opening/:id`, `/cheatsheet`.
+
+## Add an opening
+
+Edit `src/data/openings.ts` and add an object to the `openings` array.
+
+```ts
+opening({
+  id: "vienna-game",          // unique kebab-case slug, used in the URL
+  name: "Vienna Game",
+  eco: "C29",                 // ECO code, like C50 or E97
+  side: "white",              // who you practice as: "white" or "black"
+  category: "open",           // open | semi-open | closed | indian | flank
+  style: "aggressive",        // aggressive | positional | solid
+  difficulty: "intermediate", // beginner | intermediate | advanced
+  moves: san("e4 e5 Nc3 Nf6 f4 d5"),
+  summary: "Two or three sentences on the character of the line.",
+  keyIdeas: ["White's plan.", "Black's plan.", "The pawn break that matters."],
+  traps: [{ name: "A real pitfall", description: "What goes wrong, and the remedy." }],
+  variations: [
+    {
+      name: "A named branch",
+      moves: san("e4 e5 Nc3 Nf6 g3 d5"),
+      annotations: { 4: "3.g3 — why this move, in one sentence." },
+    },
+  ],
+  annotations: { 2: "2.Nc3 — why this move, in one sentence." },
+  arrows: { 2: [arrow("c3", "d5")] },
+})
+```
+
+`moves` is standard algebraic notation from the starting position (`O-O`, `Nbd7`, `Qxd8+`). `annotations` and `arrows` are keyed by the **0-based index** of the move they belong to: `0` is White's first move, `1` is Black's reply. Arrows are `[from, to]` squares and show a plan, not just the move that was played.
+
+Run `npm test`. The suite loads every main line and variation through chess.js and fails if a move is illegal, or if an annotation or arrow points past the end of its line. The app also logs those errors in the console when it starts.
+
+## Stack
+
+Vite, React, TypeScript, Tailwind CSS, [chess.js](https://github.com/jhlywa/chess.js) for move legality, and [react-chessboard](https://github.com/Clariity/react-chessboard) for the board.

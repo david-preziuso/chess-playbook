@@ -1,0 +1,255 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { categoryById } from "../data/categories.ts";
+import { studyLines } from "../data/openings.ts";
+import { usePlayback } from "../hooks/usePlayback.ts";
+import { usePractice } from "../hooks/usePractice.ts";
+import { usePracticeScores } from "../hooks/useScores.ts";
+import { cx } from "../lib/cx.ts";
+import { positionAt } from "../lib/line.ts";
+import { opposite, titleCase } from "../lib/notation.ts";
+import { bestForOpening, writeLastOpening } from "../lib/storage.ts";
+import type { Opening } from "../types.ts";
+import { Board } from "./Board.tsx";
+import { DemoControls } from "./DemoControls.tsx";
+import { MoveList } from "./MoveList.tsx";
+import { PracticeMode } from "./PracticeMode.tsx";
+
+export function OpeningDetail({ opening }: { opening: Opening }) {
+  const lines = studyLines(opening);
+  const [lineId, setLineId] = useState("main");
+  const [mode, setMode] = useState<"demo" | "practice">("demo");
+  const [flipped, setFlipped] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [seenOpening, setSeenOpening] = useState(opening.id);
+  if (seenOpening !== opening.id) {
+    setSeenOpening(opening.id);
+    setLineId("main");
+    setMode("demo");
+    setFlipped(false);
+  }
+  const line = lines.find((item) => item.id === lineId) ??
+    lines[0] ?? {
+      id: "main",
+      name: "Main line",
+      moves: opening.moves,
+      annotations: opening.annotations,
+      arrows: opening.arrows,
+    };
+  const playback = usePlayback(line.moves, mode === "demo");
+  const practice = usePractice(opening.id, line.name, line.moves, opening.side, mode === "practice");
+  const scores = usePracticeScores();
+  const best = bestForOpening(scores, opening.id);
+  const category = categoryById(opening.category);
+  const ply = mode === "demo" ? playback.ply : practice.ply;
+  const position = positionAt(line.moves, ply);
+  const markIndex = ply - 1;
+  const annotation = markIndex >= 0 ? line.annotations?.[markIndex] : undefined;
+  const arrows = markIndex >= 0 ? line.arrows?.[markIndex] : undefined;
+  const orientation = flipped ? opposite(opening.side) : opening.side;
+  const animationMs = reducedMotion ? 0 : mode === "demo" ? Math.min(280, Math.round(playback.speed * 550)) : 220;
+
+  useEffect(() => {
+    writeLastOpening(opening.id);
+    document.title = `${opening.name} · Chess Openings Cheat Sheet`;
+    window.scrollTo(0, 0);
+  }, [opening.id, opening.name]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return (
+    <article className="space-y-6">
+      <header className="max-w-3xl">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-brass">{category.title}</p>
+        <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">{opening.name}</h1>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Meta>ECO {opening.eco}</Meta>
+          <Meta>For {titleCase(opening.side)}</Meta>
+          <Meta>{titleCase(opening.style)}</Meta>
+          <Meta>{titleCase(opening.difficulty)}</Meta>
+          {best ? (
+            <Meta>
+              Best {best.correct}/{best.total}
+            </Meta>
+          ) : null}
+        </div>
+        <p className="mt-4 text-base leading-relaxed text-ink/90">{opening.summary}</p>
+      </header>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]">
+        <section className="space-y-4">
+          <div className="mx-auto w-full max-w-[480px]">
+            <Board
+              fen={position.fen}
+              orientation={orientation}
+              boardId={`demo-${opening.id}`}
+              lastMove={position.last}
+              arrows={arrows}
+              hint={mode === "practice" && practice.hint ? practice.hint : null}
+              interactive={mode === "practice" && practice.waitingForUser}
+              onMove={practice.onDrop}
+              animate={!reducedMotion}
+              animationMs={animationMs}
+              feedbackKey={mode === "practice" ? practice.wrongTick : 0}
+              label={`${opening.name} board`}
+            />
+          </div>
+          <div className="min-h-16 rounded-xl border border-line bg-panel px-4 py-3" aria-live="polite">
+            {ply === 0 ? (
+              <p className="text-sm leading-relaxed text-muted">
+                Starting position. The board is set for {titleCase(opening.side)}. Press play, or step with the arrow keys.
+              </p>
+            ) : (
+              <p className="font-serif text-lg leading-snug text-ink">
+                {annotation ?? "The line continues without a note on this move."}
+              </p>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="grid grid-cols-2 rounded-full border border-line bg-panel p-1" role="group" aria-label="Mode">
+              <ModeButton selected={mode === "demo"} onClick={() => setMode("demo")}>
+                Demo
+              </ModeButton>
+              <ModeButton selected={mode === "practice"} onClick={() => setMode("practice")}>
+                Practice
+              </ModeButton>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFlipped((current) => !current)}
+              aria-pressed={flipped}
+              className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm font-medium text-ink hover:border-brass"
+            >
+              Flip board
+            </button>
+          </div>
+          {mode === "demo" ? (
+            <DemoControls
+              playing={playback.playing}
+              ply={playback.ply}
+              total={line.moves.length}
+              speed={playback.speed}
+              onPlayPause={playback.playPause}
+              onBack={playback.back}
+              onForward={playback.forward}
+              onReset={playback.reset}
+              onEnd={playback.end}
+              onSpeed={playback.setSpeed}
+            />
+          ) : (
+            <PracticeMode
+              side={opening.side}
+              ply={practice.ply}
+              waiting={practice.waitingForUser}
+              done={practice.done}
+              note={practice.note}
+              correct={practice.correct}
+              total={practice.total}
+              saved={practice.saved}
+              hintVisible={practice.hint?.ply === practice.ply}
+              onHint={practice.requestHint}
+              onRestart={practice.restart}
+            />
+          )}
+        </section>
+
+        <aside className="space-y-5">
+          <label className="block text-xs font-medium uppercase tracking-[0.16em] text-muted">
+            Line
+            <select
+              value={line.id}
+              onChange={(event) => setLineId(event.target.value)}
+              className="mt-1.5 w-full rounded-xl border border-line bg-panel px-3 py-2 font-sans text-sm normal-case tracking-normal text-ink"
+            >
+              {lines.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="rounded-2xl border border-line bg-panel p-4">
+            <div className="mb-3 flex items-baseline justify-between">
+              <h2 className="font-serif text-xl">Moves</h2>
+              <span className="font-mono text-xs text-muted">
+                {ply}/{line.moves.length}
+              </span>
+            </div>
+            <MoveList
+              moves={line.moves}
+              ply={ply}
+              revealed={mode === "demo" ? line.moves.length : ply}
+              interactive={mode === "demo"}
+              onSelect={playback.jump}
+            />
+            {mode === "demo" ? (
+              <p className="mt-3 text-xs text-muted">Click a move to jump to that position.</p>
+            ) : (
+              <p className="mt-3 text-xs text-muted">Book moves appear here after you play them.</p>
+            )}
+          </div>
+          <section>
+            <h2 className="font-serif text-xl">Key ideas</h2>
+            <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink">
+              {opening.keyIdeas.map((idea) => (
+                <li key={idea} className="flex gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass" aria-hidden="true" />
+                  <span>{idea}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          {opening.traps && opening.traps.length > 0 ? (
+            <section className="rounded-2xl border border-danger/30 bg-danger-soft p-4">
+              <h2 className="font-serif text-xl text-danger">Traps and pitfalls</h2>
+              <ul className="mt-2 space-y-3">
+                {opening.traps.map((trap) => (
+                  <li key={trap.name}>
+                    <p className="text-sm font-medium text-ink">{trap.name}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-ink/90">{trap.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </aside>
+      </div>
+    </article>
+  );
+}
+
+function Meta({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded-full border border-line bg-panel px-2.5 py-1 text-xs text-muted">{children}</span>
+  );
+}
+
+function ModeButton({
+  selected,
+  onClick,
+  children,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  children: string;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={cx(
+        "rounded-full px-4 py-1.5 text-sm font-medium",
+        selected ? "bg-brass text-on-brass" : "text-muted hover:text-ink",
+      )}
+    >
+      {children}
+    </button>
+  );
+}

@@ -1,0 +1,54 @@
+export type Side = "white" | "black";
+
+export type Style = "aggressive" | "positional" | "solid";
+
+export type Difficulty = "beginner" | "intermediate" | "advanced";
+
+export type CategoryId = "open" | "semi-open" | "closed" | "indian" | "flank";
+
+export type Square = `${"a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"}${
+  | "1"
+  | "2"
+  | "3"
+  | "4"
+  | "5"
+  | "6"
+  | "7"
+  | "8"}`;
+
+export interface Trap {
+  name: string;
+  description: string;
+}
+
+export interface Variation {
+  name: string;
+  moves: string[];
+  annotations?: Record<number, string>;
+  arrows?: Record<number, [Square, Square][]>;
+}
+
+export interface Opening {
+  id: string;
+  name: string;
+  eco: string;
+  side: Side;
+  category: CategoryId;
+  style: Style;
+  difficulty: Difficulty;
+  moves: string[];
+  summary: string;
+  keyIdeas: string[];
+  traps?: Trap[];
+  variations: Variation[];
+  annotations?: Record<number, string>;
+  arrows?: Record<number, [Square, Square][]>;
+}
+
+export interface StudyLine {
+  id: string;
+  name: string;
+  moves: string[];
+  annotations?: Record<number, string>;
+  arrows?: Record<number, [Square, Square][]>;
+}
