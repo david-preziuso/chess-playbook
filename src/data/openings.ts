@@ -38,10 +38,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Italian is the friendliest way into open games. White puts the bishop on c4, aims at f7, and only then decides whether to keep the position quiet or blow the center open. The main line here is the Giuoco Pianissimo: small moves, a safe king, and a prepared d4.",
     keyIdeas: [
-      "White wants the bishop on the a2–g8 diagonal and a later d3–d4 break.",
-      "White's c3 gives the bishop a retreat and stops ...Nd4.",
-      "Black develops with ...Nf6, ...d6, and ...a6, then tucks the bishop to a7.",
-      "The Nbd2–f1–g3 maneuver is White's typical knight tour before any pawn storm.",
+      "White's bishop on c4 aims straight at f7, the weakest square near Black's king.",
+      "White plays c3 so the bishop can drop back to c2 if attacked, and so Black's knight can't jump to d4.",
+      "Black develops calmly with ...Nf6, ...d6 and ...a6, then tucks the bishop back to a7, where it is safe.",
+      "Neither side rushes. White often moves the b1-knight to d2, f1 and g3 before starting any attack.",
     ],
     traps: [
       {
@@ -108,10 +108,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Ruy Lopez is the great positional opening of 1.e4. White's bishop on b5 puts indirect pressure on the knight that defends e5, and the Closed line that follows is a full strategic battle. White prepares d4 with c3, Re1, and h3; Black expands with ...b5, ...Na5, and ...c5.",
     keyIdeas: [
-      "The bishop on b5 ties Black to the defense of e5 without committing White to an early trade.",
-      "Re1 stands behind the e-pawn so that d4 will not hang e4.",
-      "White's h3 stops ...Bg4 from pinning the knight before the center opens.",
-      "Black's counterplay is ...c5 and pressure along the half-open files, not a passive defense of e5.",
+      "The bishop on b5 attacks the knight that guards e5, so Black always has to keep an eye on that pawn.",
+      "White's rook goes to e1 to protect the e4-pawn, so pushing d4 later doesn't leave e4 hanging.",
+      "White plays h3 so Black's bishop can't come to g4 and pin the f3-knight to the queen.",
+      "Black should not just sit and defend e5. The active plan is ...c5 and using the files that open.",
     ],
     traps: [
       {
@@ -175,10 +175,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Scotch opens the center on move three. White trades on d4, then usually damages Black's queenside with Nxc6 in the Mieses variation. Black's queen comes to e7, pinning the advanced e-pawn, and the resulting position is open, concrete, and rich in small tactics.",
     keyIdeas: [
-      "White's d4 on move three trades a pawn for fast piece play and an open d-file.",
-      "Nxc6 leaves Black with doubled c-pawns and a half-open b-file as compensation.",
-      "Qe7 pins the e5-pawn to the king, so Qe2 is the move that unpins it.",
-      "...Ba6 pins c4 against the queen. Defend that pawn before you develop the b1-knight.",
+      "White pushes d4 on move three to open the center right away and get the pieces out fast.",
+      "After Nxc6, Black's c-pawns are doubled, but Black gets an open b-file for the rook in return.",
+      "Black's queen on e7 pins the e5-pawn to White's king, so White answers with Qe2 to unpin it.",
+      "Black's bishop on a6 pins White's c4-pawn to the queen on e2. Protect c4 before you bring out the b1-knight.",
     ],
     traps: [
       {
@@ -243,10 +243,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The King's Gambit offers the f-pawn for a half-open f-file and a faster attack. In the Kieseritzky line Black holds the pawn with ...g5 and ...g4, and White plants a knight on e5. It is sharp, old, and still perfectly playable if both sides know why the king on e1 needs air.",
     keyIdeas: [
-      "White's compensation is the f-file, faster development, and the chance to attack before Black castles.",
-      "3.Nf3 is the move that stops ...Qh4+.",
-      "Black's pawn on f4 is a shield and a target. ...g5 holds it; h4 undermines it.",
-      "The knight on e5 is the anchor of White's position. ...Bd6 is how Black challenges it.",
+      "White gives up the f-pawn to open the f-file, get the pieces out faster and attack before Black castles.",
+      "3.Nf3 is important: it stops Black's queen from giving check on h4.",
+      "Black's extra pawn on f4 shields Black but is also a target. ...g5 holds it; White hits back with h4.",
+      "A White knight on e5 holds the position together. Black challenges it with ...Bd6.",
     ],
     traps: [
       {
@@ -311,10 +311,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Vienna develops the queen's knight before choosing a plan. The gambit with 3.f4 is a cousin of the King's Gambit, with the knight already on c3 so that ...Qh4+ is less frightening. Black accepts, plants a knight on e4, and pins c3 with ...Bb4.",
     keyIdeas: [
-      "Nc3 is a flexible second move: f4, Bc4, and g3 are all still available.",
-      "In the gambit, the knight on e4 and the pin ...Bb4 both attack c3. Bd2 is the calm answer.",
-      "White wants to castle and use the half-open f-file.",
-      "Black should develop the bishop, castle, and not cling to the extra material if development lags.",
+      "Nc3 keeps White's options open: f4, Bc4 and g3 are all still possible next.",
+      "In the gambit line, Black's knight on e4 and bishop on b4 both hit c3. The calm answer is Bd2.",
+      "White wants to castle short and use the f-file once the f-pawn has been traded.",
+      "Black should develop the bishop and castle. Holding on to an extra pawn isn't worth falling behind.",
     ],
     traps: [
       {
@@ -361,10 +361,10 @@ export const openings: readonly Opening[] = [
     summary:
       "Petrov's Defense answers 2.Nf3 with 2...Nf6, attacking e4 instead of defending e5. The position stays symmetrical for a move, then Black kicks the knight with ...d6 and only then captures on e4. The result is a solid, classical center with few early tactics and a lot of maneuvering.",
     keyIdeas: [
-      "3...d6 is the move that makes the opening sound. Taking on e4 at once loses.",
-      "After ...Nxe4, Bd3 asks the knight to declare itself.",
-      "Both sides castle short and fight over the d5-pawn with c4.",
-      "Black's position is sturdy. The counterplay is ...c6, ...Bf5 or ...Bg4, and a timely ...c5, not a wild attack.",
+      "Black must play 3...d6 first. Taking White's e4-pawn at once loses material.",
+      "After Black's knight takes on e4, White plays Bd3 to challenge it and make it decide where to go.",
+      "Both sides castle short, and White plays c4 to attack Black's pawn on d5.",
+      "Black's position is solid. Play ...c6, bring the bishop to f5 or g4 and look for ...c5, not a wild attack.",
     ],
     traps: [
       {
@@ -422,10 +422,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Najdorf is the great fighting defense against 1.e4. Black plays ...a6 to control b5, then ...e5 to kick the d4-knight, accepting a hole on d5 in return for space and the half-open c-file. In the English Attack both sides castle on opposite wings and pawn-storm the enemy king.",
     keyIdeas: [
-      "...a6 stops Nb5 and Bb5 and prepares a later ...b5.",
-      "...e5 gains space and drives the knight from d4. The cost is the d5-square.",
-      "White's plan is f3, Qd2, O-O-O, g4, and h4.",
-      "Black's plan is ...Nbd7, ...b5, and counterplay down the c-file before the kingside storm lands.",
+      "...a6 stops White's knight or bishop from landing on b5 and prepares ...b5 later.",
+      "...e5 gains space and kicks White's knight off d4, but it leaves a hole on d5 for White's pieces.",
+      "White's usual plan is to castle queenside and throw the g- and h-pawns at Black's king.",
+      "Black races on the other side with ...Nbd7, ...b5 and the c-file before White's attack arrives.",
     ],
     traps: [
       {
@@ -489,10 +489,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Dragon puts the dark-squared bishop on g7, where it stares down the long diagonal. White's sharpest answer is the Yugoslav Attack: Be3, f3, Qd2, Bc4, and queenside castling, then a pawn storm with h4–h5. Black's counterplay is a rook on the c-file and a knight on e5, often with a sacrifice on c3.",
     keyIdeas: [
-      "The bishop on g7 is the Dragon. Open the long diagonal and it becomes enormous.",
-      "White's attack runs Bh6, h4, and h5, trying to trade the Dragon bishop and open the h-file.",
-      "Black's rook belongs on c8. The exchange sacrifice ...Rxc3 is a standard resource, not a desperation.",
-      "...Ne5 attacks the bishop and supports both ...Nc4 and the sacrifice on c3.",
+      "Black's bishop on g7 is the \"Dragon\". If the long diagonal opens, it becomes Black's best piece.",
+      "White tries to trade off that bishop with Bh6, then push h4 and h5 to open the h-file at Black's king.",
+      "Black's rook belongs on c8. Giving it up for White's c3-knight (...Rxc3) is a normal, strong idea here.",
+      "...Ne5 attacks White's bishop and supports both ...Nc4 and the rook sacrifice on c3.",
     ],
     traps: [
       {
@@ -555,10 +555,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The French challenges e4 with ...d5 after 1...e6. White usually pushes e5, and the pawn chain e5–d4 against d5 and c5 defines the opening. Black accepts a restricted light-squared bishop in return for a solid center and a clear plan against d4.",
     keyIdeas: [
-      "The structure is a chain. White plays on the kingside; Black plays against d4 with ...c5.",
-      "...Nc6, ...Qb6, and pressure down the c-file are Black's counterplay.",
-      "The light-squared bishop on c8 is the problem piece. ...b6 and ...Ba6, or a later ...f6, are ways to activate it.",
-      "White uses f4, Nf3, and sometimes Qg4 to turn the space advantage into an attack.",
+      "The pawns lock into a chain. White attacks on the kingside; Black attacks White's d4-pawn with ...c5.",
+      "Black adds pressure on d4 with ...Nc6 and ...Qb6, then uses the c-file.",
+      "Black's bishop on c8 is stuck behind its own pawns. ...b6 and ...Ba6, or later ...f6, help it get out.",
+      "White uses the extra space to attack, with f4, Nf3 and sometimes Qg4.",
     ],
     traps: [
       {
@@ -623,10 +623,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Caro-Kann supports ...d5 with ...c6, so the light-squared bishop is not locked in the way it is in the French. In the classical line Black develops that bishop to f5, meets h4–h5 with a small retreat, and reaches a solid position with no structural weaknesses. It is one of the soundest defenses to 1.e4.",
     keyIdeas: [
-      "...c6 supports d5 without blocking the c8-bishop.",
-      "Develop the bishop to f5 or g4 before you play ...e6.",
-      "White's h4–h5 is the try to bother the bishop. ...h6 gives it a retreat square on h7.",
-      "After the bishops are traded, Black castles and looks for ...c5 or a quiet endgame.",
+      "...c6 supports Black's d5-pawn without blocking in the c8-bishop.",
+      "Bring the bishop out to f5 or g4 before you play ...e6, or it gets stuck behind the pawns.",
+      "White pushes the h-pawn to chase the bishop. ...h6 gives it a safe square on h7.",
+      "Once the bishops are traded, Black castles and either plays ...c5 or heads for a calm endgame.",
     ],
     traps: [
       {
@@ -691,10 +691,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Pirc lets White build a classical center and then counterattacks it with a kingside fianchetto. Black does not occupy the center with pawns on move one. The plan is to castle, play ...c6 or ...e5, and chip at d4 once the pieces are out. It is flexible, a little passive if you delay the breaks, and very sound.",
     keyIdeas: [
-      "White is allowed a pawn center. Black's compensation is the bishop on g7 and a later pawn break.",
-      "...c6 prepares ...b5 and keeps ...d5 or ...e5 available.",
-      "White's a4 is a useful restraining move against ...b5.",
-      "Choose a break — ...e5, ...c5, or ...b5 — and play it. A Pirc with no break is just a smaller position.",
+      "Black lets White build a big pawn center, then fights it with the bishop on g7 and a pawn push.",
+      "...c6 prepares ...b5 and keeps ...d5 or ...e5 ready for later.",
+      "White often plays a4 to stop Black's ...b5.",
+      "Pick one pawn push to hit White's center (...e5, ...c5 or ...b5) and play it. Without one, Black gets squeezed.",
     ],
     traps: [
       {
@@ -752,10 +752,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Scandinavian challenges e4 on the first move. Black recaptures on d5 with the queen, loses a tempo to Nc3, and then develops quickly around that queen on a5. It is direct, easy to learn, and gives Black active pieces if the queen is not left wandering in the center.",
     keyIdeas: [
-      "3.Nc3 gains a tempo on the queen. 3...Qa5 is the classical square; 3...Qd6 is the modern one.",
-      "Get the light-squared bishop out to f5 or g4 before ...e6.",
-      "...c6 supports the center and gives the queen a retreat.",
-      "...Bb4 pins the knight that has been chasing the queen since move three.",
+      "Black's queen comes out early, so 3.Nc3 chases it. Move it to a5 (classical) or d6 (modern).",
+      "Get the light-squared bishop out to f5 or g4 before you play ...e6.",
+      "...c6 supports the center and gives the queen a safe square to drop back to.",
+      "...Bb4 pins the knight that has been chasing Black's queen since move three.",
     ],
     traps: [
       {
@@ -809,10 +809,10 @@ export const openings: readonly Opening[] = [
     summary:
       "Alekhine's Defense invites White's pawns forward with 1...Nf6 and then attacks the overextended center. It is a hypermodern opening with a concrete sting: if White pushes too many pawns without developing, they become targets; if Black never undermines them, the space advantage just rolls forward.",
     keyIdeas: [
-      "1...Nf6 provokes e5. The knight will be kicked again by c4, and that is part of the plan.",
-      "...d6 is the first chip at the e5-pawn. ...Bg4 pins the knight that defends the center.",
-      "White should develop (Nf3, Be2, O-O) before pushing every pawn.",
-      "Black's counterplay is ...c5 or ...dxe5 once the pieces are out, not an early all-in attack.",
+      "1...Nf6 tempts White to push the pawn to e5. The knight gets chased again by c4, and that's part of the plan.",
+      "...d6 starts attacking White's advanced e5-pawn, and ...Bg4 pins the knight that defends it.",
+      "White should develop (Nf3, Be2, castle) before pushing every pawn forward.",
+      "Black hits back with ...c5 or by taking on e5 once the pieces are out, not with an early all-out attack.",
     ],
     traps: [
       {
@@ -867,10 +867,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Queen's Gambit offers the c-pawn, and in the Accepted Black actually takes it. The pawn is a loan: Black gives it back with ...c5 and ...a6, and in return the pieces come out freely, including the light-squared bishop to b7. White recaptures, castles, and uses the half-open c-file and a central pawn majority.",
     keyIdeas: [
-      "The c4-pawn is not a gift. Take it, develop, and return it with ...c5.",
+      "Taking the c4-pawn is fine, but don't try to keep it. Develop, then give it back with ...c5.",
       "...a6 and ...b5 gain space and let the bishop reach b7, its best square.",
-      "White plays Qe2 and Rd1 so that the d-file is ready when the center opens.",
-      "Black should not fall behind in development while holding onto the pawn.",
+      "White puts the queen on e2 and a rook on d1, ready for when the center opens.",
+      "Black must not fall behind in development by trying to hold on to the extra pawn.",
     ],
     traps: [
       {
@@ -919,10 +919,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Queen's Gambit Declined is the classical answer to 1.d4. Black holds d5 with ...e6, develops solidly, and looks for the right moment to capture on c4 and play ...Nd5 or ...e5. White pins the f6-knight with Bg5 and puts a rook on the c-file. It is the blueprint for closed positional chess.",
     keyIdeas: [
-      "Black keeps a firm foothold on d5 and only gives it up when ...Nd5 or ...e5 follows.",
-      "Bg5 pins the knight on f6. ...Be7 breaks that pin.",
-      "The c-file is White's runway. Rc1, and later cxd5 or pressure after ...dxc4, is the plan.",
-      "...c6 supports d5 and prepares the freeing ...dxc4 and ...Nd5.",
+      "Black keeps a solid pawn on d5 and only lets it go when a good follow-up such as ...Nd5 or ...e5 is ready.",
+      "White's bishop on g5 pins Black's f6-knight to the queen. ...Be7 breaks that pin.",
+      "White uses the c-file: a rook goes to c1, then White trades on d5, or presses down the file if Black takes on c4.",
+      "...c6 supports d5 and prepares ...dxc4 and ...Nd5 to free Black's position.",
     ],
     traps: [
       {
@@ -980,10 +980,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Slav supports d5 with ...c6 so the light-squared bishop can develop to f5, the piece the Queen's Gambit Declined struggles to activate. White stops ...b5 with a4, recaptures the pawn, and Black pins the knight with ...Bb4. It is solid, concrete, and one of the most reliable answers to 1.d4.",
     keyIdeas: [
-      "...c6 holds d5 without shutting in the c8-bishop.",
-      "Take on c4 only when the bishop can come to f5.",
-      "White's a4 stops ...b5, the move that would try to hold the extra pawn.",
-      "...Bb4 pins the c3-knight. White breaks the pin with Qe2 or Bd2 and plays for e4.",
+      "...c6 holds the d5-pawn without blocking in the c8-bishop.",
+      "Only take White's c4-pawn when your bishop can come out to f5 next.",
+      "White plays a4 to stop ...b5, the move Black would use to hang on to the extra pawn.",
+      "Black's bishop on b4 pins White's c3-knight. White breaks the pin with Qe2 or Bd2, then pushes e4.",
     ],
     traps: [
       {
@@ -1042,10 +1042,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The King's Indian lets White build a broad center and then strikes back with ...e5 and a kingside attack. In the classical Mar del Plata, White closes the center with d5 and expands on the queenside, while Black reroutes a knight via e7 and prepares ...f5. It is a race, and both plans are clear.",
     keyIdeas: [
-      "The bishop on g7 is blocked by ...e5 for a while. The kingside pawn storm is what opens it.",
-      "After d5, White's play is c5, b4, and a queenside minority or majority attack.",
-      "Black's play is ...Ne7, ...Nd7, ...f5, and ...f4. Don't defend passively on the queenside.",
-      "King safety depends on who is faster. Castle early, then commit to your wing.",
+      "Black's bishop on g7 is blocked by its own e5-pawn for a while. Pushing the kingside pawns frees it.",
+      "Once White pushes d5 and the center locks, White attacks on the queenside with c5 and b4.",
+      "Black attacks on the kingside with ...Ne7, ...Nd7, ...f5 and ...f4. Don't waste time defending the queenside.",
+      "It's a race. Castle early, then commit to attacking on your side of the board.",
     ],
     traps: [
       {
@@ -1109,10 +1109,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Nimzo-Indian pins the c3-knight with ...Bb4 and threatens to double White's c-pawns. In the Rubinstein variation White ignores the pin for a move, plays e3 and Bd3, and fights in the center. Black strikes with ...d5 and ...c5, gives the pawn back, and develops the knight to c6. It is the most classical of the Indian defenses.",
     keyIdeas: [
-      "The pin on c3 is the point. Trading on c3 doubles White's pawns only if you then attack them.",
-      "Rubinstein (4.e3) declines to spend a tempo on a3 and just develops.",
-      "...c5 and ...d5 together stop White from owning the center for free.",
-      "After ...dxc4 and ...Nc6, Black has easy development and pressure on d4.",
+      "Black's b4-bishop pins White's c3-knight. Trading it doubles White's pawns, so then attack them.",
+      "In the Rubinstein (4.e3), White doesn't spend a move on a3 and just develops.",
+      "Black plays ...c5 and ...d5 together so White can't take the center for free.",
+      "After ...dxc4 and ...Nc6, Black's pieces come out easily and press on White's d4-pawn.",
     ],
     traps: [
       {
@@ -1169,10 +1169,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Grünfeld looks like a King's Indian for two moves, then strikes with ...d5. In the Exchange variation White builds a huge pawn center and Black attacks it with ...c5, ...Nc6, and the bishop on g7. White's rook on b1 is the modern way to use the half-open b-file while the center pawns stay mobile.",
     keyIdeas: [
-      "Black gives White the pawn center on purpose. The counterplay is ...c5 and the long diagonal.",
-      "Rb1 discourages ...Qb6 and eyes b7 once the center opens.",
-      "...Nc6 adds pressure to d4. The knight belongs there, not on d7, in the exchange line.",
-      "Don't play ...e6 and ...b6 passively. If the center pawns are allowed to roll, the opening has failed.",
+      "Black lets White build a big pawn center on purpose, then attacks it with ...c5 and the bishop on g7.",
+      "White's rook on b1 stops Black's queen coming to b6 and eyes the b7-pawn.",
+      "Black's knight belongs on c6, adding pressure to d4, not on d7.",
+      "Don't play slowly. If White's center pawns are allowed to roll forward, Black is in trouble.",
     ],
     traps: [
       {
@@ -1231,10 +1231,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Queen's Indian fights for e4 with a bishop on b7 instead of pinning the knight as in the Nimzo. White fianchettoes, Black develops calmly, and ...Ne4 is the move that plants a piece in the center. It is positional, resilient, and a natural partner to the Nimzo-Indian when White has played Nf3 instead of Nc3.",
     keyIdeas: [
-      "...b6 and ...Bb7 fight for e4 and the long diagonal.",
-      "White's bishop on g2 opposes that bishop. Control of e4 is the theme.",
-      "...Ne4 is the freeing jump. Play it before White can comfortably push e4.",
-      "Against 4.a3, don't let the b7-bishop get buried behind ...d5 with no ...c5.",
+      "Black plays ...b6 and ...Bb7 to fight for the e4-square along the long diagonal.",
+      "White's bishop on g2 faces Black's bishop on the same diagonal. Whoever controls e4 does well.",
+      "...Ne4 frees Black's position. Play it before White can push e4 comfortably.",
+      "Against 4.a3, don't bury the b7-bishop behind ...d5 without also playing ...c5.",
     ],
     traps: [
       {
@@ -1281,10 +1281,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Catalan is a Queen's Gambit with a fianchetto. White gives up the c-pawn in the Open variation and trusts the bishop on g2 to make Black's queenside uncomfortable. Black takes, plays ...a6 and ...b5, and opposes the long diagonal with ...Bb7. The pawn comes back; the diagonal is the real argument.",
     keyIdeas: [
-      "The bishop on g2 is the opening. Every central trade makes it stronger.",
-      "In the Open Catalan, Qc2 wins the pawn back or forces Black to spend time holding it.",
-      "...a6, ...b5, and ...Bb7 is Black's clean way to develop and blunt that bishop.",
-      "Look at a8 before you push pawns on the long diagonal. The bishop on g2 bites.",
+      "White's bishop on g2 is the heart of the opening. Every trade in the center makes it stronger.",
+      "If Black takes on c4, White plays Qc2 to win the pawn back or make Black waste time holding it.",
+      "...a6, ...b5 and ...Bb7 is Black's cleanest way to develop and block that bishop.",
+      "Black must watch the a8-rook: once the pawns on the long diagonal move, the g2-bishop can win it.",
     ],
     traps: [
       {
@@ -1332,10 +1332,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The London develops the dark-squared bishop to f4 before the e-pawn steps to e3, so the bishop is not buried. The setup is the same against almost anything: d4, Nf3, Bf4, e3, c3, Nbd2. It is easy to learn, hard to refute, and only dull if White never chooses between e4 and a queenside plan.",
     keyIdeas: [
-      "Bishop to f4 first, then e3. That is the whole move-order trick.",
-      "Against ...Bd6, Bg3 keeps the bishop. Trading on d6 gives Black the half-open e-file.",
-      "The plan is c3, Nbd2, and then either e4 or a slow queenside expansion.",
-      "Black's counterplay is ...c5. Meet it with c3 and calm development, not a panicked c4.",
+      "Play the bishop to f4 first, then e3. In the other order the bishop gets stuck behind the e3-pawn.",
+      "If Black offers a trade with ...Bd6, drop back to g3. Trading on d6 opens the e-file for Black.",
+      "White's plan is c3 and Nbd2, then either push e4 or slowly gain space on the queenside.",
+      "Black's counterattack is ...c5. Answer it with c3 and calm development, not a panicked c4.",
     ],
     traps: [
       {
@@ -1389,10 +1389,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Dutch stakes a claim on e4 with 1...f5 and accepts a looser king in return. The Leningrad, the line here, is a King's Indian with ...f5 already played: fianchetto, castle, and prepare ...e5. It is aggressive and unbalancing, and it punishes a White player who treats it like a normal closed game.",
     keyIdeas: [
-      "...f5 controls e4 and weakens the king. You need the bishop on g7 and a plan, not just the pawn move.",
-      "The Leningrad break is ...e5, often prepared by ...d6 and ...Qe8.",
-      "White fianchettoes, plays c4, and looks at the hole on e6 and the half-open e-file if the center opens.",
-      "The Stonewall (...d5 and ...e6) is sturdier and leaves the c8-bishop with a problem to solve.",
+      "...f5 controls e4 but loosens Black's king. Get the bishop to g7 and have a plan.",
+      "In the Leningrad setup, Black's key pawn push is ...e5, often prepared with ...d6 and ...Qe8.",
+      "White puts the bishop on g2, plays c4, and aims at the weak e6-square once the center opens.",
+      "The Stonewall (...d5 and ...e6) is sturdier, but Black's c8-bishop then has trouble getting out.",
     ],
     traps: [
       {
@@ -1456,10 +1456,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The English starts with 1.c4, a Sicilian played a move early with an extra tempo. Against 1...e5 the main line is a reversed Dragon: White fianchettoes, Black occupies d5, and the bishop on g2 does the long-range work. It is flexible, positional, and full of Sicilian ideas seen from the other side.",
     keyIdeas: [
-      "You are playing a Sicilian as White, with an extra move. Use it to castle and then choose the break.",
-      "The bishop on g2 pressures d5. Trades in the center usually help that bishop.",
-      "...Nb6 steps off the long diagonal and eyes the queenside.",
-      "If Black plays ...Bb4 and ...e4, have Ng5 or Ne1 ready for the knight on f3.",
+      "It's like a Sicilian with colors reversed and an extra move for White. Castle first, then pick your pawn push.",
+      "White's bishop on g2 aims at d5. Trades in the center usually help that bishop.",
+      "Black's knight goes to b6 to get out of the bishop's way and eye the queenside.",
+      "If Black plays ...Bb4 and ...e4, have Ng5 or Ne1 ready so the f3-knight isn't trapped.",
     ],
     traps: [
       {
@@ -1517,10 +1517,10 @@ export const openings: readonly Opening[] = [
     summary:
       "The Réti refuses to occupy the center on move one and attacks it from the flanks instead. Nf3, c4, a kingside fianchetto, and often b3 and Bb2 put both bishops on long diagonals aimed at d5 and e5. It is hypermodern, flexible, and at its best when White does eventually strike with d4 or cxd5.",
     keyIdeas: [
-      "Nf3 and c4 pressure d5 without committing the d-pawn.",
-      "The double fianchetto (Bg2 and Bb2) is the picture of the opening.",
-      "Hypermodern does not mean never playing d4. The flank pressure sets the break up.",
-      "If Black builds d5, e5, and c5, you need a pawn break. Waiting forever lets the center become a wall.",
+      "Nf3 and c4 put pressure on d5 without moving White's d-pawn yet.",
+      "Both of White's bishops sit on long diagonals, on g2 and b2.",
+      "Starting on the flank doesn't mean never playing d4. The side pressure is there to set it up.",
+      "If Black builds a big center with d5, e5 and c5, push a pawn to challenge it. Waiting lets it become a wall.",
     ],
     traps: [
       {
