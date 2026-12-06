@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T22:57:11.435056+00:00",
+  "title": "Design System: Chess Openings Cheat Sheet",
+  "extensions": {
+    "colorMeta": {
+      "brass": {
+        "role": "primary",
+        "displayName": "Brass",
+        "purpose": "Dark-theme accent: selection, primary actions, brand mark, focus ring.",
+        "tonalRamp": [
+          "#302513",
+          "#503e20",
+          "#6f572c",
+          "#9f7d3f",
+          "#c59a4f",
+          "#e6bc71",
+          "#f1d9af",
+          "#faf2e3"
+        ]
+      },
+      "brass-light": {
+        "role": "primary",
+        "displayName": "Brass (light)",
+        "purpose": "Light-theme accent, a deep copper.",
+        "tonalRamp": [
+          "#3f210e",
+          "#693817",
+          "#8f4f23",
+          "#a97756",
+          "#be987f",
+          "#d4bbab",
+          "#e7d9d0",
+          "#f6f1ee"
+        ]
+      },
+      "on-brass": {
+        "role": "primary",
+        "displayName": "On Brass",
+        "purpose": "Text on brass fills.",
+        "tonalRamp": [
+          "#2d251a",
+          "#463f35",
+          "#5e5950",
+          "#837f79",
+          "#a19e99",
+          "#c1bfbc",
+          "#dcdbd9",
+          "#f3f2f2"
+        ]
+      },
+      "beginner": {
+        "role": "secondary",
+        "displayName": "Beginner",
+        "purpose": "Difficulty: beginner (dark theme).",
+        "tonalRamp": [
+          "#1d2922",
+          "#304539",
+          "#436150",
+          "#608a73",
+          "#77ab8e",
+          "#91cfad",
+          "#c1e4d1",
+          "#e9f5ef"
+        ]
+      },
+      "intermediate": {
+        "role": "secondary",
+        "displayName": "Intermediate",
+        "purpose": "Difficulty: intermediate (dark theme); shares the brass hue.",
+        "tonalRamp": [
+          "#302513",
+          "#503e20",
+          "#6f572c",
+          "#9f7d3f",
+          "#c59a4f",
+          "#e6bc71",
+          "#f1d9af",
+          "#faf2e3"
+        ]
+      },
+      "advanced": {
+        "role": "secondary",
+        "displayName": "Advanced",
+        "purpose": "Difficulty: advanced (dark theme).",
+        "tonalRamp": [
+          "#332228",
+          "#543943",
+          "#76505e",
+          "#a97387",
+          "#d18ea7",
+          "#f2afc8",
+          "#f8d2e0",
+          "#fceff4"
+        ]
+      },
+      "good": {
+        "role": "secondary",
+        "displayName": "Good",
+        "purpose": "Scores and correct answers.",
+        "tonalRamp": [
+          "#22281f",
+          "#394333",
+          "#505e48",
+          "#728666",
+          "#8da67f",
+          "#abc999",
+          "#cce3bf",
+          "#edf5e8"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger",
+        "purpose": "Traps panel and wrong moves.",
+        "tonalRamp": [
+          "#342321",
+          "#563a37",
+          "#79514d",
+          "#ad746d",
+          "#d69088",
+          "#f3b2ab",
+          "#f8d4d0",
+          "#fdf0ee"
+        ]
+      },
+      "club-night": {
+        "role": "neutral",
+        "displayName": "Club Night",
+        "purpose": "Dark-theme canvas.",
+        "tonalRamp": [
+          "#252722",
+          "#3f403c",
+          "#585a56",
+          "#7f807d",
+          "#9e9e9c",
+          "#bfbfbe",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "felt-panel": {
+        "role": "neutral",
+        "displayName": "Felt Panel",
+        "purpose": "Dark-theme cards and panels.",
+        "tonalRamp": [
+          "#242820",
+          "#3e413a",
+          "#575a54",
+          "#7e807c",
+          "#9d9f9b",
+          "#bfc0bd",
+          "#dbdcda",
+          "#f2f2f2"
+        ]
+      },
+      "felt-panel-raised": {
+        "role": "neutral",
+        "displayName": "Felt Panel Raised",
+        "purpose": "Dark-theme hover fill.",
+        "tonalRamp": [
+          "#23281e",
+          "#3d4138",
+          "#575b52",
+          "#7e817a",
+          "#9d9f9a",
+          "#bec0bd",
+          "#dbdcda",
+          "#f2f2f2"
+        ]
+      },
+      "chalk-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "purpose": "Dark-theme text.",
+        "tonalRamp": [
+          "#272625",
+          "#41403d",
+          "#5b5956",
+          "#827f7b",
+          "#a19e98",
+          "#c3bfb8",
+          "#dfdbd3",
+          "#f6f2ec"
+        ]
+      },
+      "smoke-muted": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "purpose": "Dark-theme meta text.",
+        "tonalRamp": [
+          "#282623",
+          "#433f3a",
+          "#5e5952",
+          "#867f74",
+          "#a69d90",
+          "#c6beb3",
+          "#dfdbd5",
+          "#f4f2f0"
+        ]
+      },
+      "baize-line": {
+        "role": "neutral",
+        "displayName": "Baize Line",
+        "purpose": "Dark-theme hairlines.",
+        "tonalRamp": [
+          "#24281f",
+          "#3d4236",
+          "#575b51",
+          "#7e8179",
+          "#9d9f99",
+          "#bec0bc",
+          "#dbdcda",
+          "#f2f2f2"
+        ]
+      },
+      "parchment-bg": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "purpose": "Light-theme canvas.",
+        "tonalRamp": [
+          "#272624",
+          "#41403c",
+          "#5c5954",
+          "#837f78",
+          "#a29e95",
+          "#c4bfb4",
+          "#e1dbcf",
+          "#f7f2e9"
+        ]
+      },
+      "parchment-panel": {
+        "role": "neutral",
+        "displayName": "Parchment Panel",
+        "purpose": "Light-theme cards and panels.",
+        "tonalRamp": [
+          "#272625",
+          "#41403e",
+          "#5b5957",
+          "#827f7c",
+          "#a19e99",
+          "#c3bfb9",
+          "#dfdbd5",
+          "#f7f2eb"
+        ]
+      },
+      "walnut-ink": {
+        "role": "neutral",
+        "displayName": "Walnut Ink",
+        "purpose": "Light-theme text.",
+        "tonalRamp": [
+          "#2d251f",
+          "#453f3a",
+          "#5e5854",
+          "#837f7b",
+          "#a19e9b",
+          "#c1bfbd",
+          "#dcdbda",
+          "#f3f2f2"
+        ]
+      },
+      "parchment-line": {
+        "role": "neutral",
+        "displayName": "Parchment Line",
+        "purpose": "Light-theme hairlines.",
+        "tonalRamp": [
+          "#292623",
+          "#443f3a",
+          "#5f5851",
+          "#877e73",
+          "#a89d8f",
+          "#cbbead",
+          "#e7dac9",
+          "#f6f2ec"
+        ]
+      },
+      "board-light-square": {
+        "role": "neutral",
+        "displayName": "Light Square",
+        "purpose": "Board light squares, both themes.",
+        "tonalRamp": [
+          "#2a2620",
+          "#463f35",
+          "#62584a",
+          "#8c7e69",
+          "#ad9c82",
+          "#d1bd9e",
+          "#f0d9b5",
+          "#faf1e5"
+        ]
+      },
+      "board-dark-square": {
+        "role": "neutral",
+        "displayName": "Dark Square",
+        "purpose": "Board dark squares, both themes.",
+        "tonalRamp": [
+          "#30241b",
+          "#513d2c",
+          "#71553e",
+          "#a17958",
+          "#bf9878",
+          "#d5bba6",
+          "#e7d9cd",
+          "#f7f1ed"
+        ]
+      },
+      "board-frame": {
+        "role": "neutral",
+        "displayName": "Walnut Frame",
+        "purpose": "Board frame, both themes.",
+        "tonalRamp": [
+          "#33241a",
+          "#4e3d32",
+          "#65574d",
+          "#897e76",
+          "#a59d97",
+          "#c4bebb",
+          "#dedbd9",
+          "#f3f2f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening name on its page; one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Library family headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card names and panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ideas, traps, help text."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Opening summary."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows and control labels."
+      },
+      "notation": {
+        "displayName": "Notation",
+        "purpose": "Moves, ECO codes, counts, percentages, times."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Opening cards at rest."
+      },
+      {
+        "name": "board",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.25), 0 4px 6px -4px rgb(0 0 0 / 0.25)",
+        "purpose": "Walnut board frame."
+      },
+      {
+        "name": "floating",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Player menus, popovers, overlays."
+      }
+    ],
+    "motion": [
+      {
+        "name": "card-lift",
+        "value": "translateY(-2px), Tailwind transition 150ms",
+        "purpose": "Opening card hover."
+      },
+      {
+        "name": "mini-piece",
+        "value": "300ms cubic-bezier(0.2, 0.7, 0.3, 1)",
+        "purpose": "Mini-board piece moves on hover replay."
+      },
+      {
+        "name": "player-fade",
+        "value": "250ms ease-out",
+        "purpose": "Player controls appearing."
+      },
+      {
+        "name": "player-pop",
+        "value": "160ms ease-out, 6px rise + 0.98 scale",
+        "purpose": "Player menus opening."
+      },
+      {
+        "name": "shake",
+        "value": "420ms ease-in-out",
+        "purpose": "Wrong move in practice."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce disables shake, flash, fade, pop and mini-piece transitions",
+        "purpose": "Accessibility fallback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brass pill for the one primary action on a screen (Print).",
+      "html": "<button class=\"ds-btn-primary\">Print sheet</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--accent,#e2b15a);color:var(--on-accent,#1c1408);border:0;border-radius:9999px;padding:6px 14px;font:500 14px/1.25 Outfit,'Avenir Next',sans-serif;cursor:pointer;transition:filter .15s}.ds-btn-primary:hover{filter:brightness(1.08)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#e2b15a);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Panel pill with a hairline border; border turns brass on hover.",
+      "html": "<button class=\"ds-btn-outline\">Hint</button>",
+      "css": ".ds-btn-outline{background:var(--surface,#1c2018);color:var(--ink,#f3eee6);border:1px solid var(--line,#34392d);border-radius:9999px;padding:6px 12px;font:500 14px/1.25 Outfit,sans-serif;cursor:pointer;transition:border-color .15s}.ds-btn-outline:hover{border-color:var(--accent,#e2b15a)}.ds-btn-outline:focus-visible{outline:2px solid var(--accent,#e2b15a);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment-selected",
+      "description": "Pill track with a micro-label; the selected option fills brass.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Style\"><span class=\"ds-seg-label\">Style</span><button class=\"ds-seg-opt\" aria-pressed=\"true\">All</button><button class=\"ds-seg-opt\" aria-pressed=\"false\">Aggressive</button><button class=\"ds-seg-opt\" aria-pressed=\"false\">Positional</button><button class=\"ds-seg-opt\" aria-pressed=\"false\">Solid</button></div>",
+      "css": ".ds-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line,#34392d);background:var(--surface,#1c2018);border-radius:9999px;font-family:Outfit,sans-serif}.ds-seg-label{padding:0 6px;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#b7ad9f)}.ds-seg-opt{border:0;background:transparent;color:var(--ink,#f3eee6);border-radius:9999px;padding:4px 6px;font:500 12px/1.2 Outfit,sans-serif;cursor:pointer;transition:background-color .15s}.ds-seg-opt:hover{background:var(--surface-2,#262b20)}.ds-seg-opt[aria-pressed=true]{background:var(--accent,#e2b15a);color:var(--on-accent,#1c1408)}.ds-seg-opt:focus-visible{outline:2px solid var(--accent,#e2b15a);outline-offset:2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Pill search with a muted icon; border turns brass on focus.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M10.2 10.2 13 13\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"Search name, ECO, or moves\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#34392d);background:var(--surface,#1c2018);border-radius:9999px;padding:6px 12px;color:var(--muted,#b7ad9f);transition:border-color .15s}.ds-search:focus-within{border-color:var(--accent,#e2b15a)}.ds-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;color:var(--ink,#f3eee6);font:400 14px Outfit,sans-serif}.ds-search input::placeholder{color:var(--muted,#b7ad9f);opacity:.8}"
+    },
+    {
+      "name": "Difficulty Chip",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Soft-filled pill in the difficulty color, always with its word.",
+      "html": "<span class=\"ds-chip ds-chip-tag\">Positional</span> <span class=\"ds-chip ds-chip-beginner\">Beginner</span> <span class=\"ds-chip ds-chip-intermediate\">Intermediate</span> <span class=\"ds-chip ds-chip-advanced\">Advanced</span>",
+      "css": ".ds-chip{display:inline-block;border-radius:9999px;padding:2px 8px;font:500 11px/1.4 Outfit,sans-serif;border:1px solid}.ds-chip-tag{border-color:var(--line,#34392d);color:var(--muted,#b7ad9f);font-weight:400}.ds-chip-beginner{color:var(--beginner,#8fceab);background:var(--beginner-soft,rgba(143,206,171,.16));border-color:color-mix(in srgb,var(--beginner,#8fceab) 50%,transparent)}.ds-chip-intermediate{color:var(--intermediate,#e2b15a);background:var(--intermediate-soft,rgba(226,177,90,.16));border-color:color-mix(in srgb,var(--intermediate,#e2b15a) 50%,transparent)}.ds-chip-advanced{color:var(--advanced,#f0a3c0);background:var(--advanced-soft,rgba(240,163,192,.16));border-color:color-mix(in srgb,var(--advanced,#f0a3c0) 50%,transparent)}"
+    },
+    {
+      "name": "Opening Card",
+      "kind": "card",
+      "refersTo": "card-opening",
+      "description": "Panel card with a 4px difficulty edge, mini board, serif name, mono moves; lifts and turns brass on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-top\"><div class=\"ds-card-board\" aria-hidden=\"true\"></div><div><div class=\"ds-card-meta\"><span class=\"ds-card-eco\">C50</span><span>White</span></div><h4 class=\"ds-card-title\">Italian Game</h4></div></div><p class=\"ds-card-moves\">1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5</p><p class=\"ds-card-lead\">The Italian is the friendliest way into open games.</p></a>",
+      "css": ".ds-card{display:block;width:320px;text-decoration:none;background:var(--surface,#1c2018);border:1px solid var(--line,#34392d);border-left:4px solid var(--beginner,#8fceab);border-radius:16px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--ink,#f3eee6);transition:transform .15s,border-color .15s;font-family:Outfit,sans-serif}.ds-card:hover{transform:translateY(-2px);border-top-color:var(--accent,#e2b15a);border-right-color:var(--accent,#e2b15a);border-bottom-color:var(--accent,#e2b15a)}.ds-card:hover .ds-card-title{color:var(--accent,#e2b15a)}.ds-card:focus-visible{outline:2px solid var(--accent,#e2b15a);outline-offset:2px}.ds-card-top{display:flex;gap:12px}.ds-card-board{width:72px;height:72px;flex-shrink:0;background:repeating-conic-gradient(#b58863 0 25%,#f0d9b5 0 50%) 0 0/18px 18px}.ds-card-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted,#b7ad9f)}.ds-card-eco{font-family:'IBM Plex Mono',monospace;color:var(--accent,#e2b15a);letter-spacing:.03em}.ds-card-title{margin:4px 0 0;font:520 20px/1.25 Fraunces,Palatino,serif}.ds-card-moves{margin:10px 0 0;font:400 11px 'IBM Plex Mono',monospace;opacity:.85}.ds-card-lead{margin:6px 0 0;font-size:12px;line-height:1.375;opacity:.8}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "description": "Sticky blurred header: brass ♞ tile, serif wordmark with tracked subtitle, Library link and round theme toggle.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-tile\">♞</span><span class=\"ds-brand-name\">Chess Openings<span>Cheat sheet</span></span></a><nav class=\"ds-nav\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Library</a><button class=\"ds-theme\" aria-label=\"Switch to light mode\">☀</button></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line,#34392d);background:color-mix(in srgb,var(--bg,#12140f) 85%,transparent);backdrop-filter:blur(12px)}.ds-brand{display:flex;align-items:center;gap:10px;text-decoration:none}.ds-brand-tile{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--accent,#e2b15a);color:var(--on-accent,#1c1408);font:20px/1 Fraunces,serif}.ds-brand-name{font:520 18px/1 Fraunces,serif;color:var(--ink,#f3eee6);letter-spacing:-.01em}.ds-brand-name span{display:block;margin-top:4px;font:500 11px Outfit,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--muted,#b7ad9f)}.ds-nav{margin-left:auto;display:flex;align-items:center;gap:8px}.ds-nav-link{padding:6px 12px;border-radius:9999px;font:500 14px Outfit,sans-serif;color:var(--ink,#f3eee6);text-decoration:none}.ds-nav-link[aria-current=page]{background:var(--accent-soft,rgba(226,177,90,.16))}.ds-nav-link:hover{color:var(--accent,#e2b15a)}.ds-theme{display:grid;place-items:center;width:36px;height:36px;border-radius:9999px;border:1px solid var(--line,#34392d);background:var(--surface,#1c2018);color:var(--ink,#f3eee6);cursor:pointer}.ds-theme:hover{border-color:var(--accent,#e2b15a);color:var(--accent,#e2b15a)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Club Room",
+    "overview": "The app feels like a chess club after hours: dark felt, a lamp throwing warm light across one corner, a walnut board, brass fittings, and a book of openings open on the table. Dark is the default theme; a parchment light theme exists for daytime and for paper. A faint brass glow bleeds in from the top-left of every page (a 900×420px radial gradient at 22% accent) — the lamp.\n\nDensity is moderate and studious. Cards pack a mini board, notation, tags and a usage bar into a small footprint, but every element has room to breathe. Serif titles carry the voice of the opening book; a clean geometric sans does the work; monospace is reserved for anything that is chess notation or a number. The accent is rare: it marks what is selected, what is primary, and what is the brand — never decoration.\n\nThe board itself is the hero of every opening page, in classic tournament wood colors set in a dark walnut frame. The demo player overlays it with its own fixed dark controls, like a video player, so it looks identical in both themes.",
+    "keyCharacteristics": [
+      "Dark felt surfaces with warm chalk-white ink; parchment and walnut in light mode.",
+      "Fraunces serif for names and section titles; Outfit for everything else; IBM Plex Mono for notation, ECO codes and counts.",
+      "Brass as the single accent, used for selection, primary actions and the brand mark.",
+      "Three difficulty colors (green, amber, rose) that always travel with a word.",
+      "Pills and soft 16px cards with hairline borders; almost no shadow.",
+      "A printable mode that strips the room away and leaves black ink on white paper."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Brass marks selection, primary action or the brand, and nothing else. If two brass things on a screen are not both \"selected\" or \"primary\", one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Named Token Rule",
+        "body": "Never write a hex in a component for a themed color; use the Tailwind name so dark, light and print all follow. The only hex values in components are the board, the player and the white/black side discs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word With the Color Rule",
+        "body": "Difficulty color always appears next to its word (chip, legend, dot + label). Color alone never carries the meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scoresheet Rule",
+        "body": "Anything a player could write on a scoresheet — moves, ECO codes, counts, percentages, times — is set in Plex Mono. Prose never is.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Book Title Rule",
+        "body": "Fraunces is for names and section titles only; never for body copy, buttons or labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Felt Table Rule",
+        "body": "Surfaces are flat and tonal. A shadow means \"this is an object on the table\" (board, popover), never \"this is important\".",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the Tailwind color names (`bg-panel`, `text-ink`, `border-line`, `bg-brass`) so dark, light and print themes all follow.",
+      "Do set moves, ECO codes, counts, percentages and times in IBM Plex Mono.",
+      "Do put a difficulty word next to every difficulty color (chip, dot + label, legend).",
+      "Do make every new control a pill with a 1px line border, and select it with brass.",
+      "Do check anything on the Sheet view in print preview: white background, no chrome, cards that don't split.",
+      "Do give every animation a `prefers-reduced-motion` fallback, as the shake, flash, fade, pop and mini-board transitions already have."
+    ],
+    "donts": [
+      "Don't use brass for decoration, large fills or body text; it marks selection, primary action and the brand only.",
+      "Don't use Fraunces for body copy, buttons or labels.",
+      "Don't add shadows to show importance; depth is tonal, and shadows are for objects on the table.",
+      "Don't theme the board or the player overlay; their colors are fixed in both themes.",
+      "Don't hard-code hex values in components for themed colors."
+    ]
+  }
+}
