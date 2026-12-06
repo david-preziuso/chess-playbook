@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import { categoryById } from "../data/categories.ts";
+import { DifficultyMark } from "./DifficultyMark.tsx";
+import { UsageStat } from "./UsageStat.tsx";
+import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
+import { formatShare, usageOf } from "../lib/usage.ts";
 import { formatMoves, titleCase } from "../lib/notation.ts";
 import type { Opening } from "../types.ts";
 
@@ -35,10 +39,13 @@ export function OpeningCard({
           <span className="font-medium text-ink">{opening.name}</span>
           <span className="font-mono text-[11px] text-muted">{opening.eco}</span>
         </span>
-        <span className="mt-0.5 flex items-center gap-2 text-xs text-muted">
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
           <SideDot side={opening.side} />
           {titleCase(opening.side)}
-          {score ? <span className="ml-auto font-mono text-good">{score.correct}/{score.total}</span> : null}
+          <span className={cx("h-2 w-2 rounded-full", difficultyTone[opening.difficulty].dot)} aria-hidden="true" />
+          <span className={difficultyTone[opening.difficulty].text}>{titleCase(opening.difficulty)}</span>
+          <span className="ml-auto font-mono text-ink">{formatShare(usageOf(opening.id))}</span>
+          {score ? <span className="font-mono text-good">{score.correct}/{score.total}</span> : null}
         </span>
       </Link>
     );
@@ -47,7 +54,10 @@ export function OpeningCard({
   return (
     <Link
       to={`/opening/${opening.id}`}
-      className="group flex h-full flex-col rounded-2xl border border-line bg-panel p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brass"
+      className={cx(
+        "group flex h-full flex-col rounded-2xl border border-line border-l-4 bg-panel p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-y-brass hover:border-r-brass",
+        difficultyTone[opening.difficulty].edge,
+      )}
     >
       <span className="flex items-center justify-between gap-2">
         <span className="font-mono text-xs tracking-wide text-brass">{opening.eco}</span>
@@ -64,9 +74,12 @@ export function OpeningCard({
         {formatMoves(opening.moves)}
       </span>
       <span className="mt-3 line-clamp-2 text-sm leading-snug text-muted">{opening.keyIdeas[0]}</span>
+      <span className="mt-4 block">
+        <UsageStat openingId={opening.id} />
+      </span>
       <span className="mt-auto flex items-center gap-2 pt-4 text-xs text-muted">
         <Chip>{titleCase(opening.style)}</Chip>
-        <Chip>{titleCase(opening.difficulty)}</Chip>
+        <DifficultyMark difficulty={opening.difficulty} />
         {score ? (
           <span className="ml-auto font-mono text-good">
             Best {score.correct}/{score.total}

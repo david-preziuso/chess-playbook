@@ -19,6 +19,12 @@
   --color-good-soft: var(--good-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-beginner: var(--beginner);
+  --color-beginner-soft: var(--beginner-soft);
+  --color-intermediate: var(--intermediate);
+  --color-intermediate-soft: var(--intermediate-soft);
+  --color-advanced: var(--advanced);
+  --color-advanced-soft: var(--advanced-soft);
 }
 
 :root {
@@ -35,6 +41,12 @@
   --good-soft: rgba(29, 107, 69, 0.12);
   --danger: #9a3b32;
   --danger-soft: rgba(154, 59, 50, 0.1);
+  --beginner: #1d6b45;
+  --beginner-soft: rgba(29, 107, 69, 0.14);
+  --intermediate: #8a5a12;
+  --intermediate-soft: rgba(138, 90, 18, 0.14);
+  --advanced: #8d3d62;
+  --advanced-soft: rgba(141, 61, 98, 0.14);
   color-scheme: light;
 }
 
@@ -52,6 +64,12 @@
   --good-soft: rgba(183, 215, 164, 0.12);
   --danger: #f0a198;
   --danger-soft: rgba(240, 161, 152, 0.12);
+  --beginner: #8fceab;
+  --beginner-soft: rgba(143, 206, 171, 0.16);
+  --intermediate: #e2b15a;
+  --intermediate-soft: rgba(226, 177, 90, 0.16);
+  --advanced: #f0a3c0;
+  --advanced-soft: rgba(240, 163, 192, 0.16);
   color-scheme: dark;
 }
 

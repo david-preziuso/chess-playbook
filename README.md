@@ -13,7 +13,7 @@ The dev server starts on port **4731**. `npm test` checks that every main line a
 
 ## Features
 
-- **Library** of 25 openings, grouped by first move: 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty.
+- **Library** of 25 openings, grouped by first move: 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty. Beginner, intermediate, and advanced are color-coded. Each opening shows how often it appears in the Lichess masters database.
 - **Opening page** with the ECO code, who the line is for, a short summary, key ideas, and the common traps.
 - **Demo**: play, pause, step, reset, jump to the end, and a speed slider from 0.5s to 3s per move. Arrow keys step. Space plays and pauses. The last move is highlighted, idea arrows show up when the line has them, and the move list jumps to any position.
 - **Practice**: you play your side, the app answers with the book move. A wrong move shakes the board. Hint shows the right move. The score is correct-on-the-first-try over the moves you had to find.

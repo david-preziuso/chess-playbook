@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "./data/categories.ts";
 import { openings } from "./data/openings.ts";
+import { MASTER_GAMES, openingUsage } from "./data/usage.ts";
 import { validateOpenings } from "./lib/line.ts";
 
 const REQUIRED_NAMES = [
@@ -62,5 +63,18 @@ describe("opening book", () => {
 
   it("plays every main line and variation with only legal moves", () => {
     expect(validateOpenings(openings)).toEqual([]);
+  });
+
+  it("has master-game usage for every opening", () => {
+    expect(MASTER_GAMES).toBeGreaterThan(1_000_000);
+    for (const opening of openings) {
+      const usage = openingUsage[opening.id];
+      expect(usage, opening.id).toBeDefined();
+      if (!usage) continue;
+      expect(usage.moves.length).toBeGreaterThan(0);
+      expect(usage.games).toBeGreaterThan(0);
+      expect(usage.games).toBeLessThan(MASTER_GAMES);
+      expect(usage.white + usage.draws + usage.black).toBe(usage.games);
+    }
   });
 });

@@ -20,7 +20,7 @@ export function LibraryPage() {
   }, []);
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-20 lg:self-start">
         <Filters
           filters={filters}
@@ -37,9 +37,9 @@ export function LibraryPage() {
             Chess Openings Cheat Sheet
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted">
-            Twenty-five classical openings, with the moves, the plans, and a board that plays them
-            back. Search by name, ECO code, or a move such as Bb5, then watch the line or sit down
-            and play your side of it.
+            Twenty-five classical openings, with the moves, the plans, and how often each one shows
+            up in master games. Search by name, ECO code, or a move such as Bb5, then watch the line
+            or sit down and play your side of it.
           </p>
           {last ? (
             <Link

@@ -40,13 +40,14 @@ export function CheatSheetPage() {
           Print
         </button>
       </div>
-      <div className="no-print mb-8 rounded-2xl border border-line bg-panel p-4">
+      <div className="no-print mb-8">
         <Filters
           filters={filters}
           onChange={(partial) => setFilters((current) => ({ ...current, ...partial }))}
           onReset={() => setFilters(DEFAULT_FILTERS)}
           active={active}
           countLabel={`${visible.length} on this sheet`}
+          layout="wide"
         />
       </div>
       <CheatSheet openings={visible} />

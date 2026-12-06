@@ -11,8 +11,10 @@ import { bestForOpening, writeLastOpening } from "../lib/storage.ts";
 import type { Opening } from "../types.ts";
 import { Board } from "./Board.tsx";
 import { DemoControls } from "./DemoControls.tsx";
+import { DifficultyMark } from "./DifficultyMark.tsx";
 import { MoveList } from "./MoveList.tsx";
 import { PracticeMode } from "./PracticeMode.tsx";
+import { UsageStat } from "./UsageStat.tsx";
 
 export function OpeningDetail({ opening }: { opening: Opening }) {
   const lines = studyLines(opening);
@@ -72,7 +74,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
           <Meta>ECO {opening.eco}</Meta>
           <Meta>For {titleCase(opening.side)}</Meta>
           <Meta>{titleCase(opening.style)}</Meta>
-          <Meta>{titleCase(opening.difficulty)}</Meta>
+          <DifficultyMark difficulty={opening.difficulty} />
           {best ? (
             <Meta>
               Best {best.correct}/{best.total}
@@ -80,6 +82,9 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
           ) : null}
         </div>
         <p className="mt-4 text-base leading-relaxed text-ink/90">{opening.summary}</p>
+        <div className="mt-4">
+          <UsageStat openingId={opening.id} variant="detail" />
+        </div>
       </header>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]">
