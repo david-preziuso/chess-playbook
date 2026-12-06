@@ -10,7 +10,10 @@ interface EndScreenProps {
   onAutoplayNextChange: (on: boolean) => void;
   onReplay: () => void;
   onPractice: () => void;
-  onNext: () => void;
+  /** `byUser` is true for a click, false when the countdown runs out. */
+  onNext: (byUser: boolean) => void;
+  /** False after an automatic step, so a page left open doesn't cycle through every opening. */
+  countdown: boolean;
 }
 
 const RING_RADIUS = 21;
@@ -28,12 +31,13 @@ export function EndScreen({
   onReplay,
   onPractice,
   onNext,
+  countdown,
 }: EndScreenProps) {
   const [cancelled, setCancelled] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(NEXT_COUNTDOWN_MS / 1000);
   // The countdown only runs while the tab is in view, and starts over when it comes back.
   const [hidden, setHidden] = useState(() => typeof document !== "undefined" && document.hidden);
-  const counting = Boolean(nextName) && autoplayNext && !cancelled && !hidden;
+  const counting = Boolean(nextName) && countdown && autoplayNext && !cancelled && !hidden;
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.hidden);
@@ -45,7 +49,7 @@ export function EndScreen({
     if (!counting) return;
     setSecondsLeft(NEXT_COUNTDOWN_MS / 1000);
     const started = Date.now();
-    const timer = window.setTimeout(onNext, NEXT_COUNTDOWN_MS);
+    const timer = window.setTimeout(() => onNext(false), NEXT_COUNTDOWN_MS);
     const ticker = window.setInterval(() => {
       setSecondsLeft(Math.max(1, Math.ceil((NEXT_COUNTDOWN_MS - (Date.now() - started)) / 1000)));
     }, 250);
@@ -86,7 +90,7 @@ export function EndScreen({
         <div className="flex flex-col items-center gap-2">
           <button
             type="button"
-            onClick={onNext}
+            onClick={() => onNext(true)}
             className="group inline-flex items-center gap-3 rounded-full bg-player-accent py-1.5 pl-1.5 pr-4 text-left text-sm font-semibold text-player-ink shadow-lg shadow-black/40 hover:brightness-110"
           >
             <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-player-ink/15">
@@ -125,15 +129,17 @@ export function EndScreen({
                 Cancel
               </button>
             ) : null}
-            <label className="inline-flex cursor-pointer items-center gap-1.5">
-              <input
-                type="checkbox"
-                checked={autoplayNext}
-                onChange={(event) => onAutoplayNextChange(event.target.checked)}
-                className="accent-player-accent"
-              />
-              Autoplay next opening
-            </label>
+            {countdown ? (
+              <label className="inline-flex cursor-pointer items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  checked={autoplayNext}
+                  onChange={(event) => onAutoplayNextChange(event.target.checked)}
+                  className="accent-player-accent"
+                />
+                Autoplay next opening
+              </label>
+            ) : null}
           </div>
         </div>
       ) : null}

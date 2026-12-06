@@ -49,7 +49,10 @@ interface DemoPlayerProps {
   flipped: boolean;
   onFlip: () => void;
   nextOpeningName: string | null;
-  onNextOpening: () => void;
+  /** `byUser` is false when the end screen's countdown moves on by itself. */
+  onNextOpening: (byUser: boolean) => void;
+  /** When false the end screen offers the next opening but never counts down to it. */
+  countdownToNext: boolean;
   onPractice: () => void;
   reducedMotion: boolean;
 }
@@ -78,6 +81,7 @@ export function DemoPlayer({
   onFlip,
   nextOpeningName,
   onNextOpening,
+  countdownToNext,
   onPractice,
   reducedMotion,
 }: DemoPlayerProps) {
@@ -325,6 +329,7 @@ export function DemoPlayer({
             onReplay={playback.play}
             onPractice={onPractice}
             onNext={onNextOpening}
+            countdown={countdownToNext}
           />
         ) : null}
 

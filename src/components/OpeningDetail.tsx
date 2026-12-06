@@ -20,6 +20,8 @@ import { UsageStat } from "./UsageStat.tsx";
 
 interface AutoplayState {
   autoplay?: boolean;
+  /** True when the end screen's countdown opened this page, rather than the user. */
+  byCountdown?: boolean;
 }
 
 function nextOpeningAfter(opening: Opening): Opening | null {
@@ -37,9 +39,14 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
   const reducedMotion = useReducedMotion();
   const navigate = useNavigate();
   const location = useLocation();
+  // An opening the countdown moved on to is not one the user picked: it doesn't become
+  // "Continue with…" in the library, and its own end screen doesn't count down again.
+  const arrivedByCountdown = (location.state as AutoplayState | null)?.byCountdown === true;
+  const [autoArrival, setAutoArrival] = useState(arrivedByCountdown);
   const [seenOpening, setSeenOpening] = useState(opening.id);
   if (seenOpening !== opening.id) {
     setSeenOpening(opening.id);
+    setAutoArrival(arrivedByCountdown);
     setLineId("main");
     setMode("demo");
     setFlipped(false);
@@ -76,10 +83,15 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
     writeRate(next);
   }, [setRate]);
 
-  const goToNextOpening = useCallback(() => {
-    if (!nextOpening) return;
-    navigate(`/opening/${nextOpening.id}`, { state: { autoplay: true } satisfies AutoplayState });
-  }, [navigate, nextOpening]);
+  const goToNextOpening = useCallback(
+    (byUser: boolean) => {
+      if (!nextOpening) return;
+      navigate(`/opening/${nextOpening.id}`, {
+        state: { autoplay: true, byCountdown: !byUser } satisfies AutoplayState,
+      });
+    },
+    [navigate, nextOpening],
+  );
 
   // Arriving from the end screen's "Next" starts the new opening's demo at once.
   const autoplayRequested = (location.state as AutoplayState | null)?.autoplay === true;
@@ -91,7 +103,10 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
   }, [autoplayRequested, play, navigate, location.pathname]);
 
   useEffect(() => {
-    writeLastOpening(opening.id);
+    if (!autoArrival) writeLastOpening(opening.id);
+  }, [opening.id, autoArrival]);
+
+  useEffect(() => {
     document.title = `${opening.name} · Chess Openings Cheat Sheet`;
     window.scrollTo(0, 0);
   }, [opening.id, opening.name]);
@@ -134,6 +149,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
                 onFlip={() => setFlipped((current) => !current)}
                 nextOpeningName={nextOpening?.name ?? null}
                 onNextOpening={goToNextOpening}
+                countdownToNext={!autoArrival}
                 onPractice={() => setMode("practice")}
                 reducedMotion={reducedMotion}
               />
