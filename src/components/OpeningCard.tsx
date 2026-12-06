@@ -49,7 +49,7 @@ export function OpeningCard({
           {titleCase(opening.side)}
           <span className={cx("h-2 w-2 rounded-full", difficultyTone[opening.difficulty].dot)} aria-hidden="true" />
           <span className={difficultyTone[opening.difficulty].text}>{titleCase(opening.difficulty)}</span>
-          <span className="ml-auto font-mono text-ink" title="Approximate share of master games">
+          <span className="ml-auto font-mono text-ink" title="How often masters play it (approximate share of master games)">
             {formatApproxShare(usageOf(opening.id))}
           </span>
           {score ? <span className="font-mono text-good">{score.correct}/{score.total}</span> : null}
@@ -80,7 +80,9 @@ export function OpeningCard({
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="font-mono tracking-wide text-brass">{opening.eco}</span>
+            <span className="font-mono tracking-wide text-muted" title="ECO code: this opening’s catalogue number">
+              {opening.eco}
+            </span>
             <span className="inline-flex items-center gap-1.5 text-muted">
               <SideDot side={opening.side} />
               {titleCase(opening.side)}

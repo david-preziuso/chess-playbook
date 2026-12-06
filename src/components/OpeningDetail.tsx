@@ -117,15 +117,20 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-brass">{category.title}</p>
         <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">{opening.name}</h1>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Meta>ECO {opening.eco}</Meta>
+          <DifficultyMark difficulty={opening.difficulty} />
           <Meta>For {titleCase(opening.side)}</Meta>
           <Meta>{titleCase(opening.style)}</Meta>
-          <DifficultyMark difficulty={opening.difficulty} />
           {best ? (
             <Meta>
-              Best {best.correct}/{best.total}
+              Best practice {best.correct}/{best.total}
             </Meta>
           ) : null}
+          <span
+            className="self-center px-1 font-mono text-xs text-muted"
+            title="ECO code: this opening’s catalogue number in the Encyclopaedia of Chess Openings"
+          >
+            ECO {opening.eco}
+          </span>
         </div>
         <p className="mt-4 text-base leading-relaxed text-ink/90">{opening.summary}</p>
       </header>
@@ -174,7 +179,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
             <div className="min-h-16 rounded-xl border border-line bg-panel px-4 py-3" aria-live="polite">
               {ply === 0 ? (
                 <p className="text-sm leading-relaxed text-muted">
-                  Starting position. You play {titleCase(opening.side)}: drag your piece to make the book move.
+                  You play {titleCase(opening.side)}. Drag a piece, or tap it and then tap its square, to play each move of the line.
                 </p>
               ) : (
                 <p className="font-serif text-lg leading-snug text-ink">
@@ -186,7 +191,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-2 rounded-full border border-line bg-panel p-1" role="group" aria-label="Mode">
               <ModeButton selected={mode === "demo"} onClick={() => setMode("demo")}>
-                Demo
+                Watch
               </ModeButton>
               <ModeButton selected={mode === "practice"} onClick={() => setMode("practice")}>
                 Practice
@@ -202,11 +207,21 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
                 Flip board
               </button>
             ) : (
-              <p className="text-xs text-muted pointer-coarse:hidden">
-                Click the board to play or pause · press <kbd className="font-mono">?</kbd> for shortcuts
-              </p>
+              <button
+                type="button"
+                onClick={() => setMode("practice")}
+                className="inline-flex items-center gap-1.5 rounded-full border border-brass px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-brass-soft"
+              >
+                Now you try: play {titleCase(opening.side)}’s moves
+                <span aria-hidden="true">→</span>
+              </button>
             )}
           </div>
+          {mode === "demo" ? (
+            <p className="text-xs text-muted pointer-coarse:hidden">
+              Click the board to play or pause · press <kbd className="font-mono">?</kbd> for shortcuts
+            </p>
+          ) : null}
           {mode === "practice" ? (
             <PracticeMode
               side={opening.side}
@@ -256,7 +271,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
             {mode === "demo" ? (
               <p className="mt-3 text-xs text-muted">Click a move to jump to that position.</p>
             ) : (
-              <p className="mt-3 text-xs text-muted">Book moves appear here after you play them.</p>
+              <p className="mt-3 text-xs text-muted">Moves appear here as they are played.</p>
             )}
           </div>
           <section>

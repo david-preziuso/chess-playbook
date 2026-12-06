@@ -50,7 +50,14 @@ export function FamilySections({ families, variant, renderCard, printed }: Famil
               id={familySectionId(family.id)}
               className={cx("scroll-mt-32", groups.some((entry) => entry.prints) ? undefined : "print:hidden")}
             >
-              <h2 className={style.family}>{family.title}</h2>
+              {variant === "cards" ? (
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2 className={style.family}>{family.title}</h2>
+                  <p className="text-sm text-muted">{family.blurb}</p>
+                </div>
+              ) : (
+                <h2 className={style.family}>{family.title}</h2>
+              )}
               {groups.map(({ group, prints: groupPrints }) => (
                 <div key={group.id} className={cx(style.group, groupPrints ? undefined : "print:hidden")}>
                   {variant === "cards" ? (

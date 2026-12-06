@@ -25,7 +25,7 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="flex items-center gap-2 font-serif text-xl">
             How often it is played
-            <InfoTip label="Where this number comes from" text={note} align="left" />
+            <InfoTip label="Where this number comes from" text={note} align="right" />
           </h2>
           <p className="font-mono text-lg text-brass">{share}</p>
         </div>
@@ -53,8 +53,8 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
     <span className="block">
       <span className="flex items-center justify-between gap-2 text-[11px]">
         <span className="inline-flex items-center gap-1.5 text-muted">
-          Master games, approx.
-          <InfoTip label="Where the master games figure comes from" text={note} align="left" />
+          Popular with masters
+          <InfoTip label="Where the popularity figure comes from" text={note} align="left" />
         </span>
         <span className="font-mono text-ink">{share}</span>
       </span>

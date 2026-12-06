@@ -6,6 +6,7 @@ import { FamilySections } from "../components/FamilySections.tsx";
 import { OpeningCard } from "../components/OpeningCard.tsx";
 import { CardsIcon, PrintIcon, SheetIcon } from "../components/player/icons.tsx";
 import { SheetView } from "../components/SheetView.tsx";
+import { StartHere } from "../components/StartHere.tsx";
 import { familySectionId } from "../data/categories.ts";
 import { getOpening, openings } from "../data/openings.ts";
 import { usePracticeScores } from "../hooks/useScores.ts";
@@ -122,6 +123,7 @@ export function LibraryPage() {
           <p className="text-[7pt] text-muted">Boards show each opening's key position.</p>
         </header>
       ) : null}
+      {view === "cards" && !active ? <StartHere /> : null}
       {/* On the printed sheet this is the key to the colored card edges. */}
       <DifficultyLegend className={cx("mt-3", view === "sheet" ? "print:mt-0 print:mb-[2mm]" : "print:hidden")} />
 

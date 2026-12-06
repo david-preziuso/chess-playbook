@@ -75,7 +75,7 @@ export function usePractice(
           return next;
         });
         setWrongTick((tick) => tick + 1);
-        setNote("Not the book move.");
+        setNote("That’s not the move in this line. Try again, or use Hint.");
         return false;
       }
       const firstTry = !misses.has(ply) && hint?.ply !== ply;

@@ -139,7 +139,7 @@ The board itself is the hero of every opening page, in classic tournament wood c
 A warm, low-saturation palette of felt, parchment and walnut, with one brass accent and three difficulty hues. Every color is a CSS variable in `src/index.css`, redefined under `.dark` and again under `@media print`; components use the Tailwind names (`bg-canvas`, `bg-panel`, `bg-panel-2`, `text-ink`, `text-muted`, `border-line`, `bg-brass`, `text-on-brass`, `text-beginner`…), never hex.
 
 ### Primary
-- **Brass** (dark: `brass`, light: `brass-light`): the brand mark tile, primary buttons (Print), the selected segment in every segmented control, the active sidebar row's border, focus rings (2px outline, 2px offset), ECO codes on cards, eyebrow labels, key-idea bullets, and the hover color of card titles. Its soft form (`--accent-soft`, 16% dark / 12% light) fills active chips and the active sidebar row.
+- **Brass** (dark: `brass`, light: `brass-light`): the brand mark tile, primary buttons (Print), the selected segment in every segmented control, the active sidebar row's border, focus rings (2px outline, 2px offset), eyebrow labels, key-idea bullets, and the hover color of card titles. Its soft form (`--accent-soft`, 16% dark / 12% light) fills active chips and the active sidebar row.
 - **On Brass** (`on-brass`): text on a brass fill.
 
 ### Secondary
@@ -230,12 +230,12 @@ Round, soft and unfussy. Every interactive control is a full pill: buttons, segm
 - **State:** selected = brass fill; difficulty options select to their soft color + 1px ring; the Color filter selects to a literal white or black disc. Unselected options hover to the raised panel fill. Every option is a real `button` with `aria-pressed`.
 
 ### Chips
-- **Tag** (style, ECO, side): 1px line border, muted text, 0.6875–0.75rem, pill.
+- **Tag** (style, side; the ECO code on the opening page is plain muted mono after the tags): 1px line border, muted text, 0.6875–0.75rem, pill.
 - **Difficulty:** soft fill, 50% border, solid text in the difficulty color, 500 weight.
 - **Active filter:** brass-soft fill, brass/50 border, ink text, trailing × — removes itself on click.
 
 ### Cards / Containers
-- **Opening card:** panel fill, 16px corners, 1px line border plus a 4px left edge in the difficulty color, 12px padding, `shadow-sm`. Top row: 108px mini board + ECO (brass mono), side disc, serif name, tags. Then the first moves in mono, one-line summary, and the master-usage bar pinned to the bottom. The whole card is the link (stretched `::after`); hover lifts 2px, turns the title and outer border brass, and replays the mini board's moves.
+- **Opening card:** panel fill, 16px corners, 1px line border plus a 4px left edge in the difficulty color, 12px padding, `shadow-sm`. Top row: 108px mini board + ECO (muted mono, quiet on purpose: beginners don't need it), side disc, serif name, tags. Then the first moves in mono, one-line summary, and the master-usage bar pinned to the bottom. The whole card is the link (stretched `::after`); hover lifts 2px, turns the title and outer border brass, and replays the mini board's moves.
 - **Panel:** panel fill, 16px corners, 1px line border, 16px padding (Moves, filters panel).
 - **Traps panel:** danger-soft fill with a 30% danger border; serif heading in danger.
 
@@ -249,6 +249,12 @@ Round, soft and unfussy. Every interactive control is a full pill: buttons, segm
 
 ### Demo player (signature)
 A video-style player over the board: a black gradient scrim rising from the bottom (black/90 → transparent over 144px), white controls, a brass timeline with ply ticks and gold chapter markers (`player-marker`), a hover preview of the position, a big brass round play button, captions as subtitles, and an end screen with replay / practise / next-opening countdown ring. Controls fade while playing (`player-fade` 250ms) and menus pop in (`player-pop` 160ms, 6px rise).
+
+### Start here panel
+The Library's first block for new players: one panel (16px corners, line border, panel fill) with a serif headline, one sentence on how to study, a quiet "Hide this" text button, and the beginner openings as sidebar-style rows under plain "As White" / "As Black" labels. Shown only in the Cards view with no filters active; never printed.
+
+### Practice board
+In practice the board accepts drag or tap-to-move. A tapped piece gets a 4px inset gold outline (`rgba(214,168,60,0.95)`) until the move is played or the piece is tapped again.
 
 ### Mini board
 A tiny key-position board with its own square colors, used on cards and the sheet. On hover it replays the line, each piece easing over 300ms (`cubic-bezier(0.2, 0.7, 0.3, 1)`).

@@ -5,12 +5,18 @@ export type FamilyId = "e4" | "d4" | "flank";
 export interface Family {
   id: FamilyId;
   title: string;
+  /** What the first move means, in words a beginner can follow. */
+  blurb: string;
 }
 
 export const FAMILIES: readonly Family[] = [
-  { id: "e4", title: "1.e4" },
-  { id: "d4", title: "1.d4" },
-  { id: "flank", title: "Flank" },
+  { id: "e4", title: "1.e4", blurb: "White opens by moving the king’s pawn two squares." },
+  { id: "d4", title: "1.d4", blurb: "White opens by moving the queen’s pawn two squares." },
+  {
+    id: "flank",
+    title: "Flank",
+    blurb: "White opens from the side, usually with c4 or Nf3, and fights for the center from a distance.",
+  },
 ];
 
 export function familySectionId(family: FamilyId): string {

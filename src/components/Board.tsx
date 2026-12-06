@@ -1,5 +1,5 @@
-import { memo, useCallback, useEffect, useRef, type CSSProperties } from "react";
-import { Chessboard, type PieceDropHandlerArgs, type PieceHandlerArgs } from "react-chessboard";
+import { memo, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Chessboard, type PieceDropHandlerArgs, type PieceHandlerArgs, type SquareHandlerArgs } from "react-chessboard";
 import type { Side } from "../types.ts";
 
 interface Highlight {
@@ -69,6 +69,10 @@ export const Board = memo(function Board({
     );
   }, [feedbackKey]);
 
+  // Tap-to-move: tap one of your pieces, then the square it should go to. Easier than dragging on a phone.
+  const [selected, setSelected] = useState<{ square: string; fen: string } | null>(null);
+  const selectedSquare = interactive && selected?.fen === fen ? selected.square : null;
+
   const canDragPiece = useCallback(
     ({ piece }: PieceHandlerArgs) => {
       if (!interactive) return false;
@@ -79,14 +83,34 @@ export const Board = memo(function Board({
   );
 
   const onPieceDrop = useCallback(({ sourceSquare, targetSquare }: PieceDropHandlerArgs) => {
+    setSelected(null);
     if (!targetSquare || !onMoveRef.current) return false;
     return onMoveRef.current(sourceSquare, targetSquare);
   }, []);
+
+  const onSquareClick = useCallback(
+    ({ piece, square }: SquareHandlerArgs) => {
+      if (!interactive) return;
+      const ownPiece = piece ? (piece.pieceType.startsWith("w") ? "white" : "black") === turn : false;
+      if (ownPiece) {
+        setSelected(selectedSquare === square ? null : { square, fen });
+        return;
+      }
+      if (selectedSquare) {
+        setSelected(null);
+        onMoveRef.current?.(selectedSquare, square);
+      }
+    },
+    [interactive, turn, fen, selectedSquare],
+  );
 
   const squareStyles: Record<string, CSSProperties> = {};
   if (lastMove) {
     squareStyles[lastMove.from] = { backgroundColor: "rgba(214, 168, 60, 0.55)" };
     squareStyles[lastMove.to] = { backgroundColor: "rgba(214, 168, 60, 0.9)" };
+  }
+  if (selectedSquare) {
+    squareStyles[selectedSquare] = { boxShadow: "inset 0 0 0 4px rgba(214, 168, 60, 0.95)" };
   }
   if (hint) {
     squareStyles[hint.from] = { backgroundColor: "rgba(56, 148, 84, 0.55)" };
@@ -133,6 +157,7 @@ export const Board = memo(function Board({
               dropSquareStyle: { backgroundColor: "rgba(56, 148, 84, 0.45)" },
               canDragPiece,
               onPieceDrop,
+              onSquareClick,
             }}
           />
           {feedbackKey > 0 ? (

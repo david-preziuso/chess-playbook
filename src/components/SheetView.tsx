@@ -71,7 +71,7 @@ const SheetCard = memo(function SheetCard({
             {opening.name}
           </Link>
         </h4>
-        <span className="mt-0.5 shrink-0 font-mono text-[11px] text-brass print:text-[8pt]">{opening.eco}</span>
+        <span className="mt-0.5 shrink-0 font-mono text-[11px] text-muted print:text-[8pt]">{opening.eco}</span>
         <label
           className="no-print relative z-10 -my-0.5 inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-[10px] font-medium text-muted hover:border-brass hover:text-ink has-[:checked]:border-brass has-[:checked]:bg-brass-soft has-[:checked]:text-ink"
           title={picked ? "Remove from the printed sheet" : "Put on the printed sheet"}

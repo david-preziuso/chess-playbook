@@ -17,6 +17,7 @@ const RATE_KEY = "cocs-demo-rate";
 const CAPTIONS_KEY = "cocs-demo-captions";
 const AUTOPLAY_NEXT_KEY = "cocs-autoplay-next";
 const PRINT_PICKS_KEY = "cocs-print-picks";
+const START_HIDDEN_KEY = "cocs-start-hidden";
 
 export type ThemeName = "dark" | "light";
 
@@ -87,6 +88,17 @@ export function readCaptions(): boolean {
 export function writeCaptions(on: boolean): void {
   if (!canStore()) return;
   localStorage.setItem(CAPTIONS_KEY, on ? "on" : "off");
+}
+
+export function readStartHidden(): boolean {
+  if (!canStore()) return false;
+  return localStorage.getItem(START_HIDDEN_KEY) === "on";
+}
+
+export function writeStartHidden(hidden: boolean): void {
+  if (!canStore()) return;
+  if (hidden) localStorage.setItem(START_HIDDEN_KEY, "on");
+  else localStorage.removeItem(START_HIDDEN_KEY);
 }
 
 export function readAutoplayNext(): boolean {

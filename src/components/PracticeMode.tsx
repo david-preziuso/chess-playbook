@@ -33,8 +33,8 @@ export function PracticeMode({
   const status = done
     ? `${correct} of ${total} correct on the first try.`
     : waiting
-      ? (note ?? "Your move. Play the book continuation.")
-      : "Playing the book reply…";
+      ? (note ?? "Your turn. Play the next move of the line.")
+      : "Your opponent replies…";
 
   return (
     <div className="space-y-3" aria-live="polite">
