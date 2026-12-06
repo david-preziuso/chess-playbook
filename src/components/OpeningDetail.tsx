@@ -1,29 +1,42 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { categoryById } from "../data/categories.ts";
-import { studyLines } from "../data/openings.ts";
-import { usePlayback } from "../hooks/usePlayback.ts";
+import { openings, studyLines } from "../data/openings.ts";
+import { useDemoPlayback } from "../hooks/useDemoPlayback.ts";
 import { usePractice } from "../hooks/usePractice.ts";
+import { useReducedMotion } from "../hooks/useReducedMotion.ts";
 import { usePracticeScores } from "../hooks/useScores.ts";
 import { cx } from "../lib/cx.ts";
 import { positionAt } from "../lib/line.ts";
 import { opposite, titleCase } from "../lib/notation.ts";
-import { bestForOpening, writeLastOpening } from "../lib/storage.ts";
+import { bestForOpening, readRate, secondsPerMove, writeLastOpening, writeRate, type SpeedRate } from "../lib/storage.ts";
 import type { Opening } from "../types.ts";
 import { Board } from "./Board.tsx";
-import { DemoControls } from "./DemoControls.tsx";
 import { DifficultyMark } from "./DifficultyMark.tsx";
 import { MoveList } from "./MoveList.tsx";
+import { DemoPlayer } from "./player/DemoPlayer.tsx";
 import { PracticeMode } from "./PracticeMode.tsx";
 import { UsageStat } from "./UsageStat.tsx";
+
+interface AutoplayState {
+  autoplay?: boolean;
+}
+
+function nextOpeningAfter(opening: Opening): Opening | null {
+  const index = openings.findIndex((item) => item.id === opening.id);
+  if (index < 0 || openings.length < 2) return null;
+  return openings[(index + 1) % openings.length] ?? null;
+}
 
 export function OpeningDetail({ opening }: { opening: Opening }) {
   const lines = studyLines(opening);
   const [lineId, setLineId] = useState("main");
   const [mode, setMode] = useState<"demo" | "practice">("demo");
   const [flipped, setFlipped] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [rate, setRate] = useState<SpeedRate>(readRate);
+  const reducedMotion = useReducedMotion();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [seenOpening, setSeenOpening] = useState(opening.id);
   if (seenOpening !== opening.id) {
     setSeenOpening(opening.id);
@@ -39,31 +52,49 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
       annotations: opening.annotations,
       arrows: opening.arrows,
     };
-  const playback = usePlayback(line.moves, mode === "demo");
+  const playback = useDemoPlayback({
+    length: line.moves.length,
+    secondsPerMove: secondsPerMove(rate),
+    enabled: mode === "demo",
+    resetKey: `${opening.id}::${line.id}`,
+  });
   const practice = usePractice(opening.id, line.name, line.moves, opening.side, mode === "practice");
   const scores = usePracticeScores();
   const best = bestForOpening(scores, opening.id);
   const category = categoryById(opening.category);
   const ply = mode === "demo" ? playback.ply : practice.ply;
-  const position = positionAt(line.moves, ply);
+  // Only the practice board reads this; the demo player derives its own position.
+  const position = useMemo(() => positionAt(line.moves, ply), [line.moves, ply]);
   const markIndex = ply - 1;
   const annotation = markIndex >= 0 ? line.annotations?.[markIndex] : undefined;
   const arrows = markIndex >= 0 ? line.arrows?.[markIndex] : undefined;
   const orientation = flipped ? opposite(opening.side) : opening.side;
-  const animationMs = reducedMotion ? 0 : mode === "demo" ? Math.min(280, Math.round(playback.speed * 550)) : 220;
+  const nextOpening = nextOpeningAfter(opening);
+
+  const changeRate = useCallback((next: SpeedRate) => {
+    setRate(next);
+    writeRate(next);
+  }, [setRate]);
+
+  const goToNextOpening = useCallback(() => {
+    if (!nextOpening) return;
+    navigate(`/opening/${nextOpening.id}`, { state: { autoplay: true } satisfies AutoplayState });
+  }, [navigate, nextOpening]);
+
+  // Arriving from the end screen's "Next" starts the new opening's demo at once.
+  const autoplayRequested = (location.state as AutoplayState | null)?.autoplay === true;
+  const { play } = playback;
+  useEffect(() => {
+    if (!autoplayRequested) return;
+    play();
+    navigate(location.pathname, { replace: true, state: null });
+  }, [autoplayRequested, play, navigate, location.pathname]);
 
   useEffect(() => {
     writeLastOpening(opening.id);
     document.title = `${opening.name} · Chess Openings Cheat Sheet`;
     window.scrollTo(0, 0);
   }, [opening.id, opening.name]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   return (
     <article className="space-y-6">
@@ -87,32 +118,55 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)]">
         <section className="space-y-4">
           <div className="mx-auto w-full max-w-[480px]">
-            <Board
-              fen={position.fen}
-              orientation={orientation}
-              boardId={`demo-${opening.id}`}
-              lastMove={position.last}
-              arrows={arrows}
-              hint={mode === "practice" && practice.hint ? practice.hint : null}
-              interactive={mode === "practice" && practice.waitingForUser}
-              onMove={practice.onDrop}
-              animate={!reducedMotion}
-              animationMs={animationMs}
-              feedbackKey={mode === "practice" ? practice.wrongTick : 0}
-              label={`${opening.name} board`}
-            />
-          </div>
-          <div className="min-h-16 rounded-xl border border-line bg-panel px-4 py-3" aria-live="polite">
-            {ply === 0 ? (
-              <p className="text-sm leading-relaxed text-muted">
-                Starting position. The board is set for {titleCase(opening.side)}. Press play, or step with the arrow keys.
-              </p>
+            {mode === "demo" ? (
+              <DemoPlayer
+                key={opening.id}
+                boardId={`demo-${opening.id}`}
+                label={opening.name}
+                line={line}
+                lines={lines}
+                onLine={setLineId}
+                playback={playback}
+                rate={rate}
+                onRate={changeRate}
+                orientation={orientation}
+                flipped={flipped}
+                onFlip={() => setFlipped((current) => !current)}
+                nextOpeningName={nextOpening?.name ?? null}
+                onNextOpening={goToNextOpening}
+                onPractice={() => setMode("practice")}
+                reducedMotion={reducedMotion}
+              />
             ) : (
-              <p className="font-serif text-lg leading-snug text-ink">
-                {annotation ?? "The line continues without a note on this move."}
-              </p>
+              <Board
+                fen={position.fen}
+                orientation={orientation}
+                boardId={`demo-${opening.id}`}
+                lastMove={position.last}
+                arrows={arrows}
+                hint={practice.hint ? practice.hint : null}
+                interactive={practice.waitingForUser}
+                onMove={practice.onDrop}
+                animate={!reducedMotion}
+                animationMs={reducedMotion ? 0 : 220}
+                feedbackKey={practice.wrongTick}
+                label={`${opening.name} board`}
+              />
             )}
           </div>
+          {mode === "practice" ? (
+            <div className="min-h-16 rounded-xl border border-line bg-panel px-4 py-3" aria-live="polite">
+              {ply === 0 ? (
+                <p className="text-sm leading-relaxed text-muted">
+                  Starting position. You play {titleCase(opening.side)}: drag your piece to make the book move.
+                </p>
+              ) : (
+                <p className="font-serif text-lg leading-snug text-ink">
+                  {annotation ?? "The line continues without a note on this move."}
+                </p>
+              )}
+            </div>
+          ) : null}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="grid grid-cols-2 rounded-full border border-line bg-panel p-1" role="group" aria-label="Mode">
               <ModeButton selected={mode === "demo"} onClick={() => setMode("demo")}>
@@ -122,29 +176,22 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
                 Practice
               </ModeButton>
             </div>
-            <button
-              type="button"
-              onClick={() => setFlipped((current) => !current)}
-              aria-pressed={flipped}
-              className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm font-medium text-ink hover:border-brass"
-            >
-              Flip board
-            </button>
+            {mode === "practice" ? (
+              <button
+                type="button"
+                onClick={() => setFlipped((current) => !current)}
+                aria-pressed={flipped}
+                className="rounded-full border border-line bg-panel px-3 py-1.5 text-sm font-medium text-ink hover:border-brass"
+              >
+                Flip board
+              </button>
+            ) : (
+              <p className="text-xs text-muted pointer-coarse:hidden">
+                Click the board to play or pause · press <kbd className="font-mono">?</kbd> for shortcuts
+              </p>
+            )}
           </div>
-          {mode === "demo" ? (
-            <DemoControls
-              playing={playback.playing}
-              ply={playback.ply}
-              total={line.moves.length}
-              speed={playback.speed}
-              onPlayPause={playback.playPause}
-              onBack={playback.back}
-              onForward={playback.forward}
-              onReset={playback.reset}
-              onEnd={playback.end}
-              onSpeed={playback.setSpeed}
-            />
-          ) : (
+          {mode === "practice" ? (
             <PracticeMode
               side={opening.side}
               ply={practice.ply}
@@ -158,7 +205,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
               onHint={practice.requestHint}
               onRestart={practice.restart}
             />
-          )}
+          ) : null}
         </section>
 
         <aside className="space-y-5">
@@ -188,7 +235,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
               ply={ply}
               revealed={mode === "demo" ? line.moves.length : ply}
               interactive={mode === "demo"}
-              onSelect={playback.jump}
+              onSelect={playback.seek}
             />
             {mode === "demo" ? (
               <p className="mt-3 text-xs text-muted">Click a move to jump to that position.</p>

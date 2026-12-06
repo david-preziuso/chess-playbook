@@ -1,5 +1,5 @@
 import { Chess, type Square } from "chess.js";
-import type { Opening } from "../types.ts";
+import type { Chapter, Opening } from "../types.ts";
 import { formatPly } from "./notation.ts";
 
 export interface LastMove {
@@ -150,6 +150,23 @@ function checkMarks(
   return errors;
 }
 
+/** Chapter markers must name a ply that exists in their line: 1 to the line's length. */
+export function chaptersInRange(moves: readonly string[], chapters: readonly Chapter[] | undefined): boolean {
+  return (chapters ?? []).every(
+    (chapter) => Number.isInteger(chapter.ply) && chapter.ply >= 1 && chapter.ply <= moves.length,
+  );
+}
+
+function checkChapters(moves: readonly string[], label: string, chapters?: readonly Chapter[]): string[] {
+  const errors: string[] = [];
+  for (const chapter of chapters ?? []) {
+    if (!chaptersInRange(moves, [chapter])) {
+      errors.push(`[openings] ${label}: chapter "${chapter.label}" at ply ${chapter.ply} is outside the line (1–${moves.length}).`);
+    }
+  }
+  return errors;
+}
+
 export function keyPositionInRange(opening: Opening): boolean {
   const ply = opening.keyPositionPly;
   return Number.isInteger(ply) && ply >= 1 && ply <= opening.moves.length;
@@ -165,10 +182,12 @@ export function validateOpenings(openings: readonly Opening[]): string[] {
     }
     errors.push(...checkLine(opening.moves, opening.name));
     errors.push(...checkMarks(opening.moves, opening.name, opening.annotations, opening.arrows));
+    errors.push(...checkChapters(opening.moves, opening.name, opening.chapters));
     for (const variation of opening.variations) {
       const label = `${opening.name} / ${variation.name}`;
       errors.push(...checkLine(variation.moves, label));
       errors.push(...checkMarks(variation.moves, label, variation.annotations, variation.arrows));
+      errors.push(...checkChapters(variation.moves, label, variation.chapters));
     }
   }
   return errors;

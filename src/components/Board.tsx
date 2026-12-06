@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useRef, type CSSProperties } from "react";
 import { Chessboard, type PieceDropHandlerArgs, type PieceHandlerArgs } from "react-chessboard";
 import type { Side } from "../types.ts";
 
@@ -28,7 +28,8 @@ function turnFromFen(fen: string): Side {
   return fen.split(" ")[1] === "b" ? "black" : "white";
 }
 
-export function Board({
+/** Memoised: the demo player re-renders every animation frame, the board only when its position changes. */
+export const Board = memo(function Board({
   fen,
   orientation,
   boardId,
@@ -144,4 +145,4 @@ export function Board({
       </div>
     </div>
   );
-}
+});

@@ -21,11 +21,18 @@ export interface Trap {
   description: string;
 }
 
+/** A named moment on the demo timeline: the position after `ply` moves of its line. */
+export interface Chapter {
+  ply: number;
+  label: string;
+}
+
 export interface Variation {
   name: string;
   moves: string[];
   annotations?: Record<number, string>;
   arrows?: Record<number, [Square, Square][]>;
+  chapters?: Chapter[];
 }
 
 export interface Opening {
@@ -45,6 +52,7 @@ export interface Opening {
   variations: Variation[];
   annotations?: Record<number, string>;
   arrows?: Record<number, [Square, Square][]>;
+  chapters?: Chapter[];
 }
 
 export interface StudyLine {
@@ -53,4 +61,5 @@ export interface StudyLine {
   moves: string[];
   annotations?: Record<number, string>;
   arrows?: Record<number, [Square, Square][]>;
+  chapters?: Chapter[];
 }

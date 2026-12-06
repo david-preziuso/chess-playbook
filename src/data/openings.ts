@@ -2,8 +2,10 @@
  * Opening book. Every move list is SAN from the starting position.
  * `annotations` and `arrows` are keyed by the 0-based index of the move
  * they describe: 0 is White's first move, 1 is Black's reply.
+ * `chapters` are keyed by ply instead: the position after that many moves,
+ * shown as gold markers on the demo timeline.
  */
-import type { Opening, Square } from "../types.ts";
+import type { Chapter, Opening, Square } from "../types.ts";
 
 function san(sequence: string): string[] {
   return sequence.trim().split(/\s+/);
@@ -11,6 +13,10 @@ function san(sequence: string): string[] {
 
 function arrow(from: Square, to: Square): [Square, Square] {
   return [from, to];
+}
+
+function chapter(ply: number, label: string): Chapter {
+  return { ply, label };
 }
 
 function opening(data: Opening): Opening {
@@ -28,6 +34,7 @@ export const openings: readonly Opening[] = [
     difficulty: "beginner",
     moves: san("e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a6 O-O d6 Re1 Ba7 h3 O-O Nbd2"),
     keyPositionPly: 8,
+    chapters: [chapter(5, "Bishop eyes f7"), chapter(8, "Key position"), chapter(14, "Bishop retreats to a7"), chapter(17, "Typical knight tour begins")],
     summary:
       "The Italian is the friendliest way into open games. White puts the bishop on c4, aims at f7, and only then decides whether to keep the position quiet or blow the center open. The main line here is the Giuoco Pianissimo: small moves, a safe king, and a prepared d4.",
     keyIdeas: [
@@ -52,6 +59,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Two Knights Defense",
         moves: san("e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6"),
+        chapters: [chapter(7, "Knight hits f7"), chapter(10, "Knight leaves for a5"), chapter(20, "Black regains time")],
         annotations: {
           6: "4.Ng5 — attacks f7 at once. Black must know the theory, starting with 4...d5.",
           9: "5...Na5 — the sound reply. The knight attacks the bishop and steps off the Fried Liver.",
@@ -62,6 +70,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Evans Gambit",
         moves: san("e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d6 cxd4 Bb6"),
+        chapters: [chapter(7, "The gambit pawn"), chapter(11, "White strikes in the center"), chapter(16, "Bishop settles on b6")],
         annotations: {
           6: "4.b4 — White gives a pawn for a head start in development and an open center.",
           13: "7...d6 — a solid defense. Black declines the second pawn and asks White to prove the initiative.",
@@ -93,6 +102,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7"),
     keyPositionPly: 10,
+    chapters: [chapter(5, "The Spanish bishop"), chapter(10, "Key position"), chapter(16, "Both kings castled"), chapter(21, "White breaks with d4")],
     summary:
       "The Ruy Lopez is the great positional opening of 1.e4. White's bishop on b5 puts indirect pressure on the knight that defends e5, and the Closed line that follows is a full strategic battle. White prepares d4 with c3, Re1, and h3; Black expands with ...b5, ...Na5, and ...c5.",
     keyIdeas: [
@@ -117,6 +127,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Berlin Defense",
         moves: san("e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8"),
+        chapters: [chapter(8, "Black takes on e4"), chapter(15, "Berlin endgame")],
         annotations: {
           7: "4...Nxe4 — the Berlin. Black takes on e4 and is willing to trade queens.",
           14: "8.Qxd8+ — the Berlin endgame. It is drawish at the top and easy to misplay below it.",
@@ -126,6 +137,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Exchange Variation",
         moves: san("e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Ne2"),
+        chapters: [chapter(7, "Bishop takes on c6"), chapter(10, "Black holds e5")],
         annotations: {
           6: "4.Bxc6 — White damages the queenside pawns on purpose and plays against the doubled c-pawns.",
           9: "5...f6 — holds e5, at the cost of a slightly stiff kingside.",
@@ -155,6 +167,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3"),
     keyPositionPly: 8,
+    chapters: [chapter(7, "Knight recaptures on d4"), chapter(8, "Key position"), chapter(11, "Pawn pushes to e5"), chapter(16, "Bishop to a6")],
     summary:
       "The Scotch opens the center on move three. White trades on d4, then usually damages Black's queenside with Nxc6 in the Mieses variation. Black's queen comes to e7, pinning the advanced e-pawn, and the resulting position is open, concrete, and rich in small tactics.",
     keyIdeas: [
@@ -179,6 +192,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Classical 4...Bc5",
         moves: san("e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2 Bxe3 Nxe3 O-O"),
+        chapters: [chapter(8, "Classical bishop"), chapter(13, "Knight reroutes to c2")],
         annotations: {
           7: "4...Bc5 — active piece play instead of the doubled c-pawns of the Mieses line.",
           12: "7.Nc2 — the modern retreat. The knight leaves d4 and will recapture on e3.",
@@ -188,6 +202,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Scotch Gambit",
         moves: san("e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7"),
+        chapters: [chapter(7, "Gambit offered"), chapter(10, "Black strikes with ...d5")],
         annotations: {
           6: "4.Bc4 — White declines the recapture and plays for development, in the spirit of the Italian.",
           9: "5...d5 — the central counter. It attacks the bishop and gives the knight on f6 a square.",
@@ -218,6 +233,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5"),
     keyPositionPly: 6,
+    chapters: [chapter(3, "The gambit"), chapter(6, "Key position"), chapter(9, "Kieseritzky knight"), chapter(14, "Black develops with tempo")],
     summary:
       "The King's Gambit offers the f-pawn for a half-open f-file and a faster attack. In the Kieseritzky line Black holds the pawn with ...g5 and ...g4, and White plants a knight on e5. It is sharp, old, and still perfectly playable if both sides know why the king on e1 needs air.",
     keyIdeas: [
@@ -242,6 +258,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Classical Decline",
         moves: san("e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Nc3 O-O"),
+        chapters: [chapter(4, "Gambit declined"), chapter(9, "White builds the center")],
         annotations: {
           3: "2...Bc5 — the classical decline. Black develops and keeps the pawn on e5.",
           8: "5.d4 — White opens the center anyway. The bishop drops back to b6.",
@@ -251,6 +268,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Falkbeer Countergambit",
         moves: san("e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Nf3 Bc5 Qe2 Bf5"),
+        chapters: [chapter(4, "Countergambit"), chapter(6, "Wedge on e4"), chapter(13, "Queen pins the knight")],
         annotations: {
           3: "2...d5 — the Falkbeer. Black offers a pawn to plant a wedge on e4.",
           5: "3...e4 — that wedge shuts in White's king bishop until d3 challenges it.",
@@ -281,6 +299,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bc5 d4 Bb4 Bd2"),
     keyPositionPly: 6,
+    chapters: [chapter(3, "Queen's knight first"), chapter(6, "Key position"), chapter(8, "Knight lands on e4"), chapter(12, "Pin on c3")],
     summary:
       "The Vienna develops the queen's knight before choosing a plan. The gambit with 3.f4 is a cousin of the King's Gambit, with the knight already on c3 so that ...Qh4+ is less frightening. Black accepts, plants a knight on e4, and pins c3 with ...Bb4.",
     keyIdeas: [
@@ -300,6 +319,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Vienna Fianchetto",
         moves: san("e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Bd6 Nf3 O-O O-O"),
+        chapters: [chapter(5, "Fianchetto"), chapter(11, "Structure set")],
         annotations: {
           4: "3.g3 — a quieter Vienna. White fianchettoes and castles before opening lines.",
           9: "5...Nxc3 — doubles the c-pawns. The bishop on g2 is White's compensation.",
@@ -328,6 +348,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6"),
     keyPositionPly: 8,
+    chapters: [chapter(4, "Symmetry"), chapter(8, "Key position"), chapter(11, "Bishop to d3"), chapter(15, "White hits the center")],
     summary:
       "Petrov's Defense answers 2.Nf3 with 2...Nf6, attacking e4 instead of defending e5. The position stays symmetrical for a move, then Black kicks the knight with ...d6 and only then captures on e4. The result is a solid, classical center with few early tactics and a lot of maneuvering.",
     keyIdeas: [
@@ -347,6 +368,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Steinitz 3.d4",
         moves: san("e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 d5 exd6 Nxd6 Nc3 Nc6 Qf4"),
+        chapters: [chapter(5, "Steinitz 3.d4"), chapter(10, "Black breaks with ...d5")],
         annotations: {
           4: "3.d4 — White opens the center at once instead of taking on e5.",
           9: "5...d5 — attacks the queen on d4 and anchors the knight on e4.",
@@ -356,6 +378,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Nimzowitsch 5.Nc3",
         moves: san("e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Bf4 O-O"),
+        chapters: [chapter(9, "Nimzowitsch 5.Nc3"), chapter(11, "Open lines for White")],
         annotations: {
           8: "5.Nc3 — a simple alternative to 5.d4. White asks the knight on e4 to trade.",
         },
@@ -385,6 +408,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7"),
     keyPositionPly: 10,
+    chapters: [chapter(2, "The Sicilian"), chapter(10, "Key position"), chapter(12, "Black grabs space with ...e5"), chapter(19, "Opposite-side castling")],
     summary:
       "The Najdorf is the great fighting defense against 1.e4. Black plays ...a6 to control b5, then ...e5 to kick the d4-knight, accepting a hole on d5 in return for space and the half-open c-file. In the English Attack both sides castle on opposite wings and pawn-storm the enemy king.",
     keyIdeas: [
@@ -409,6 +433,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Classical 6.Bg5",
         moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7"),
+        chapters: [chapter(11, "Bishop pins"), chapter(17, "White castles long")],
         annotations: {
           10: "6.Bg5 — the old main line. The pin on f6 is the start of a direct attack.",
           16: "9.O-O-O — opposite-side castling, with the f-pawn already on f4.",
@@ -418,6 +443,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Opocensky 6.Be2",
         moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6"),
+        chapters: [chapter(11, "Quiet Be2"), chapter(12, "Black plays ...e5")],
         annotations: {
           10: "6.Be2 — White castles short and plays against the d5 hole instead of storming the king.",
           11: "6...e5 — the same Najdorf space grab, in a calmer setting.",
@@ -447,6 +473,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5"),
     keyPositionPly: 10,
+    chapters: [chapter(2, "The Sicilian"), chapter(10, "Key position"), chapter(12, "Dragon bishop"), chapter(19, "Yugoslav Attack")],
     summary:
       "The Dragon puts the dark-squared bishop on g7, where it stares down the long diagonal. White's sharpest answer is the Yugoslav Attack: Be3, f3, Qd2, Bc4, and queenside castling, then a pawn storm with h4–h5. Black's counterplay is a rook on the c-file and a knight on e5, often with a sacrifice on c3.",
     keyIdeas: [
@@ -471,6 +498,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Classical Dragon",
         moves: san("e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Qd2"),
+        chapters: [chapter(11, "Classical Be2"), chapter(14, "Both kings castled")],
         annotations: {
           10: "6.Be2 — White castles short and avoids the all-out Yugoslav race.",
         },
@@ -479,6 +507,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Accelerated Dragon",
         moves: san("e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3"),
+        chapters: [chapter(8, "Accelerated fianchetto"), chapter(15, "Bishop to b3")],
         annotations: {
           7: "4...g6 — Black fianchettoes before ...d6, keeping ...d5 in one move as a threat.",
           14: "8.Bb3 — steps off the ...Nxe4 tactics and keeps the bishop aimed at f7.",
@@ -508,6 +537,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5"),
     keyPositionPly: 6,
+    chapters: [chapter(2, "The French"), chapter(6, "Key position"), chapter(7, "Pawn chain set"), chapter(10, "Black strikes the base")],
     summary:
       "The French challenges e4 with ...d5 after 1...e6. White usually pushes e5, and the pawn chain e5–d4 against d5 and c5 defines the opening. Black accepts a restricted light-squared bishop in return for a solid center and a clear plan against d4.",
     keyIdeas: [
@@ -532,6 +562,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Winawer Poisoned Pawn",
         moves: san("e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4"),
+        chapters: [chapter(6, "Winawer pin"), chapter(10, "Bishop for knight"), chapter(13, "Queen raids g7")],
         annotations: {
           5: "3...Bb4 — the Winawer pin on the c3-knight.",
           9: "5...Bxc3+ — Black doubles the c-pawns on purpose. They are both a target and a battering ram.",
@@ -542,6 +573,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Tarrasch Variation",
         moves: san("e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4"),
+        chapters: [chapter(5, "Tarrasch Nd2"), chapter(10, "The ...c5 break")],
         annotations: {
           4: "3.Nd2 — the Tarrasch. White avoids the Winawer pin by putting the knight on d2.",
           12: "7.Ne2 — overprotects d4 and keeps the c-pawn free to recapture.",
@@ -571,6 +603,7 @@ export const openings: readonly Opening[] = [
     difficulty: "beginner",
     moves: san("e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O"),
     keyPositionPly: 8,
+    chapters: [chapter(2, "The Caro-Kann"), chapter(8, "Key position"), chapter(11, "h-pawn hunts the bishop"), chapter(18, "Bishops come off")],
     summary:
       "The Caro-Kann supports ...d5 with ...c6, so the light-squared bishop is not locked in the way it is in the French. In the classical line Black develops that bishop to f5, meets h4–h5 with a small retreat, and reaches a solid position with no structural weaknesses. It is one of the soundest defenses to 1.e4.",
     keyIdeas: [
@@ -595,6 +628,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Advance Variation",
         moves: san("e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7"),
+        chapters: [chapter(5, "Advance push"), chapter(10, "The ...c5 break")],
         annotations: {
           4: "3.e5 — White keeps a space wedge. Black's bishop is already outside the chain, which is the point of the Caro.",
           9: "5...c5 — the same break as the French, with a better bishop.",
@@ -604,6 +638,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Panov Attack",
         moves: san("e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2"),
+        chapters: [chapter(7, "Panov c4"), chapter(12, "Bishop pins")],
         annotations: {
           6: "4.c4 — the Panov turns the Caro-Kann into an isolated-pawn position full of piece play.",
           11: "6...Bb4 — pins the knight that attacks d5.",
@@ -634,6 +669,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7"),
     keyPositionPly: 6,
+    chapters: [chapter(2, "The Pirc"), chapter(6, "Key position"), chapter(10, "Black castles"), chapter(13, "White gains space")],
     summary:
       "The Pirc lets White build a classical center and then counterattacks it with a kingside fianchetto. Black does not occupy the center with pawns on move one. The plan is to castle, play ...c6 or ...e5, and chip at d4 once the pieces are out. It is flexible, a little passive if you delay the breaks, and very sound.",
     keyIdeas: [
@@ -653,6 +689,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Austrian Attack",
         moves: san("e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Nc6 O-O"),
+        chapters: [chapter(7, "Austrian pawn storm"), chapter(12, "Knight to c6")],
         annotations: {
           6: "4.f4 — White builds a broad pawn center and intends e5 or f5.",
           11: "6...Nc6 — immediate pressure on d4.",
@@ -662,6 +699,7 @@ export const openings: readonly Opening[] = [
       {
         name: "150 Attack",
         moves: san("e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 O-O-O"),
+        chapters: [chapter(7, "150 setup"), chapter(12, "Black's queenside play")],
         annotations: {
           6: "4.Be3 — the start of the 150 Attack. Queen to d2, castle long, then Bh6 and a kingside storm.",
           11: "6...b5 — Black does not wait. The queenside pawns are the counterattack.",
@@ -691,6 +729,7 @@ export const openings: readonly Opening[] = [
     difficulty: "beginner",
     moves: san("e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 c6 Bd2 e6 Qe2 Bb4"),
     keyPositionPly: 6,
+    chapters: [chapter(2, "The Scandinavian"), chapter(6, "Key position"), chapter(10, "Bishop out first"), chapter(16, "Bishop pins")],
     summary:
       "The Scandinavian challenges e4 on the first move. Black recaptures on d5 with the queen, loses a tempo to Nc3, and then develops quickly around that queen on a5. It is direct, easy to learn, and gives Black active pieces if the queen is not left wandering in the center.",
     keyIdeas: [
@@ -715,6 +754,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Modern 3...Qd6",
         moves: san("e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 a6 g3 Bg4 Bg2 Nc6"),
+        chapters: [chapter(6, "Queen to d6"), chapter(12, "Bishop pins")],
         annotations: {
           5: "3...Qd6 — the modern square. The queen leaves a5 and keeps an eye on the center.",
           11: "6...Bg4 — the pin on f3, before White finishes the fianchetto.",
@@ -744,6 +784,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6"),
     keyPositionPly: 6,
+    chapters: [chapter(2, "The Alekhine"), chapter(6, "Key position"), chapter(8, "Bishop pins"), chapter(14, "Knight drops back")],
     summary:
       "Alekhine's Defense invites White's pawns forward with 1...Nf6 and then attacks the overextended center. It is a hypermodern opening with a concrete sting: if White pushes too many pawns without developing, they become targets; if Black never undermines them, the space advantage just rolls forward.",
     keyIdeas: [
@@ -768,6 +809,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Four Pawns Attack",
         moves: san("e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6"),
+        chapters: [chapter(9, "Four pawns"), chapter(12, "Black hits the center")],
         annotations: {
           8: "5.f4 — four pawns abreast. Enormous space, and a target if development lags.",
           11: "6...Nc6 — pressure on d4, the square the pawn center has to keep defended.",
@@ -798,6 +840,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Qe2 b5 Bb3 Bb7 Rd1 Nbd7"),
     keyPositionPly: 6,
+    chapters: [chapter(4, "Gambit accepted"), chapter(6, "Key position"), chapter(10, "The ...c5 break"), chapter(16, "Bishop on the long diagonal")],
     summary:
       "The Queen's Gambit offers the c-pawn, and in the Accepted Black actually takes it. The pawn is a loan: Black gives it back with ...c5 and ...a6, and in return the pieces come out freely, including the light-squared bishop to b7. White recaptures, castles, and uses the half-open c-file and a central pawn majority.",
     keyIdeas: [
@@ -817,6 +860,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Central Variation 3.e4",
         moves: san("d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6"),
+        chapters: [chapter(5, "Central 3.e4"), chapter(6, "Black strikes back")],
         annotations: {
           4: "3.e4 — White occupies the center instead of the quiet 3.Nf3.",
           5: "3...e5 — the direct counter. Black gives the pawn back to break the center up.",
@@ -847,6 +891,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7"),
     keyPositionPly: 8,
+    chapters: [chapter(4, "Gambit declined"), chapter(8, "Key position"), chapter(14, "Solid ...c6"), chapter(18, "Freeing maneuver")],
     summary:
       "The Queen's Gambit Declined is the classical answer to 1.d4. Black holds d5 with ...e6, develops solidly, and looks for the right moment to capture on c4 and play ...Nd5 or ...e5. White pins the f6-knight with Bg5 and puts a rook on the c-file. It is the blueprint for closed positional chess.",
     keyIdeas: [
@@ -866,6 +911,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Tartakower Variation",
         moves: san("d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7"),
+        chapters: [chapter(12, "Bishop is asked"), chapter(14, "Tartakower ...b6")],
         annotations: {
           13: "7...b6 — the Tartakower. Black fianchettoes and keeps the structure flexible.",
           15: "8...Nxd5 — forces the dark bishops off and frees the position.",
@@ -875,6 +921,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Exchange Variation",
         moves: san("d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nf3 Re8"),
+        chapters: [chapter(8, "Pawns exchanged"), chapter(16, "Rook to e8")],
         annotations: {
           6: "4.cxd5 — the Carlsbad structure. White fixes the pawns and aims at a minority attack with b4–b5.",
           15: "8...Re8 — the rook belongs on the e-file for ...Ne4 or a central break.",
@@ -904,6 +951,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2"),
     keyPositionPly: 8,
+    chapters: [chapter(4, "The Slav"), chapter(8, "Key position"), chapter(10, "Bishop gets out"), chapter(13, "Pawn regained")],
     summary:
       "The Slav supports d5 with ...c6 so the light-squared bishop can develop to f5, the piece the Queen's Gambit Declined struggles to activate. White stops ...b5 with a4, recaptures the pawn, and Black pins the knight with ...Bb4. It is solid, concrete, and one of the most reliable answers to 1.d4.",
     keyIdeas: [
@@ -923,6 +971,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Meran Semi-Slav",
         moves: san("d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7"),
+        chapters: [chapter(8, "Semi-Slav ...e6"), chapter(14, "Meran ...b5")],
         annotations: {
           8: "4...e6 — the Semi-Slav. Black keeps both the Slav pawn and a solid center, and the light bishop waits.",
           13: "7...b5 — the Meran expansion. It gains space and prepares ...Bb7 and ...c5.",
@@ -932,6 +981,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Exchange Slav",
         moves: san("d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6"),
+        chapters: [chapter(6, "Symmetrical center"), chapter(12, "Bishops mirror")],
         annotations: {
           4: "3.cxd5 — symmetrical and quiet. The fight moves to the c-file and the minor pieces.",
           11: "6...Bf5 — both light bishops develop before the e-pawns shut them in.",
@@ -962,6 +1012,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7"),
     keyPositionPly: 8,
+    chapters: [chapter(6, "Fianchetto"), chapter(8, "Key position"), chapter(12, "The ...e5 break"), chapter(15, "Center closes")],
     summary:
       "The King's Indian lets White build a broad center and then strikes back with ...e5 and a kingside attack. In the classical Mar del Plata, White closes the center with d5 and expands on the queenside, while Black reroutes a knight via e7 and prepares ...f5. It is a race, and both plans are clear.",
     keyIdeas: [
@@ -986,6 +1037,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Sämisch Variation",
         moves: san("d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5"),
+        chapters: [chapter(9, "Sämisch f3"), chapter(14, "Knight to h5")],
         annotations: {
           8: "5.f3 — the Sämisch wall. White will often castle queenside and play for space on the kingside.",
           13: "7...Nh5 — clears the way for ...f5 and eyes the f4-square.",
@@ -995,6 +1047,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Fianchetto System",
         moves: san("d4 Nf6 c4 g6 Nc3 Bg7 Nf3 O-O g3 d6 Bg2 e5 O-O Nc6"),
+        chapters: [chapter(9, "White fianchettoes"), chapter(12, "The ...e5 break")],
         annotations: {
           8: "5.g3 — White fianchettoes too. The game becomes a fight of pawn breaks rather than a direct attack.",
           11: "6...e5 — claims central space before White is fully coordinated.",
@@ -1024,6 +1077,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 Nc6"),
     keyPositionPly: 6,
+    chapters: [chapter(6, "Key position"), chapter(7, "Rubinstein e3"), chapter(12, "Black challenges the center"), chapter(15, "Pawn regained")],
     summary:
       "The Nimzo-Indian pins the c3-knight with ...Bb4 and threatens to double White's c-pawns. In the Rubinstein variation White ignores the pin for a move, plays e3 and Bd3, and fights in the center. Black strikes with ...d5 and ...c5, gives the pawn back, and develops the knight to c6. It is the most classical of the Indian defenses.",
     keyIdeas: [
@@ -1043,6 +1097,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Classical 4.Qc2",
         moves: san("d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6"),
+        chapters: [chapter(7, "Queen to c2"), chapter(10, "Bishop pair given up")],
         annotations: {
           6: "4.Qc2 — White defends the knight and will recapture on c3 with the queen, keeping the pawns healthy.",
           9: "5...Bxc3+ — Black gives up the bishop pair for a lead in development and central pressure.",
@@ -1052,6 +1107,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Sämisch 4.a3",
         moves: san("d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 O-O Bd3 Nc6 Ne2 b6"),
+        chapters: [chapter(8, "Doubled c-pawns"), chapter(15, "Knight to e2")],
         annotations: {
           6: "4.a3 — White forces the trade at once and accepts doubled c-pawns for the bishop pair.",
           14: "8.Ne2 — the knight develops without blocking the c-pawn, so c4 stays available.",
@@ -1080,6 +1136,7 @@ export const openings: readonly Opening[] = [
     difficulty: "advanced",
     moves: san("d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 Nc6"),
     keyPositionPly: 6,
+    chapters: [chapter(6, "Key position"), chapter(9, "White builds the big center"), chapter(12, "Dragon bishop on the long diagonal"), chapter(15, "Rook to b1")],
     summary:
       "The Grünfeld looks like a King's Indian for two moves, then strikes with ...d5. In the Exchange variation White builds a huge pawn center and Black attacks it with ...c5, ...Nc6, and the bishop on g7. White's rook on b1 is the modern way to use the half-open b-file while the center pawns stay mobile.",
     keyIdeas: [
@@ -1099,6 +1156,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Russian System",
         moves: san("d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 Be2 b5 Qb3 c5"),
+        chapters: [chapter(9, "Queen to b3"), chapter(16, "Queenside expansion")],
         annotations: {
           8: "5.Qb3 — the queen attacks d5 and drags Black's center open.",
           15: "8...b5 — gains time on the queen and starts the queenside counterplay.",
@@ -1108,6 +1166,7 @@ export const openings: readonly Opening[] = [
       {
         name: "4.Bf4",
         moves: san("d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Nf3 c5 dxc5 Qa5"),
+        chapters: [chapter(7, "Bishop to f4"), chapter(14, "Pressure on c3")],
         annotations: {
           6: "4.Bf4 — a solid system. The bishop develops before the pawn chain closes.",
           13: "7...Qa5 — attacks the pawn on c5 and the knight on c3.",
@@ -1138,6 +1197,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 Ne4"),
     keyPositionPly: 6,
+    chapters: [chapter(6, "Key position"), chapter(8, "Bishop on the long diagonal"), chapter(14, "Knight jumps to e4")],
     summary:
       "The Queen's Indian fights for e4 with a bishop on b7 instead of pinning the knight as in the Nimzo. White fianchettoes, Black develops calmly, and ...Ne4 is the move that plants a piece in the center. It is positional, resilient, and a natural partner to the Nimzo-Indian when White has played Nf3 instead of Nc3.",
     keyIdeas: [
@@ -1157,6 +1217,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Petrosian System",
         moves: san("d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 exd5"),
+        chapters: [chapter(7, "Petrosian a3"), chapter(12, "Pawns exchanged")],
         annotations: {
           6: "4.a3 — stops ...Bb4 and prepares Nc3 and a clamp on the long diagonal.",
           9: "5...d5 — Black occupies the center anyway. The bishop on b7 needs a plan, usually ...c5.",
@@ -1185,6 +1246,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7"),
     keyPositionPly: 8,
+    chapters: [chapter(5, "Catalan bishop setup"), chapter(8, "Key position"), chapter(12, "Black takes on c4"), chapter(18, "Bishop on the long diagonal")],
     summary:
       "The Catalan is a Queen's Gambit with a fianchetto. White gives up the c-pawn in the Open variation and trusts the bishop on g2 to make Black's queenside uncomfortable. Black takes, plays ...a6 and ...b5, and opposes the long diagonal with ...Bb7. The pawn comes back; the diagonal is the real argument.",
     keyIdeas: [
@@ -1204,6 +1266,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Closed Catalan",
         moves: san("d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 Nbd7 b3 b6"),
+        chapters: [chapter(12, "Closed ...c6"), chapter(15, "b3 prepares Bb2")],
         annotations: {
           11: "6...c6 — Black holds the center instead of taking on c4.",
           14: "8.b3 — prepares Bb2, so both of White's bishops end up on long diagonals.",
@@ -1233,6 +1296,7 @@ export const openings: readonly Opening[] = [
     difficulty: "beginner",
     moves: san("d4 d5 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O Nbd2 c5 c3 Nc6"),
     keyPositionPly: 6,
+    chapters: [chapter(5, "London bishop"), chapter(6, "Key position"), chapter(9, "Bishop retreats to g3"), chapter(12, "The ...c5 break")],
     summary:
       "The London develops the dark-squared bishop to f4 before the e-pawn steps to e3, so the bishop is not buried. The setup is the same against almost anything: d4, Nf3, Bf4, e3, c3, Nbd2. It is easy to learn, hard to refute, and only dull if White never chooses between e4 and a queenside plan.",
     keyIdeas: [
@@ -1257,6 +1321,7 @@ export const openings: readonly Opening[] = [
       {
         name: "London vs fianchetto",
         moves: san("d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3 O-O Be2 Nbd7 O-O"),
+        chapters: [chapter(5, "London bishop"), chapter(9, "Bolt-hole on h3")],
         annotations: {
           4: "3.Bf4 — the same bishop, now against a kingside fianchetto.",
           8: "5.h3 — stops ...Nh5 and ...Ng4 from harassing the bishop.",
@@ -1286,6 +1351,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6"),
     keyPositionPly: 6,
+    chapters: [chapter(2, "The Dutch"), chapter(6, "Key position"), chapter(10, "Both kings castled"), chapter(12, "Black prepares ...e5")],
     summary:
       "The Dutch stakes a claim on e4 with 1...f5 and accepts a looser king in return. The Leningrad, the line here, is a King's Indian with ...f5 already played: fianchetto, castle, and prepare ...e5. It is aggressive and unbalancing, and it punishes a White player who treats it like a normal closed game.",
     keyIdeas: [
@@ -1310,6 +1376,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Stonewall",
         moves: san("d4 f5 c4 Nf6 g3 e6 Bg2 d5 Nf3 c6 O-O Bd6 b3 Qe7"),
+        chapters: [chapter(8, "Stonewall complete"), chapter(12, "Bishop to d6")],
         annotations: {
           7: "4...d5 — the Stonewall wedge on d5, e6, and f5. The light-squared bishop is the piece that suffers.",
           11: "6...Bd6 — points at White's kingside. The queen follows to e7.",
@@ -1319,6 +1386,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Staunton Gambit",
         moves: san("d4 f5 e4 fxe4 Nc3 Nf6 Bg5 c6 f3 Qa5 Qd2 exf3 Nxf3"),
+        chapters: [chapter(3, "Staunton Gambit"), chapter(7, "Bishop pins")],
         annotations: {
           2: "2.e4 — White opens the position immediately, before Black's king is safe.",
           6: "4.Bg5 — pins the knight on f6, the piece holding Black's center together.",
@@ -1348,6 +1416,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7"),
     keyPositionPly: 6,
+    chapters: [chapter(1, "The English"), chapter(6, "Key position"), chapter(8, "Black strikes in the center"), chapter(12, "Knight drops back")],
     summary:
       "The English starts with 1.c4, a Sicilian played a move early with an extra tempo. Against 1...e5 the main line is a reversed Dragon: White fianchettoes, Black occupies d5, and the bishop on g2 does the long-range work. It is flexible, positional, and full of Sicilian ideas seen from the other side.",
     keyIdeas: [
@@ -1367,6 +1436,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Symmetrical English",
         moves: san("c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O O-O d3"),
+        chapters: [chapter(2, "Symmetrical reply"), chapter(12, "Mirror image")],
         annotations: {
           1: "1...c5 — the symmetrical English. The player who breaks with d4 or ...d5 has to be ready.",
           12: "7.d3 — keeps the center flexible. d4 can wait until the rooks are placed.",
@@ -1376,6 +1446,7 @@ export const openings: readonly Opening[] = [
       {
         name: "With ...Bb4 and ...e4",
         moves: san("c4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O Nf3 Re8 O-O e4 Ng5"),
+        chapters: [chapter(6, "Bishop to b4"), chapter(12, "Pawn to e4")],
         annotations: {
           5: "3...Bb4 — pins the knight and prepares to push ...e4.",
           11: "6...e4 — kicks the knight. Ng5 hits e4 and eyes f7.",
@@ -1405,6 +1476,7 @@ export const openings: readonly Opening[] = [
     difficulty: "intermediate",
     moves: san("Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6"),
     keyPositionPly: 6,
+    chapters: [chapter(1, "The Réti"), chapter(6, "Key position"), chapter(10, "Both kings castled"), chapter(13, "Double fianchetto")],
     summary:
       "The Réti refuses to occupy the center on move one and attacks it from the flanks instead. Nf3, c4, a kingside fianchetto, and often b3 and Bb2 put both bishops on long diagonals aimed at d5 and e5. It is hypermodern, flexible, and at its best when White does eventually strike with d4 or cxd5.",
     keyIdeas: [
@@ -1424,6 +1496,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Réti Gambit, 3.Na3",
         moves: san("Nf3 d5 c4 dxc4 Na3 c5 Nxc4 Nc6 g3 e5 Bg2 Nf6 O-O"),
+        chapters: [chapter(4, "Black takes c4"), chapter(7, "Pawn regained")],
         annotations: {
           3: "2...dxc4 — Black accepts the pawn.",
           4: "3.Na3 — the Réti knight recaptures via c4 instead of blocking the long diagonal with e3.",
@@ -1433,6 +1506,7 @@ export const openings: readonly Opening[] = [
       {
         name: "Réti vs Slav structure",
         moves: san("Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 Bb2 Nbd7 O-O"),
+        chapters: [chapter(5, "Queenside fianchetto"), chapter(8, "Bishop outside the chain")],
         annotations: {
           4: "3.b3 — the queen's bishop fianchetto, before White decides how to handle the center.",
           7: "4...Bf5 — the Slav bishop gets out. The Réti outflanks it instead of trying to trap it.",
@@ -1468,6 +1542,7 @@ export function studyLines(opening: Opening) {
       moves: opening.moves,
       annotations: opening.annotations,
       arrows: opening.arrows,
+      chapters: opening.chapters,
     },
     ...opening.variations.map((variation, index) => ({
       id: `variation-${index}`,
@@ -1475,6 +1550,7 @@ export function studyLines(opening: Opening) {
       moves: variation.moves,
       annotations: variation.annotations,
       arrows: variation.arrows,
+      chapters: variation.chapters,
     })),
   ];
 }

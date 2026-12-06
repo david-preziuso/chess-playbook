@@ -11,7 +11,9 @@ export type ScoreMap = Record<string, PracticeScore>;
 const THEME_KEY = "cocs-theme";
 const LAST_KEY = "cocs-last-opening";
 const SCORES_KEY = "cocs-practice-scores";
-const SPEED_KEY = "cocs-demo-speed";
+const RATE_KEY = "cocs-demo-rate";
+const CAPTIONS_KEY = "cocs-demo-captions";
+const AUTOPLAY_NEXT_KEY = "cocs-autoplay-next";
 
 export type ThemeName = "dark" | "light";
 
@@ -50,16 +52,48 @@ export function writeLastOpening(id: string): void {
   localStorage.setItem(LAST_KEY, id);
 }
 
-export function readSpeed(): number {
-  if (!canStore()) return 1;
-  const value = Number(localStorage.getItem(SPEED_KEY));
-  if (!Number.isFinite(value)) return 1;
-  return Math.min(3, Math.max(0.5, value));
+/** Demo playback rates, as on a video player. 1x is BASE_SECONDS_PER_MOVE per move. */
+export const SPEED_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+export type SpeedRate = (typeof SPEED_RATES)[number];
+export const BASE_SECONDS_PER_MOVE = 1.5;
+
+export function secondsPerMove(rate: number): number {
+  return BASE_SECONDS_PER_MOVE / rate;
 }
 
-export function writeSpeed(seconds: number): void {
+function isRate(value: number): value is SpeedRate {
+  return (SPEED_RATES as readonly number[]).includes(value);
+}
+
+export function readRate(): SpeedRate {
+  if (!canStore()) return 1;
+  const value = Number(localStorage.getItem(RATE_KEY));
+  return isRate(value) ? value : 1;
+}
+
+export function writeRate(rate: SpeedRate): void {
   if (!canStore()) return;
-  localStorage.setItem(SPEED_KEY, String(seconds));
+  localStorage.setItem(RATE_KEY, String(rate));
+}
+
+export function readCaptions(): boolean {
+  if (!canStore()) return true;
+  return localStorage.getItem(CAPTIONS_KEY) !== "off";
+}
+
+export function writeCaptions(on: boolean): void {
+  if (!canStore()) return;
+  localStorage.setItem(CAPTIONS_KEY, on ? "on" : "off");
+}
+
+export function readAutoplayNext(): boolean {
+  if (!canStore()) return true;
+  return localStorage.getItem(AUTOPLAY_NEXT_KEY) !== "off";
+}
+
+export function writeAutoplayNext(on: boolean): void {
+  if (!canStore()) return;
+  localStorage.setItem(AUTOPLAY_NEXT_KEY, on ? "on" : "off");
 }
 
 export function scoreKey(openingId: string, lineName: string): string {

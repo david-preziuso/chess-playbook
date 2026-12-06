@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES } from "./data/categories.ts";
-import { openings } from "./data/openings.ts";
+import { openings, studyLines } from "./data/openings.ts";
 import { MASTER_GAMES, openingUsage } from "./data/usage.ts";
-import { keyPositionInRange, validateOpenings } from "./lib/line.ts";
+import { chaptersInRange, keyPositionInRange, validateOpenings } from "./lib/line.ts";
 import { limitMovePairs } from "./lib/notation.ts";
 
 const REQUIRED_NAMES = [
@@ -73,6 +73,36 @@ describe("opening book", () => {
       expect(opening.keyPositionPly, opening.id).toBeLessThanOrEqual(opening.moves.length);
       expect(keyPositionInRange(opening), opening.id).toBe(true);
     }
+  });
+
+  it("keeps every chapter within its line", () => {
+    for (const opening of openings) {
+      for (const line of studyLines(opening)) {
+        const label = `${opening.id} / ${line.name}`;
+        expect(line.chapters?.length ?? 0, label).toBeGreaterThan(0);
+        expect(chaptersInRange(line.moves, line.chapters), label).toBe(true);
+        for (const chapter of line.chapters ?? []) {
+          expect(chapter.ply, `${label}: ${chapter.label}`).toBeGreaterThanOrEqual(1);
+          expect(chapter.ply, `${label}: ${chapter.label}`).toBeLessThanOrEqual(line.moves.length);
+          expect(chapter.label.trim().length, label).toBeGreaterThan(0);
+        }
+        const plies = (line.chapters ?? []).map((chapter) => chapter.ply);
+        expect(new Set(plies).size, `${label}: duplicate chapter plies`).toBe(plies.length);
+      }
+    }
+  });
+
+  it("marks the key position as a chapter of the main line", () => {
+    for (const opening of openings) {
+      const key = opening.chapters?.find((chapter) => chapter.label === "Key position");
+      expect(key?.ply, opening.id).toBe(opening.keyPositionPly);
+    }
+  });
+
+  it("rejects a chapter past the end of its line", () => {
+    expect(chaptersInRange(["e4", "e5"], [{ ply: 3, label: "Too far" }])).toBe(false);
+    expect(chaptersInRange(["e4", "e5"], [{ ply: 0, label: "Before the first move" }])).toBe(false);
+    expect(chaptersInRange(["e4", "e5"], [{ ply: 2, label: "Last move" }])).toBe(true);
   });
 
   it("writes castling with the letter O", () => {

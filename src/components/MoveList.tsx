@@ -1,3 +1,4 @@
+import { memo, useEffect, useRef } from "react";
 import { cx } from "../lib/cx.ts";
 import { San } from "./San.tsx";
 
@@ -9,7 +10,28 @@ interface MoveListProps {
   onSelect?: (ply: number) => void;
 }
 
-export function MoveList({ moves, ply, revealed, interactive = false, onSelect }: MoveListProps) {
+/** The score sheet. The current move is highlighted and kept in view inside the list's own scroll area. */
+export const MoveList = memo(function MoveList({ moves, ply, revealed, interactive = false, onSelect }: MoveListProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!list || !current) {
+      if (list && ply === 0) list.scrollTop = 0;
+      return;
+    }
+    // Scroll the list itself, never the page.
+    const top = current.offsetTop; // The list is positioned, so this is relative to it.
+    const bottom = top + current.offsetHeight;
+    const margin = 8;
+    if (top - margin < list.scrollTop) {
+      list.scrollTo({ top: Math.max(0, top - margin), behavior: "smooth" });
+    } else if (bottom + margin > list.scrollTop + list.clientHeight) {
+      list.scrollTo({ top: bottom + margin - list.clientHeight, behavior: "smooth" });
+    }
+  }, [ply]);
+
   const rows: Array<{ number: number; white?: string; whiteIndex?: number; black?: string; blackIndex?: number }> =
     [];
   for (let index = 0; index < moves.length; index += 2) {
@@ -30,7 +52,7 @@ export function MoveList({ moves, ply, revealed, interactive = false, onSelect }
   }
 
   return (
-    <ol className="space-y-1 font-mono text-sm">
+    <ol ref={listRef} className="relative max-h-80 space-y-1 overflow-y-auto pr-1 font-mono text-sm">
       {rows.map((row) => (
         <li key={row.number} className="grid grid-cols-[2.25rem_1fr_1fr] items-center gap-1">
           <span className="text-muted">{row.number}.</span>
@@ -52,7 +74,7 @@ export function MoveList({ moves, ply, revealed, interactive = false, onSelect }
       ))}
     </ol>
   );
-}
+});
 
 function MoveCell({
   san,
