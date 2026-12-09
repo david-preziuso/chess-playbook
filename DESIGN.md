@@ -1,43 +1,43 @@
 ---
 name: Chess Openings Cheat Sheet
-description: A pocket repertoire of classical openings, lit like a chess club after hours.
+description: A pocket repertoire of classical openings, in the colors of an ebony and maple board.
 colors:
-  club-night: "#12140f"
-  felt-panel: "#1a1d16"
-  felt-panel-raised: "#22261d"
-  felt-panel-hover: "#2b3025"
-  chalk-ink: "#f3eee6"
-  chalk-ink-2: "#d9d2c7"
-  smoke-muted: "#aca294"
-  baize-line: "#31362a"
-  baize-line-strong: "#4a5240"
-  brass: "#e2b15a"
-  on-brass: "#1c1408"
-  focus: "#e8c171"
+  ebony-bg: "#0e0e0f"
+  ebony-panel: "#18181a"
+  ebony-panel-raised: "#202023"
+  ebony-panel-hover: "#2a2a2e"
+  ivory-ink: "#f2efe9"
+  ivory-ink-2: "#d7d3cb"
+  ash-muted: "#a7a299"
+  ebony-line: "#2d2d31"
+  ebony-line-strong: "#47474e"
+  brass: "#e3bd80"
+  on-brass: "#1a140b"
+  focus: "#ecc98f"
   good: "#9fd08a"
   danger: "#f0a198"
   beginner: "#8fceab"
   intermediate: "#7cc4d8"
   advanced: "#eea3b4"
-  parchment-bg: "#f3ecdf"
-  parchment-panel: "#fffaf3"
-  parchment-panel-raised: "#f6efe3"
-  parchment-panel-hover: "#ece2d2"
-  walnut-ink: "#241c16"
-  walnut-ink-2: "#43382e"
-  parchment-muted: "#655b50"
-  parchment-line: "#e4d5c2"
-  parchment-line-strong: "#c7b399"
-  brass-light: "#8d4b1f"
-  focus-light: "#b8661f"
+  maple-bg: "#f3eee5"
+  maple-panel: "#fdfaf4"
+  maple-panel-raised: "#f2ece1"
+  maple-panel-hover: "#e7dfd0"
+  ebony-ink: "#1b1a18"
+  ebony-ink-2: "#3a3732"
+  maple-muted: "#65605a"
+  maple-line: "#e1d9cb"
+  maple-line-strong: "#c3b8a5"
+  brass-light: "#7a4a1c"
+  focus-light: "#a8661f"
   good-light: "#1d6b45"
   danger-light: "#9a3b32"
   beginner-light: "#1d6b45"
   intermediate-light: "#1d6479"
   advanced-light: "#983852"
-  board-light-square: "#f0d9b5"
-  board-dark-square: "#b58863"
-  board-frame: "#3d2b1f"
+  board-light-square: "#ecd6ae"
+  board-dark-square: "#7b5536"
+  board-frame: "#1c1917"
   player-scrim-surface: "#15130f"
   player-marker: "#f3d27a"
 typography:
@@ -94,30 +94,30 @@ components:
     rounded: "{rounded.full}"
     padding: "6px 14px"
   button-outline:
-    backgroundColor: "{colors.felt-panel}"
-    textColor: "{colors.chalk-ink}"
+    backgroundColor: "{colors.ebony-panel}"
+    textColor: "{colors.ivory-ink}"
     rounded: "{rounded.full}"
     padding: "6px 12px"
   filter-chip-set:
     backgroundColor: "{colors.brass}"
-    textColor: "{colors.chalk-ink}"
+    textColor: "{colors.ivory-ink}"
     rounded: "{rounded.full}"
     padding: "6px 12px"
   input-search:
-    backgroundColor: "{colors.felt-panel}"
-    textColor: "{colors.chalk-ink}"
+    backgroundColor: "{colors.ebony-panel}"
+    textColor: "{colors.ivory-ink}"
     rounded: "{rounded.full}"
     padding: "6px 12px"
   chip-tag:
-    textColor: "{colors.smoke-muted}"
+    textColor: "{colors.ash-muted}"
     rounded: "{rounded.full}"
     padding: "2px 8px"
   card-opening:
-    backgroundColor: "{colors.felt-panel}"
+    backgroundColor: "{colors.ebony-panel}"
     rounded: "{rounded.xl}"
     padding: "16px"
   panel:
-    backgroundColor: "{colors.felt-panel}"
+    backgroundColor: "{colors.ebony-panel}"
     rounded: "{rounded.xl}"
     padding: "16px"
 ---
@@ -128,14 +128,14 @@ components:
 
 **Creative North Star: "The Club Room"**
 
-The app feels like a chess club after hours: dark felt, a lamp throwing warm light across one corner, a walnut board, brass fittings, and a book of openings open on the table. Dark is the default theme; a parchment light theme exists for daytime and for paper. The canvas is a plain tone: the lamp is the accent itself, so it only lights what you can act on.
+The app takes its colors from a classic ebony and maple board: near-black ebony for the room, pale maple for paper, a warm brown board, brass fittings, and a book of openings open on the table. Dark (ebony) is the default theme; a maple light theme exists for daytime and for paper. The canvas is a plain tone: the lamp is the accent itself, so it only lights what you can act on.
 
 Density is moderate and studious. Cards pack a board, one line of notation, the idea and a popularity label into a fixed four-band layout, but every element has room to breathe. Serif titles carry the voice of the opening book; a clean geometric sans does the work; monospace is reserved for anything that is chess notation or a number. The accent is rare: it marks what is selected, what is primary, and what is the brand — never decoration.
 
-The board itself is the hero of every opening page, in classic tournament wood colors set in a dark walnut frame. The demo player overlays it with its own fixed dark controls, like a video player, so it looks identical in both themes.
+The board itself is the hero of every opening page, in maple and brown wood squares set in an ebony frame. The demo player overlays it with its own fixed dark controls, like a video player, so it looks identical in both themes.
 
 **Key Characteristics:**
-- Dark felt surfaces with warm chalk-white ink; parchment and walnut in light mode.
+- Neutral ebony surfaces with warm ivory ink; pale maple with ebony ink in light mode.
 - Fraunces serif for names and section titles; Outfit for everything else; IBM Plex Mono for notation, ECO codes and counts.
 - Brass as the single accent, used for selection, primary actions and the brand mark.
 - Three difficulty colors (green, teal-blue, rose), none near the accent, shown only as small labeled pills.
@@ -144,7 +144,7 @@ The board itself is the hero of every opening page, in classic tournament wood c
 
 ## Colors
 
-A warm, low-saturation palette of felt, parchment and walnut, with one brass accent and three difficulty hues. Every color is a CSS variable in `src/index.css`, redefined under `.dark` and again under `@media print`; components use the Tailwind names (`bg-canvas`, `bg-panel`, `bg-panel-2`, `text-ink`, `text-muted`, `border-line`, `bg-brass`, `text-on-brass`, `text-beginner`…), never hex.
+A low-saturation palette of ebony and maple, with one brass accent and three difficulty hues. Every color is a CSS variable in `src/index.css`, redefined under `.dark` and again under `@media print`; components use the Tailwind names (`bg-canvas`, `bg-panel`, `bg-panel-2`, `text-ink`, `text-muted`, `border-line`, `bg-brass`, `text-on-brass`, `text-beginner`…), never hex.
 
 ### Primary
 - **Brass** (dark: `brass`, light: `brass-light`): interactive and active states only. Primary buttons (Print, Practice), a set filter chip (brass border on a brass-soft fill), the selected view toggle segment, the active header link and section-nav underline, the active sidebar row, a starred opening, the sort arrow of the sorted column. Its soft form (`--accent-soft`, 14% dark / 10% light) fills set chips, the selected segment and the active sidebar row.
@@ -157,16 +157,16 @@ A warm, low-saturation palette of felt, parchment and walnut, with one brass acc
 - **Danger** (`danger`): the Traps and pitfalls panel (30% border, soft fill, danger heading) and wrong-move feedback.
 
 ### Neutral
-- **Club Night** (`club-night`) / **Parchment** (`parchment-bg`): the page canvas.
-- **Felt Panel** (`felt-panel`) / **Parchment Panel** (`parchment-panel`): cards, panels, inputs, segmented-control tracks.
-- **Felt Panel Raised** (`felt-panel-raised`) / (`parchment-panel-raised`), Tailwind `panel-2`: neutral pills, inset fills.
-- **Felt Panel Hover** (`felt-panel-hover`) / (`parchment-panel-hover`), Tailwind `panel-3`: the highlighted option in a dropdown, empty progress segments.
-- **Chalk Ink** (`chalk-ink`) / **Walnut Ink** (`walnut-ink`), Tailwind `ink`: headings and primary text. **Ink 2** (`chalk-ink-2` / `walnut-ink-2`, Tailwind `ink-2`): body text on cards, secondary text.
-- **Smoke** (`smoke-muted`) / (`parchment-muted`): meta text, labels, counts, placeholders.
-- **Baize Line** (`baize-line`) / (`parchment-line`): every hairline border and divider. **Line strong** (`line-strong`): hover borders.
+- **Ebony** (`ebony-bg`) / **Maple** (`maple-bg`): the page canvas.
+- **Ebony Panel** (`ebony-panel`) / **Maple Panel** (`maple-panel`): cards, panels, inputs, segmented-control tracks.
+- **Panel Raised** (`ebony-panel-raised`) / (`maple-panel-raised`), Tailwind `panel-2`: neutral pills, inset fills.
+- **Panel Hover** (`ebony-panel-hover`) / (`maple-panel-hover`), Tailwind `panel-3`: the highlighted option in a dropdown, empty progress segments.
+- **Ivory Ink** (`ivory-ink`) / **Ebony Ink** (`ebony-ink`), Tailwind `ink`: headings and primary text. **Ink 2** (`ivory-ink-2` / `ebony-ink-2`, Tailwind `ink-2`): body text on cards, secondary text.
+- **Ash** (`ash-muted`) / (`maple-muted`): meta text, labels, counts, placeholders.
+- **Hairline** (`ebony-line`) / (`maple-line`): every hairline border and divider. **Line strong** (`line-strong`): hover borders.
 
 ### Board and player (fixed in both themes)
-- **Board squares** (`board-light-square`, `board-dark-square`) inside a **walnut frame** (`board-frame`). Last move: gold `rgba(214,168,60, .55 / .9)` on from/to squares (the mini board uses solid `#dcc04e` / `#f0d544` with an inset outline on the destination). Hint and drop target: green `rgba(56,148,84, …)`.
+- **Board squares** (`board-light-square`, `board-dark-square`) inside an **ebony frame** (`board-frame`). Last move: gold `rgba(214,168,60, .55 / .9)` on from/to squares (the mini board uses solid `#dcc04e` / `#f0d544` with an inset outline on the destination). Hint and drop target: green `rgba(56,148,84, …)`.
 - **Player** colors (`player-scrim-surface`, `player-marker`, plus brass `#e2b15a`/`#e8bf70`) never change with the theme because the controls always sit on a black gradient scrim.
 
 ### Named Rules
@@ -214,12 +214,12 @@ Depth comes from tone, not shadow. The canvas is the darkest layer, panels one s
 
 ### Shadow Vocabulary
 - **Card rest** (`shadow-sm`): opening cards, barely there.
-- **Board** (`shadow-lg` at black/25): the walnut board frame.
+- **Board** (`shadow-lg` at black/25): the ebony board frame.
 - **Floating** (`shadow-lg`/`shadow-xl` on black): player menus, popovers, the shortcuts overlay, the play button.
 - **Lift on hover:** cards translate up 2px (`-translate-y-0.5`), their border turns `line-strong` and the shadow grows to `shadow-md`.
 
 ### Named Rules
-**The Felt Table Rule.** Surfaces are flat and tonal. A shadow means "this is an object on the table" (board, popover), never "this is important".
+**The Table Rule.** Surfaces are flat and tonal. A shadow means "this is an object on the table" (board, popover), never "this is important".
 
 ## Shapes
 

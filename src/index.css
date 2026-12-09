@@ -39,22 +39,22 @@
 
 :root {
   /* Layers, back to front. */
-  --bg: #f3ecdf;
-  --surface: #fffaf3;
-  --surface-2: #f6efe3;
-  --surface-3: #ece2d2;
+  --bg: #f3eee5;
+  --surface: #fdfaf4;
+  --surface-2: #f2ece1;
+  --surface-3: #e7dfd0;
   /* Text, strongest to weakest. */
-  --ink: #241c16;
-  --ink-2: #43382e;
-  --muted: #655b50;
+  --ink: #1b1a18;
+  --ink-2: #3a3732;
+  --muted: #65605a;
   /* Borders. */
-  --line: #e4d5c2;
-  --line-strong: #c7b399;
+  --line: #e1d9cb;
+  --line-strong: #c3b8a5;
   /* The one accent: interactive and active states only (selected filter, active tab, focus, primary button). */
-  --accent: #8d4b1f;
-  --accent-soft: rgba(141, 75, 31, 0.1);
-  --on-accent: #fffaf3;
-  --focus: #b8661f;
+  --accent: #7a4a1c;
+  --accent-soft: rgba(122, 74, 28, 0.1);
+  --on-accent: #fdfaf4;
+  --focus: #a8661f;
   /* Status. */
   --good: #1d6b45;
   --good-soft: rgba(29, 107, 69, 0.12);
@@ -71,19 +71,19 @@
 }
 
 .dark {
-  --bg: #12140f;
-  --surface: #1a1d16;
-  --surface-2: #22261d;
-  --surface-3: #2b3025;
-  --ink: #f3eee6;
-  --ink-2: #d9d2c7;
-  --muted: #aca294;
-  --line: #31362a;
-  --line-strong: #4a5240;
-  --accent: #e2b15a;
-  --accent-soft: rgba(226, 177, 90, 0.14);
-  --on-accent: #1c1408;
-  --focus: #e8c171;
+  --bg: #0e0e0f;
+  --surface: #18181a;
+  --surface-2: #202023;
+  --surface-3: #2a2a2e;
+  --ink: #f2efe9;
+  --ink-2: #d7d3cb;
+  --muted: #a7a299;
+  --line: #2d2d31;
+  --line-strong: #47474e;
+  --accent: #e3bd80;
+  --accent-soft: rgba(227, 189, 128, 0.14);
+  --on-accent: #1a140b;
+  --focus: #ecc98f;
   --good: #9fd08a;
   --good-soft: rgba(159, 208, 138, 0.13);
   --danger: #f0a198;

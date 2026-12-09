@@ -122,7 +122,7 @@ export const Board = memo(function Board({
       <div
         className={
           framed
-            ? "rounded-md bg-[#3d2b1f] p-2 shadow-lg shadow-black/25 sm:p-2.5"
+            ? "rounded-md bg-[#1c1917] p-2 shadow-lg shadow-black/25 sm:p-2.5"
             : "overflow-hidden rounded-sm border border-line"
         }
       >
@@ -150,10 +150,10 @@ export const Board = memo(function Board({
                 color: "#2a7a45",
               })),
               squareStyles,
-              lightSquareStyle: { backgroundColor: "#f0d9b5" },
-              darkSquareStyle: { backgroundColor: "#b58863" },
-              lightSquareNotationStyle: { color: "#8a5a32" },
-              darkSquareNotationStyle: { color: "#f3e6cf" },
+              lightSquareStyle: { backgroundColor: "#ecd6ae" },
+              darkSquareStyle: { backgroundColor: "#7b5536" },
+              lightSquareNotationStyle: { color: "#7b5536" },
+              darkSquareNotationStyle: { color: "#ecd6ae" },
               dropSquareStyle: { backgroundColor: "rgba(56, 148, 84, 0.45)" },
               canDragPiece,
               onPieceDrop,

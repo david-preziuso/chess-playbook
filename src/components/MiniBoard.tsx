@@ -19,8 +19,9 @@ interface MiniBoardProps {
 }
 
 const FILES = "abcdefgh";
-const LIGHT = "#efd9b4";
-const DARK = "#a97a50";
+// Ebony and maple: the app's board colors, shared with Board.tsx.
+const LIGHT = "#ecd6ae";
+const DARK = "#7b5536";
 // The last move: a clear yellow on both squares, with an outline on the square it landed on.
 const FROM = "#dcc04e";
 const TO = "#f0d544";
