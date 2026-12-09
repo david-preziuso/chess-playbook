@@ -1,57 +1,52 @@
-import { useState } from "react";
-import { openings } from "../data/openings.ts";
-import { readStartHidden, writeStartHidden } from "../lib/storage.ts";
-import { OpeningRow } from "./OpeningCard.tsx";
+import { Link } from "react-router-dom";
+import { BEGINNER_PICKS } from "../lib/beginnerPicks.ts";
+import type { Opening } from "../types.ts";
+import { SideDot } from "./ui/SideDot.tsx";
 
-const BEGINNER = openings.filter((opening) => opening.difficulty === "beginner");
-const GROUPS = [
-  { label: "As White", openings: BEGINNER.filter((opening) => opening.side === "white") },
-  { label: "As Black", openings: BEGINNER.filter((opening) => opening.side === "black") },
-].filter((group) => group.openings.length > 0);
+interface StartHereProps {
+  onDismiss: () => void;
+}
 
-/** A first stop for new players: the beginner openings, one pick per color, and what to do with them. */
-export function StartHere() {
-  const [hidden, setHidden] = useState(readStartHidden);
-  if (hidden || GROUPS.length === 0) return null;
-
+/** A slim banner for new players: two easy openings per color, one click each. */
+export function StartHere({ onDismiss }: StartHereProps) {
   return (
     <section
-      aria-labelledby="start-here-title"
-      className="no-print mt-4 grid gap-4 rounded-2xl border border-line bg-panel p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-6 md:p-5"
+      aria-label="Beginner picks"
+      className="no-print mt-4 flex items-start gap-3 rounded-xl border border-line bg-panel px-4 py-3"
     >
-      <div>
-        <h2 id="start-here-title" className="font-serif text-2xl leading-tight text-balance text-ink">
-          New to openings? Start here.
-        </h2>
-        <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/90">
-          These are the easiest openings in the library. Pick one to play as White and one to play as Black. On each
-          opening's page, watch the line first, then switch to Practice and play your side's moves yourself.
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="text-sm text-ink-2">
+          <span className="font-medium text-ink">New to openings?</span> Try one as White and one as Black:
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            writeStartHidden(true);
-            setHidden(true);
-          }}
-          className="mt-3 text-xs font-medium text-muted underline-offset-2 hover:text-ink hover:underline"
-        >
-          Hide this
-        </button>
+        <ul className="flex flex-wrap gap-1.5">
+          {BEGINNER_PICKS.map((opening) => (
+            <li key={opening.id}>
+              <PickChip opening={opening} />
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {GROUPS.map((group) => (
-          <div key={group.label}>
-            <h3 className="px-3 text-xs font-medium text-muted">{group.label}</h3>
-            <ul className="mt-1 space-y-1">
-              {group.openings.map((opening) => (
-                <li key={opening.id}>
-                  <OpeningRow opening={opening} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Dismiss beginner picks"
+        title="Dismiss"
+        className="-mr-1.5 -mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-lg leading-none text-muted hover:bg-panel-2 hover:text-ink"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
     </section>
+  );
+}
+
+export function PickChip({ opening }: { opening: Opening }) {
+  return (
+    <Link
+      to={`/opening/${opening.id}`}
+      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel-2 px-2.5 py-1 text-sm text-ink hover:border-line-strong"
+    >
+      <SideDot side={opening.side} />
+      {opening.name}
+    </Link>
   );
 }

@@ -15,6 +15,8 @@ interface FiltersProps {
   countLabel: string;
   /** Controls at the right end of the count row, such as the view toggle. */
   trailing?: ReactNode;
+  /** A link after the count, e.g. back to the last opening. */
+  countExtra?: ReactNode;
   /** "bar": the Library toolbar. "panel": stacked, for the opening page's sidebar. */
   layout?: "bar" | "panel";
 }
@@ -40,7 +42,16 @@ const LEVEL_OPTIONS: ChipOption<Difficulty>[] = [
   { value: "advanced", text: "Advanced" },
 ];
 
-export function Filters({ filters, onChange, onReset, active, countLabel, trailing, layout = "bar" }: FiltersProps) {
+export function Filters({
+  filters,
+  onChange,
+  onReset,
+  active,
+  countLabel,
+  trailing,
+  countExtra,
+  layout = "bar",
+}: FiltersProps) {
   const panel = layout === "panel";
   const chips = (
     <>
@@ -84,9 +95,12 @@ export function Filters({ filters, onChange, onReset, active, countLabel, traili
         </div>
       </div>
       <div className="flex min-h-8 items-center justify-between gap-3">
-        <p className="text-sm text-muted" aria-live="polite">
-          {countLabel}
-        </p>
+        <div className="flex min-w-0 items-baseline gap-3">
+          <p className="shrink-0 text-sm text-muted" aria-live="polite">
+            {countLabel}
+          </p>
+          {countExtra}
+        </div>
         {trailing ? <div className="flex items-center gap-3">{trailing}</div> : null}
       </div>
     </section>

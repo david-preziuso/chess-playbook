@@ -1,4 +1,5 @@
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { FamilySections } from "../components/FamilySections.tsx";
 import { Filters } from "../components/Filters.tsx";
 import { OpeningCard } from "../components/OpeningCard.tsx";
@@ -8,7 +9,7 @@ import { SheetTable } from "../components/SheetTable.tsx";
 import { SheetView } from "../components/SheetView.tsx";
 import { StartHere } from "../components/StartHere.tsx";
 import { ViewToggle } from "../components/ui/ViewToggle.tsx";
-import { openings } from "../data/openings.ts";
+import { getOpening, openings } from "../data/openings.ts";
 import { useLibraryParams } from "../hooks/useLibraryParams.ts";
 import { usePracticeScores } from "../hooks/useScores.ts";
 import { usePrintPicks } from "../hooks/usePrintPicks.ts";
@@ -17,7 +18,7 @@ import { cx } from "../lib/cx.ts";
 import { countLabel, type FamilyGroups } from "../lib/filterOpenings.ts";
 import type { LibraryView, SortKey } from "../lib/filterParams.ts";
 import { printSelection } from "../lib/printPicks.ts";
-import { bestForOpening, type ScoreMap } from "../lib/storage.ts";
+import { bestForOpening, readLastOpening, readStartHidden, writeStartHidden, type ScoreMap } from "../lib/storage.ts";
 
 const VIEW_OPTIONS = [
   { value: "cards", label: "Cards", icon: <CardsIcon className="h-3.5 w-3.5" /> },
@@ -38,6 +39,12 @@ export function LibraryPage() {
   const { visible, families } = useFilteredOpenings(filters);
   const scores = usePracticeScores();
   const { picks, toggle, clear } = usePrintPicks();
+  const [startHidden, setStartHidden] = useState(readStartHidden);
+  const [last] = useState(() => getOpening(readLastOpening() ?? ""));
+  const showStart = (next: boolean) => {
+    writeStartHidden(!next);
+    setStartHidden(!next);
+  };
 
   const visibleIds = useMemo(() => visible.map((opening) => opening.id), [visible]);
   const { printed, pickedCount } = useMemo(() => printSelection(visibleIds, picks), [visibleIds, picks]);
@@ -62,11 +69,34 @@ export function LibraryPage() {
           onReset={reset}
           active={active}
           countLabel={countLabel(visible.length, openings.length)}
-          trailing={<ViewToggle label="View" value={view} options={VIEW_OPTIONS} onChange={setView} />}
+          countExtra={
+            last ? (
+              <Link
+                to={`/opening/${last.id}`}
+                className="hidden truncate text-sm text-muted underline-offset-2 hover:text-ink hover:underline sm:inline"
+              >
+                Continue with {last.name} <span aria-hidden="true">→</span>
+              </Link>
+            ) : null
+          }
+          trailing={
+            <>
+              {startHidden ? (
+                <button
+                  type="button"
+                  onClick={() => showStart(true)}
+                  className="whitespace-nowrap text-sm text-muted underline-offset-2 hover:text-ink hover:underline"
+                >
+                  Beginner picks
+                </button>
+              ) : null}
+              <ViewToggle label="View" value={view} options={VIEW_OPTIONS} onChange={setView} />
+            </>
+          }
         />
       </div>
 
-      {view === "cards" && !active ? <StartHere /> : null}
+      {!startHidden && !active ? <StartHere onDismiss={() => showStart(false)} /> : null}
 
       <SectionNav
         families={view === "sheet" && sort ? [] : families}
