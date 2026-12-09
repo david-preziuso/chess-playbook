@@ -1,8 +1,14 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header.tsx";
 import { FiltersProvider } from "./context/FiltersContext.tsx";
 import { LibraryPage } from "./pages/LibraryPage.tsx";
 import { OpeningPage } from "./pages/OpeningPage.tsx";
+
+/** The landing page. Query strings pass through, so old `/?view=sheet` links still open the Sheet view. */
+function Home() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: "/library", search }} replace />;
+}
 
 function Missing() {
   return (
@@ -10,7 +16,7 @@ function Missing() {
       <h1 className="font-serif text-4xl text-ink">That page isn’t on the board.</h1>
       <p className="mt-3 text-muted">The library is the place to start.</p>
       <Link
-        to="/"
+        to="/library"
         className="mt-6 inline-flex rounded-full bg-brass px-4 py-2 text-sm font-medium text-on-brass"
       >
         Back to the library
@@ -33,10 +39,11 @@ export default function App() {
           <Header />
           <main id="main">
             <Routes>
-              <Route path="/" element={<LibraryPage />} />
+              <Route path="/" element={<Home />} />
+              <Route path="/library" element={<LibraryPage />} />
               <Route path="/opening/:id" element={<OpeningPage />} />
               {/* The cheat sheet is now the Library's Sheet view; keep old links working. */}
-              <Route path="/cheatsheet" element={<Navigate to="/?view=sheet" replace />} />
+              <Route path="/cheatsheet" element={<Navigate to="/library?view=sheet" replace />} />
               <Route path="*" element={<Missing />} />
             </Routes>
           </main>

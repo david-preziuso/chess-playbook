@@ -1,6 +1,8 @@
 import { usePracticeScores } from "../hooks/useScores.ts";
 import { useVisibleOpenings } from "../hooks/useVisibleOpenings.ts";
 import { bestForOpening } from "../lib/storage.ts";
+import { openings } from "../data/openings.ts";
+import { countLabel } from "../lib/filterOpenings.ts";
 import { Filters } from "./Filters.tsx";
 import { OpeningCard } from "./OpeningCard.tsx";
 
@@ -20,7 +22,7 @@ export function Sidebar({ activeId, onNavigate }: SidebarProps) {
         onChange={patch}
         onReset={reset}
         active={active}
-        countLabel={`${visible.length} opening${visible.length === 1 ? "" : "s"}`}
+        countLabel={countLabel(visible.length, openings.length)}
         layout="panel"
       />
       <div className="space-y-4">

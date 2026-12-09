@@ -66,3 +66,9 @@ export type FamilyGroups = ReturnType<typeof groupFamilies>;
 export function activeFilterCount(filters: OpeningFilters): number {
   return [filters.side, filters.style, filters.difficulty].filter((value) => value !== "all").length;
 }
+
+/** "25 openings", or "6 of 25 openings" while filters hide some. */
+export function countLabel(shown: number, total: number): string {
+  const noun = total === 1 ? "opening" : "openings";
+  return shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`;
+}

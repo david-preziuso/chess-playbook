@@ -48,7 +48,7 @@ export function FamilySections({ families, variant, renderCard, printed }: Famil
             <section
               key={family.id}
               id={familySectionId(family.id)}
-              className={cx("scroll-mt-32", groups.some((entry) => entry.prints) ? undefined : "print:hidden")}
+              className={cx("scroll-mt-[120px]", groups.some((entry) => entry.prints) ? undefined : "print:hidden")}
             >
               {variant === "cards" ? (
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

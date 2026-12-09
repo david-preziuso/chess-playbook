@@ -15,7 +15,7 @@ export function OpeningPage() {
         <h1 className="font-serif text-4xl text-ink">This opening isn’t on the sheet.</h1>
         <p className="mt-3 text-muted">The link may be out of date. The library has the lines that are.</p>
         <Link
-          to="/"
+          to="/library"
           className="mt-6 inline-flex rounded-full bg-brass px-4 py-2 text-sm font-medium text-on-brass"
         >
           Back to the library
