@@ -32,7 +32,7 @@ A study tool built around watching, then doing, for one small curated book rathe
 
 ## Capabilities and Constraints
 
-- Routes: `/` Library (Cards view, `?view=sheet` for the Sheet view), `/opening/:id` opening page with demo player and practice mode.
+- Routes: `/` lands on My Repertoire once it has an opening, otherwise the Library; `/library` (Cards view, `?view=sheet` for the Sheet view), `/repertoire`, `/opening/:id` opening page with demo player and practice mode.
 - Fixed, user-confirmed constraints:
   - **No account, no server.** Everything is client-side and stored in `localStorage`.
   - **Printing must work.** The Sheet view prints cleanly to paper and PDF.

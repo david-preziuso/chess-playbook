@@ -49,7 +49,7 @@ export function SheetTable({ families, sort, onSort, printed, picks, onTogglePic
   );
 
   return (
-    <table className="w-full table-fixed border-separate border-spacing-0 text-sm print:hidden">
+    <table className="w-full border-separate border-spacing-0 text-sm print:hidden">
       <caption className="sr-only">
         Openings{sort ? `, sorted by ${sort.key} ${sort.direction === "asc" ? "ascending" : "descending"}` : ""}
       </caption>
@@ -64,15 +64,15 @@ export function SheetTable({ families, sort, onSort, printed, picks, onTogglePic
           <th scope="col" className="w-9 py-2">
             <span className="sr-only">In repertoire</span>
           </th>
-          {header("name", "Name")}
-          {header("eco", "ECO", "hidden w-20 sm:table-cell")}
-          {header("side", "Color", "hidden w-24 md:table-cell")}
-          {header("style", "Style", "hidden w-28 lg:table-cell")}
-          {header("difficulty", "Difficulty", "hidden w-[7.5rem] sm:table-cell")}
-          <th scope="col" className="hidden w-[28%] px-2 py-2 text-left lg:table-cell">
+          {header("name", "Name", "w-full")}
+          {header("eco", "ECO", "hidden sm:table-cell")}
+          {header("side", "Color", "hidden md:table-cell")}
+          {header("style", "Style", "hidden lg:table-cell")}
+          {header("difficulty", "Difficulty", "hidden sm:table-cell")}
+          <th scope="col" className="hidden min-w-[18rem] px-2 py-2 text-left lg:table-cell">
             <span className="label">Main line</span>
           </th>
-          {header("popularity", "Popularity", "w-[8.5rem] max-sm:w-[6.75rem]")}
+          {header("popularity", "Popularity")}
         </tr>
       </thead>
       {sort ? (
@@ -151,7 +151,7 @@ const SheetRow = memo(function SheetRow({
   onTogglePick: (id: string) => void;
   action?: ReactNode;
 }) {
-  const cell = "border-b border-line px-2 py-2.5 align-middle";
+  const cell = "whitespace-nowrap border-b border-line px-2 py-2.5 align-middle";
   return (
     <tr className={cx("group transition-colors hover:bg-panel", prints ? undefined : "opacity-60 hover:opacity-100")}>
       <td className={cx(cell, "px-1")}>
@@ -165,7 +165,7 @@ const SheetRow = memo(function SheetRow({
         />
       </td>
       <td className={cx(cell, "px-0")}>{action}</td>
-      <td className={cell}>
+      <td className={cx(cell, "max-w-0")}>
         <Link
           to={`/opening/${opening.id}`}
           className="inline-flex max-w-full items-center gap-2 font-medium text-ink underline-offset-2 hover:underline"
@@ -189,7 +189,7 @@ const SheetRow = memo(function SheetRow({
       <td className={cx(cell, "hidden sm:table-cell")}>
         <DifficultyPill difficulty={opening.difficulty} />
       </td>
-      <td className={cx(cell, "hidden lg:table-cell")} title={formatMoves(opening.moves)}>
+      <td className={cx(cell, "hidden max-w-[22rem] lg:table-cell")} title={formatMoves(opening.moves)}>
         <MoveLine moves={opening.moves} highlightIndex={opening.keyPositionPly - 1} className="text-xs text-ink-2" />
       </td>
       <td className={cell}>
