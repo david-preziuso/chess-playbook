@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { categoryById } from "../data/categories.ts";
 import { openings, studyLines } from "../data/openings.ts";
 import { useDemoPlayback } from "../hooks/useDemoPlayback.ts";
 import { usePractice } from "../hooks/usePractice.ts";
 import { useReducedMotion } from "../hooks/useReducedMotion.ts";
 import { usePracticeScores } from "../hooks/useScores.ts";
+import { useRepertoire } from "../hooks/useRepertoire.ts";
+import { RepertoireStar } from "./ui/RepertoireStar.tsx";
 import { cx } from "../lib/cx.ts";
 import { positionAt } from "../lib/line.ts";
 import { opposite, titleCase } from "../lib/notation.ts";
@@ -30,10 +32,22 @@ function nextOpeningAfter(opening: Opening): Opening | null {
   return openings[(index + 1) % openings.length] ?? null;
 }
 
+/** What `?mode=practice&line=<id>` asks for, as from the Repertoire page's Practice button. */
+function requestedStart(params: URLSearchParams, lineIds: readonly string[]) {
+  const line = params.get("line");
+  return {
+    mode: params.get("mode") === "practice" ? ("practice" as const) : ("demo" as const),
+    lineId: line && lineIds.includes(line) ? line : "main",
+  };
+}
+
 export function OpeningDetail({ opening }: { opening: Opening }) {
   const lines = studyLines(opening);
-  const [lineId, setLineId] = useState("main");
-  const [mode, setMode] = useState<"demo" | "practice">("demo");
+  const [params, setParams] = useSearchParams();
+  const start = requestedStart(params, lines.map((item) => item.id));
+  const [lineId, setLineId] = useState(start.lineId);
+  const [mode, setMode] = useState<"demo" | "practice">(start.mode);
+  const repertoire = useRepertoire();
   const [flipped, setFlipped] = useState(false);
   const [rate, setRate] = useState<SpeedRate>(readRate);
   const reducedMotion = useReducedMotion();
@@ -47,10 +61,25 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
   if (seenOpening !== opening.id) {
     setSeenOpening(opening.id);
     setAutoArrival(arrivedByCountdown);
-    setLineId("main");
-    setMode("demo");
+    setLineId(start.lineId);
+    setMode(start.mode);
     setFlipped(false);
   }
+
+  // The request is read once; drop it from the URL so a reload after switching modes doesn't jump back.
+  const startRequested = params.has("mode") || params.has("line");
+  useEffect(() => {
+    if (!startRequested) return;
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete("mode");
+        next.delete("line");
+        return next;
+      },
+      { replace: true, state: location.state },
+    );
+  }, [startRequested, setParams, location.state]);
   const line = lines.find((item) => item.id === lineId) ??
     lines[0] ?? {
       id: "main",
@@ -65,7 +94,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
     enabled: mode === "demo",
     resetKey: `${opening.id}::${line.id}`,
   });
-  const practice = usePractice(opening.id, line.name, line.moves, opening.side, mode === "practice");
+  const practice = usePractice(opening.id, line.id, line.name, line.moves, opening.side, mode === "practice");
   const scores = usePracticeScores();
   const best = bestForOpening(scores, opening.id);
   const category = categoryById(opening.category);
@@ -115,7 +144,15 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
     <article className="space-y-6">
       <header className="max-w-3xl">
         <p className="label">{category.title}</p>
-        <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">{opening.name}</h1>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">{opening.name}</h1>
+          <RepertoireStar
+            variant="button"
+            name={opening.name}
+            starred={repertoire.has(opening.id)}
+            onToggle={() => repertoire.toggle(opening.id)}
+          />
+        </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <DifficultyPill difficulty={opening.difficulty} className="self-center" />
           <Meta>For {titleCase(opening.side)}</Meta>

@@ -11,14 +11,18 @@ import { StartHere } from "../components/StartHere.tsx";
 import { ViewToggle } from "../components/ui/ViewToggle.tsx";
 import { getOpening, openings } from "../data/openings.ts";
 import { useLibraryParams } from "../hooks/useLibraryParams.ts";
-import { usePracticeScores } from "../hooks/useScores.ts";
 import { usePrintPicks } from "../hooks/usePrintPicks.ts";
 import { useFilteredOpenings } from "../hooks/useVisibleOpenings.ts";
 import { cx } from "../lib/cx.ts";
 import { countLabel, type FamilyGroups } from "../lib/filterOpenings.ts";
 import type { LibraryView, SortKey } from "../lib/filterParams.ts";
 import { printSelection } from "../lib/printPicks.ts";
-import { bestForOpening, readLastOpening, readStartHidden, writeStartHidden, type ScoreMap } from "../lib/storage.ts";
+import { readLastOpening, readStartHidden, writeStartHidden } from "../lib/storage.ts";
+import { useProgress, useRepertoire } from "../hooks/useRepertoire.ts";
+import { practicedCount, type ProgressMap } from "../lib/repertoire.ts";
+import { PracticeProgress } from "../components/ui/PracticeProgress.tsx";
+import { RepertoireStar } from "../components/ui/RepertoireStar.tsx";
+import type { Opening } from "../types.ts";
 
 const VIEW_OPTIONS = [
   { value: "cards", label: "Cards", icon: <CardsIcon className="h-3.5 w-3.5" /> },
@@ -37,7 +41,15 @@ const SORT_LABEL: Record<SortKey, string> = {
 export function LibraryPage() {
   const { filters, view, sort, active, patch, reset, setView, setSort } = useLibraryParams();
   const { visible, families } = useFilteredOpenings(filters);
-  const scores = usePracticeScores();
+  const repertoire = useRepertoire();
+  const progress = useProgress();
+  const star = (opening: Opening) => (
+    <RepertoireStar
+      name={opening.name}
+      starred={repertoire.has(opening.id)}
+      onToggle={() => repertoire.toggle(opening.id)}
+    />
+  );
   const { picks, toggle, clear } = usePrintPicks();
   const [startHidden, setStartHidden] = useState(readStartHidden);
   const [last] = useState(() => getOpening(readLastOpening() ?? ""));
@@ -167,6 +179,7 @@ export function LibraryPage() {
               printed={printed}
               picks={picks}
               onTogglePick={toggle}
+              renderAction={star}
             />
             {/* Paper gets the cheat cards: boards, ideas and traps fit a page better than a table. */}
             <div className="hidden print:block">
@@ -174,30 +187,35 @@ export function LibraryPage() {
             </div>
           </>
         ) : (
-          <CardsView families={families} scores={scores} />
+          <CardsView families={families} progress={progress} renderAction={star} />
         )}
       </div>
     </div>
   );
 }
 
-function CardsView({ families, scores }: { families: FamilyGroups; scores: ScoreMap }) {
+function CardsView({
+  families,
+  progress,
+  renderAction,
+}: {
+  families: FamilyGroups;
+  progress: ProgressMap;
+  renderAction: (opening: Opening) => ReactNode;
+}) {
   return (
     <FamilySections
       families={families}
       variant="cards"
       renderCard={(opening) => (
-        <OpeningCard key={opening.id} opening={opening} progress={<BestScore scores={scores} id={opening.id} />} />
+        <OpeningCard
+          key={opening.id}
+          opening={opening}
+          action={renderAction(opening)}
+          progress={<PracticeProgress {...practicedCount(progress, opening)} />}
+        />
       )}
     />
   );
 }
 
-function BestScore({ scores, id }: { scores: ScoreMap; id: string }) {
-  const best = bestForOpening(scores, id);
-  return best ? (
-    <span className="font-mono text-xs text-good" title="Best practice score">
-      Best {best.correct}/{best.total}
-    </span>
-  ) : null;
-}

@@ -3,6 +3,7 @@ import { gradeMove, peekMove } from "../lib/line.ts";
 import { countUserMoves, formatPly, isUserPly } from "../lib/notation.ts";
 import { recordScore, scoreKey, type PracticeScore } from "../lib/storage.ts";
 import type { Side } from "../types.ts";
+import { markLinePracticed } from "./useRepertoire.ts";
 
 export interface PracticeHint {
   ply: number;
@@ -13,6 +14,7 @@ export interface PracticeHint {
 
 export function usePractice(
   openingId: string,
+  lineId: string,
   lineName: string,
   moves: readonly string[],
   side: Side,
@@ -48,6 +50,15 @@ export function usePractice(
     setSaved(null);
   }, []);
 
+  /** The line is over: save the score, and count the line as practiced if every move was right first time. */
+  const finish = useCallback(
+    (finalCorrect: number) => {
+      setSaved(recordScore(scoreKey(openingId, lineName), finalCorrect, total));
+      if (total > 0 && finalCorrect === total) markLinePracticed(openingId, lineId);
+    },
+    [openingId, lineId, lineName, total],
+  );
+
   const done = ply >= moves.length;
   const waitingForUser = !done && isUserPly(ply, side);
 
@@ -56,12 +67,10 @@ export function usePractice(
     const timer = window.setTimeout(() => {
       setPly((current) => current + 1);
       setHint(null);
-      if (ply + 1 >= moves.length) {
-        setSaved(recordScore(scoreKey(openingId, lineName), correct, total));
-      }
+      if (ply + 1 >= moves.length) finish(correct);
     }, 420);
     return () => window.clearTimeout(timer);
-  }, [enabled, done, waitingForUser, ply, moves.length, correct, total, openingId, lineName]);
+  }, [enabled, done, waitingForUser, ply, moves.length, correct, finish]);
 
   const onDrop = useCallback(
     (from: string, to: string) => {
@@ -85,12 +94,10 @@ export function usePractice(
       setNote(null);
       const nextPly = ply + 1;
       setPly(nextPly);
-      if (nextPly >= moves.length) {
-        setSaved(recordScore(scoreKey(openingId, lineName), nextCorrect, total));
-      }
+      if (nextPly >= moves.length) finish(nextCorrect);
       return true;
     },
-    [enabled, waitingForUser, moves, ply, misses, hint, correct, openingId, lineName, total],
+    [enabled, waitingForUser, moves, ply, misses, hint, correct, finish],
   );
 
   const requestHint = useCallback(() => {

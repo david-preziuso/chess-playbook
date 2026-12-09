@@ -3,11 +3,20 @@ import { Header } from "./components/Header.tsx";
 import { FiltersProvider } from "./context/FiltersContext.tsx";
 import { LibraryPage } from "./pages/LibraryPage.tsx";
 import { OpeningPage } from "./pages/OpeningPage.tsx";
+import { RepertoirePage } from "./pages/RepertoirePage.tsx";
+import { openings } from "./data/openings.ts";
+import { readRepertoire } from "./lib/storage.ts";
 
-/** The landing page. Query strings pass through, so old `/?view=sheet` links still open the Sheet view. */
+/**
+ * The landing page: My Repertoire once it has an opening, otherwise the
+ * Library. Query strings go to the Library, so old `/?view=sheet` links still
+ * open the Sheet view.
+ */
 function Home() {
   const { search } = useLocation();
-  return <Navigate to={{ pathname: "/library", search }} replace />;
+  const repertoire = readRepertoire(openings.map((opening) => opening.id));
+  const pathname = repertoire.length > 0 && !search ? "/repertoire" : "/library";
+  return <Navigate to={{ pathname, search }} replace />;
 }
 
 function Missing() {
@@ -41,6 +50,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/library" element={<LibraryPage />} />
+              <Route path="/repertoire" element={<RepertoirePage />} />
               <Route path="/opening/:id" element={<OpeningPage />} />
               {/* The cheat sheet is now the Library's Sheet view; keep old links working. */}
               <Route path="/cheatsheet" element={<Navigate to="/library?view=sheet" replace />} />

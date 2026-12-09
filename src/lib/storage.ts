@@ -1,4 +1,5 @@
 import { cleanPicks } from "./printPicks.ts";
+import { cleanProgress, cleanRepertoire, toggleId, withLinePracticed, type ProgressMap } from "./repertoire.ts";
 
 export interface PracticeScore {
   correct: number;
@@ -210,4 +211,69 @@ export function bestForOpening(scores: ScoreMap, id: string): BestScore | null {
     }
   }
   return best ? { correct: best.correct, total: best.total } : null;
+}
+
+// Repertoire and practice progress. Every access is wrapped: a full or blocked
+// localStorage must never break the page, it only means nothing is remembered.
+
+const REPERTOIRE_KEY = "cocs-repertoire";
+const PROGRESS_KEY = "cocs-progress";
+
+function readJson(key: string): unknown {
+  if (!canStore()) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as unknown) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeJson(key: string, value: unknown): void {
+  if (!canStore()) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage is full or blocked: keep going without saving.
+  }
+}
+
+const repertoireListeners = new Set<() => void>();
+const progressListeners = new Set<() => void>();
+
+export function subscribeRepertoire(listener: () => void): () => void {
+  repertoireListeners.add(listener);
+  return () => repertoireListeners.delete(listener);
+}
+
+export function subscribeProgress(listener: () => void): () => void {
+  progressListeners.add(listener);
+  return () => progressListeners.delete(listener);
+}
+
+/** Opening ids in the repertoire, in the order they were added. */
+export function readRepertoire(knownIds: readonly string[]): string[] {
+  return cleanRepertoire(readJson(REPERTOIRE_KEY), knownIds);
+}
+
+export function toggleRepertoire(id: string, knownIds: readonly string[]): string[] {
+  const next = toggleId(readRepertoire(knownIds), id);
+  writeJson(REPERTOIRE_KEY, next);
+  for (const listener of repertoireListeners) listener();
+  return next;
+}
+
+export function readProgress(knownLines: Readonly<Record<string, readonly string[]>>): ProgressMap {
+  return cleanProgress(readJson(PROGRESS_KEY), knownLines);
+}
+
+/** Remember that a line was just finished without a mistake. */
+export function recordLinePracticed(
+  openingId: string,
+  lineId: string,
+  knownLines: Readonly<Record<string, readonly string[]>>,
+  when: Date = new Date(),
+): void {
+  writeJson(PROGRESS_KEY, withLinePracticed(readProgress(knownLines), openingId, lineId, when));
+  for (const listener of progressListeners) listener();
 }

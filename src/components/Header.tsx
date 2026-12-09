@@ -1,12 +1,14 @@
 import { NavLink } from "react-router-dom";
 import { useFilters } from "../context/FiltersContext.tsx";
 import { libraryPath } from "../hooks/useLibraryParams.ts";
+import { useRepertoire } from "../hooks/useRepertoire.ts";
 import { useTheme } from "../hooks/useTheme.ts";
 import { cx } from "../lib/cx.ts";
 
 export function Header() {
   const { theme, toggle } = useTheme();
   const { filters } = useFilters();
+  const { ids } = useRepertoire();
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
       <div className="mx-auto flex h-[60px] max-w-6xl items-center gap-3 px-4">
@@ -14,7 +16,8 @@ export function Header() {
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-ink font-serif text-xl leading-none text-canvas">
             ♞
           </span>
-          <span className="font-serif text-[1.15rem] leading-none tracking-tight text-ink">
+          {/* On the narrowest phones the logo stands alone, so the nav fits. */}
+          <span className="font-serif text-[1.15rem] leading-none tracking-tight text-ink max-[459px]:sr-only">
             Chess Openings
             <span className="label mt-1 block font-sans">
               Cheat sheet
@@ -22,6 +25,16 @@ export function Header() {
           </span>
         </NavLink>
         <nav aria-label="Main" className="ml-auto flex items-center gap-1 sm:gap-2">
+          <NavLink to="/repertoire" className={navClass}>
+            <span className="sm:hidden">Repertoire</span>
+            <span className="hidden sm:inline">My Repertoire</span>
+            {ids.length > 0 ? (
+              <span className="ml-1.5 rounded-full bg-panel-2 px-1.5 py-px font-mono text-[11px] text-ink-2">
+                {ids.length}
+                <span className="sr-only"> openings</span>
+              </span>
+            ) : null}
+          </NavLink>
           <NavLink to={libraryPath(filters)} className={navClass}>
             Library
           </NavLink>
