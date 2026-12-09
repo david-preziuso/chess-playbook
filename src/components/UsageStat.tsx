@@ -68,7 +68,7 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
 function Result({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-panel-2 px-2 py-2">
-      <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">{label}</dt>
+      <dt className="label">{label}</dt>
       <dd className="mt-0.5 font-mono text-sm text-ink">{value}</dd>
     </div>
   );

@@ -13,7 +13,7 @@ export function Header() {
           </span>
           <span className="font-serif text-[1.15rem] leading-none tracking-tight text-ink">
             Chess Openings
-            <span className="mt-1 block font-sans text-[0.68rem] font-medium uppercase tracking-[0.18em] text-muted">
+            <span className="label mt-1 block font-sans">
               Cheat sheet
             </span>
           </span>

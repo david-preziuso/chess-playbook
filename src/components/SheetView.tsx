@@ -54,10 +54,9 @@ const SheetCard = memo(function SheetCard({
   return (
     <article
       className={cx(
-        "cheat-card group relative flex flex-col rounded-xl border border-line border-l-4 bg-panel p-2.5 transition",
-        "hover:border-y-brass hover:border-r-brass",
+        "cheat-card group relative flex flex-col rounded-xl border border-line bg-panel p-2.5 transition",
+        "hover:border-line-strong",
         "print:rounded-[2mm] print:p-[2.5mm] print:opacity-100",
-        difficultyTone[opening.difficulty].edge,
         picked ? "ring-1 ring-brass print:ring-0" : undefined,
         prints ? undefined : "opacity-55 hover:opacity-100 print:hidden",
       )}

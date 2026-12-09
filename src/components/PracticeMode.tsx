@@ -39,7 +39,7 @@ export function PracticeMode({
   return (
     <div className="space-y-3" aria-live="polite">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-brass-soft px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-brass">
+        <span className="label rounded-full bg-panel-2 px-3 py-1 text-ink">
           You play {titleCase(side)}
         </span>
         {!done ? (

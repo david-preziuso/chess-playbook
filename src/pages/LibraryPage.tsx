@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { DifficultyLegend } from "../components/DifficultyLegend.tsx";
 import { Filters } from "../components/Filters.tsx";
 import { FamilySections } from "../components/FamilySections.tsx";
 import { OpeningCard } from "../components/OpeningCard.tsx";
@@ -124,8 +123,6 @@ export function LibraryPage() {
         </header>
       ) : null}
       {view === "cards" && !active ? <StartHere /> : null}
-      {/* On the printed sheet this is the key to the colored card edges. */}
-      <DifficultyLegend className={cx("mt-3", view === "sheet" ? "print:mt-0 print:mb-[2mm]" : "print:hidden")} />
 
       <div className="mt-4 print:mt-[2mm]">
         {visible.length === 0 ? (

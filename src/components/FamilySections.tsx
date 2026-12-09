@@ -17,7 +17,7 @@ const STYLES = {
     stack: "space-y-8",
     family: "font-serif text-2xl text-ink",
     group: "mt-3",
-    groupTitle: "text-[11px] font-medium uppercase tracking-[0.16em] text-muted",
+    groupTitle: "label",
     grid: "mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3",
   },
   sheet: {
@@ -25,7 +25,7 @@ const STYLES = {
     family: "font-serif text-2xl text-ink print:text-[14pt]",
     group: "mt-2 print:mt-[1.5mm]",
     groupTitle:
-      "mb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted print:mb-[1.5mm] print:break-after-avoid print:text-[7pt]",
+      "label mb-2 print:mb-[1.5mm] print:break-after-avoid print:text-[7pt]",
     grid: "grid gap-2.5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 print:grid-cols-2 print:gap-[3mm]",
   },
 } as const;

@@ -29,7 +29,7 @@ export function Sidebar({ activeId, onNavigate }: SidebarProps) {
         ) : (
           groups.map((group) => (
             <section key={group.id}>
-              <h2 className="mb-1 px-1 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              <h2 className="label mb-1 px-1">
                 {group.title}
               </h2>
               <div className="space-y-0.5">

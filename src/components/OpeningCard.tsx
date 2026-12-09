@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { DifficultyMark } from "./DifficultyMark.tsx";
+import { DifficultyPill } from "./ui/DifficultyPill.tsx";
 import { MiniBoard } from "./MiniBoard.tsx";
 import { MovePairs } from "./MovePairs.tsx";
 import { UsageStat } from "./UsageStat.tsx";
-import { difficultyTone } from "../lib/difficulty.ts";
 import { cx } from "../lib/cx.ts";
 import type { BestScore } from "../lib/storage.ts";
 import { formatApproxShare, usageOf } from "../lib/usage.ts";
@@ -47,8 +46,7 @@ export function OpeningCard({
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
           <SideDot side={opening.side} />
           {titleCase(opening.side)}
-          <span className={cx("h-2 w-2 rounded-full", difficultyTone[opening.difficulty].dot)} aria-hidden="true" />
-          <span className={difficultyTone[opening.difficulty].text}>{titleCase(opening.difficulty)}</span>
+          <DifficultyPill difficulty={opening.difficulty} />
           <span className="ml-auto font-mono text-ink" title="How often masters play it (approximate share of master games)">
             {formatApproxShare(usageOf(opening.id))}
           </span>
@@ -64,10 +62,7 @@ export function OpeningCard({
         if (event.pointerType === "mouse") setHovered(true);
       }}
       onPointerLeave={() => setHovered(false)}
-      className={cx(
-        "group relative flex h-full flex-col rounded-2xl border border-line border-l-4 bg-panel p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-y-brass hover:border-r-brass",
-        difficultyTone[opening.difficulty].edge,
-      )}
+      className="group relative flex h-full flex-col rounded-2xl border border-line bg-panel p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-line-strong"
     >
       <div className="flex gap-3">
         <MiniBoard
@@ -98,7 +93,7 @@ export function OpeningCard({
           </h4>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
             <span className="rounded-full border border-line px-2 py-0.5">{titleCase(opening.style)}</span>
-            <DifficultyMark difficulty={opening.difficulty} />
+            <DifficultyPill difficulty={opening.difficulty} />
           </div>
         </div>
       </div>

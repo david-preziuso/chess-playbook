@@ -83,11 +83,11 @@ export function Filters({
         value={filters.difficulty}
         options={LEVELS}
         onSelect={(difficulty) => onChange({ difficulty })}
-        selectedClass={(level) => (level === "all" ? SELECTED : cx(difficultyTone[level].selected, "ring-1 ring-current"))}
+        selectedClass={(level) => (level === "all" ? SELECTED : cx(difficultyTone[level].pill, "ring-1 ring-current"))}
         renderOption={(level) =>
           level === "all" ? "All" : (
             <span className="inline-flex items-center gap-1.5">
-              <span className={cx("h-1.5 w-1.5 rounded-full", difficultyTone[level].dot)} aria-hidden="true" />
+              <span className={cx("h-1.5 w-1.5 rounded-full bg-current", difficultyTone[level].text)} aria-hidden="true" />
               {titleCase(level)}
             </span>
           )

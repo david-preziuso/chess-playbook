@@ -1,28 +1,10 @@
 import type { Difficulty } from "../types.ts";
 
-export const difficultyTone: Record<
-  Difficulty,
-  { chip: string; dot: string; text: string; edge: string; selected: string }
-> = {
-  beginner: {
-    chip: "border-beginner/50 bg-beginner-soft text-beginner",
-    dot: "bg-beginner",
-    text: "text-beginner",
-    edge: "border-l-beginner",
-    selected: "bg-beginner-soft text-beginner",
-  },
-  intermediate: {
-    chip: "border-intermediate/50 bg-intermediate-soft text-intermediate",
-    dot: "bg-intermediate",
-    text: "text-intermediate",
-    edge: "border-l-intermediate",
-    selected: "bg-intermediate-soft text-intermediate",
-  },
-  advanced: {
-    chip: "border-advanced/50 bg-advanced-soft text-advanced",
-    dot: "bg-advanced",
-    text: "text-advanced",
-    edge: "border-l-advanced",
-    selected: "bg-advanced-soft text-advanced",
-  },
+/** Classes for a difficulty level. Difficulty is shown only as a small labeled pill (or its text color). */
+export const difficultyTone: Record<Difficulty, { pill: string; text: string }> = {
+  beginner: { pill: "bg-beginner-soft text-beginner", text: "text-beginner" },
+  intermediate: { pill: "bg-intermediate-soft text-intermediate", text: "text-intermediate" },
+  advanced: { pill: "bg-advanced-soft text-advanced", text: "text-advanced" },
 };
+
+export const DIFFICULTY_ORDER: readonly Difficulty[] = ["beginner", "intermediate", "advanced"];

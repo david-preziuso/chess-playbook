@@ -12,7 +12,7 @@ import { opposite, titleCase } from "../lib/notation.ts";
 import { bestForOpening, readRate, secondsPerMove, writeLastOpening, writeRate, type SpeedRate } from "../lib/storage.ts";
 import type { Opening } from "../types.ts";
 import { Board } from "./Board.tsx";
-import { DifficultyMark } from "./DifficultyMark.tsx";
+import { DifficultyPill } from "./ui/DifficultyPill.tsx";
 import { MoveList } from "./MoveList.tsx";
 import { DemoPlayer } from "./player/DemoPlayer.tsx";
 import { PracticeMode } from "./PracticeMode.tsx";
@@ -114,10 +114,10 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
   return (
     <article className="space-y-6">
       <header className="max-w-3xl">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-brass">{category.title}</p>
+        <p className="label">{category.title}</p>
         <h1 className="mt-1 font-serif text-4xl leading-tight text-ink sm:text-5xl">{opening.name}</h1>
         <div className="mt-3 flex flex-wrap gap-2">
-          <DifficultyMark difficulty={opening.difficulty} />
+          <DifficultyPill difficulty={opening.difficulty} className="self-center" />
           <Meta>For {titleCase(opening.side)}</Meta>
           <Meta>{titleCase(opening.style)}</Meta>
           {best ? (
@@ -240,7 +240,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
         </section>
 
         <aside className="space-y-5">
-          <label className="block text-xs font-medium uppercase tracking-[0.16em] text-muted">
+          <label className="label block">
             Line
             <select
               value={line.id}
