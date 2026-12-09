@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { openings } from "../data/openings.ts";
 import { readStartHidden, writeStartHidden } from "../lib/storage.ts";
-import { OpeningCard } from "./OpeningCard.tsx";
+import { OpeningRow } from "./OpeningCard.tsx";
 
 const BEGINNER = openings.filter((opening) => opening.difficulty === "beginner");
 const GROUPS = [
@@ -45,7 +45,7 @@ export function StartHere() {
             <ul className="mt-1 space-y-1">
               {group.openings.map((opening) => (
                 <li key={opening.id}>
-                  <OpeningCard opening={opening} layout="row" />
+                  <OpeningRow opening={opening} />
                 </li>
               ))}
             </ul>

@@ -5,32 +5,37 @@ import {
   formatApproxCount,
   formatApproxShare,
   formatSlice,
+  popularityTier,
   usageBar,
   usageNote,
   usageOf,
+  usageShare,
 } from "../lib/usage.ts";
 import { InfoTip } from "./InfoTip.tsx";
 
 const PEAK_NAME = getOpening(PEAK_USAGE_ID)?.name ?? "most played opening";
 
-export function UsageStat({ openingId, variant = "card" }: { openingId: string; variant?: "card" | "detail" }) {
+/** The opening page's panel on how often masters play the opening. */
+export function UsageStat({ openingId }: { openingId: string }) {
   const usage = usageOf(openingId);
   const share = formatApproxShare(usage);
   const width = `${usageBar(usage)}%`;
   const note = usageNote(usage, PEAK_NAME);
 
-  if (variant === "detail") {
-    return (
+  return (
       <section className="rounded-2xl border border-line bg-panel p-4">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="flex items-center gap-2 font-serif text-xl">
             How often it is played
             <InfoTip label="Where this number comes from" text={note} align="right" />
           </h2>
-          <p className="font-mono text-lg text-brass">{share}</p>
+          <p className="text-right">
+            <span className="block font-mono text-lg text-ink">{share}</span>
+            <span className="text-xs text-muted">{popularityTier(usageShare(usage))}</span>
+          </p>
         </div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
-          <div className="h-full min-w-[3px] rounded-full bg-brass" style={{ width }} />
+          <div className="h-full min-w-[3px] rounded-full bg-ink-2" style={{ width }} />
         </div>
         <p className="mt-3 text-sm leading-relaxed text-ink">
           Roughly {share.replace("≈", "")} of master games reach this opening,{" "}
@@ -46,22 +51,6 @@ export function UsageStat({ openingId, variant = "card" }: { openingId: string; 
           Approximate, from the Lichess masters database. The bar is relative to the most played opening on this sheet.
         </p>
       </section>
-    );
-  }
-
-  return (
-    <span className="block">
-      <span className="flex items-center justify-between gap-2 text-[11px]">
-        <span className="inline-flex items-center gap-1.5 text-muted">
-          Popular with masters
-          <InfoTip label="Where the popularity figure comes from" text={note} align="left" />
-        </span>
-        <span className="font-mono text-ink">{share}</span>
-      </span>
-      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-panel-2" aria-hidden="true">
-        <span className="block h-full min-w-[3px] rounded-full bg-brass" style={{ width }} />
-      </span>
-    </span>
   );
 }
 

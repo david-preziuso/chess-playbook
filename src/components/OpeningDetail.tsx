@@ -298,7 +298,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
               </ul>
             </section>
           ) : null}
-          <UsageStat openingId={opening.id} variant="detail" />
+          <UsageStat openingId={opening.id} />
         </aside>
       </div>
     </article>

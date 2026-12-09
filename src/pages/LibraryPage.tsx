@@ -4,6 +4,7 @@ import { Filters } from "../components/Filters.tsx";
 import { OpeningCard } from "../components/OpeningCard.tsx";
 import { CardsIcon, PrintIcon, SheetIcon } from "../components/player/icons.tsx";
 import { SectionNav } from "../components/SectionNav.tsx";
+import { SheetTable } from "../components/SheetTable.tsx";
 import { SheetView } from "../components/SheetView.tsx";
 import { StartHere } from "../components/StartHere.tsx";
 import { ViewToggle } from "../components/ui/ViewToggle.tsx";
@@ -14,7 +15,7 @@ import { usePrintPicks } from "../hooks/usePrintPicks.ts";
 import { useFilteredOpenings } from "../hooks/useVisibleOpenings.ts";
 import { cx } from "../lib/cx.ts";
 import { countLabel, type FamilyGroups } from "../lib/filterOpenings.ts";
-import type { LibraryView } from "../lib/filterParams.ts";
+import type { LibraryView, SortKey } from "../lib/filterParams.ts";
 import { printSelection } from "../lib/printPicks.ts";
 import { bestForOpening, type ScoreMap } from "../lib/storage.ts";
 
@@ -23,8 +24,17 @@ const VIEW_OPTIONS = [
   { value: "sheet", label: "Sheet", icon: <SheetIcon className="h-3.5 w-3.5" /> },
 ] as const satisfies readonly { value: LibraryView; label: string; icon: ReactNode }[];
 
+const SORT_LABEL: Record<SortKey, string> = {
+  name: "name",
+  eco: "ECO",
+  side: "color",
+  style: "style",
+  difficulty: "difficulty",
+  popularity: "popularity",
+};
+
 export function LibraryPage() {
-  const { filters, view, active, patch, reset, setView } = useLibraryParams();
+  const { filters, view, sort, active, patch, reset, setView, setSort } = useLibraryParams();
   const { visible, families } = useFilteredOpenings(filters);
   const scores = usePracticeScores();
   const { picks, toggle, clear } = usePrintPicks();
@@ -59,7 +69,17 @@ export function LibraryPage() {
       {view === "cards" && !active ? <StartHere /> : null}
 
       <SectionNav
-        families={families}
+        families={view === "sheet" && sort ? [] : families}
+        status={
+          view === "sheet" && sort ? (
+            <span className="text-sm text-muted">
+              Sorted by {SORT_LABEL[sort.key]} ·{" "}
+              <button type="button" onClick={() => setSort(null)} className="font-medium text-ink underline underline-offset-2">
+                Reset
+              </button>
+            </span>
+          ) : null
+        }
         trailing={
           view === "sheet" ? (
             <>
@@ -109,7 +129,20 @@ export function LibraryPage() {
             </button>
           </div>
         ) : view === "sheet" ? (
-          <SheetView families={families} printed={printed} picks={picks} onTogglePick={toggle} />
+          <>
+            <SheetTable
+              families={families}
+              sort={sort}
+              onSort={setSort}
+              printed={printed}
+              picks={picks}
+              onTogglePick={toggle}
+            />
+            {/* Paper gets the cheat cards: boards, ideas and traps fit a page better than a table. */}
+            <div className="hidden print:block">
+              <SheetView families={families} printed={printed} />
+            </div>
+          </>
         ) : (
           <CardsView families={families} scores={scores} />
         )}
@@ -124,8 +157,17 @@ function CardsView({ families, scores }: { families: FamilyGroups; scores: Score
       families={families}
       variant="cards"
       renderCard={(opening) => (
-        <OpeningCard key={opening.id} opening={opening} score={bestForOpening(scores, opening.id)} />
+        <OpeningCard key={opening.id} opening={opening} progress={<BestScore scores={scores} id={opening.id} />} />
       )}
     />
   );
+}
+
+function BestScore({ scores, id }: { scores: ScoreMap; id: string }) {
+  const best = bestForOpening(scores, id);
+  return best ? (
+    <span className="font-mono text-xs text-good" title="Best practice score">
+      Best {best.correct}/{best.total}
+    </span>
+  ) : null;
 }

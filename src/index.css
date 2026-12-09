@@ -130,9 +130,12 @@ html {
   background: var(--accent-soft);
 }
 
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+/* In the base layer, so a component can swap it for its own ring with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
 }
 
 button,
@@ -251,6 +254,16 @@ select {
 .cheat-card {
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.mini-coord {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: clamp(6px, 3.1cqw, 10px);
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .mini-piece {

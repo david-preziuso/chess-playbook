@@ -1,10 +1,10 @@
 import { usePracticeScores } from "../hooks/useScores.ts";
 import { useVisibleOpenings } from "../hooks/useVisibleOpenings.ts";
-import { bestForOpening } from "../lib/storage.ts";
+import { bestForOpening, type BestScore as Best } from "../lib/storage.ts";
 import { openings } from "../data/openings.ts";
 import { countLabel } from "../lib/filterOpenings.ts";
 import { Filters } from "./Filters.tsx";
-import { OpeningCard } from "./OpeningCard.tsx";
+import { OpeningRow } from "./OpeningCard.tsx";
 
 interface SidebarProps {
   activeId?: string;
@@ -36,13 +36,12 @@ export function Sidebar({ activeId, onNavigate }: SidebarProps) {
               </h2>
               <div className="space-y-0.5">
                 {group.openings.map((opening) => (
-                  <OpeningCard
+                  <OpeningRow
                     key={opening.id}
                     opening={opening}
-                    layout="row"
                     active={opening.id === activeId}
-                    score={bestForOpening(scores, opening.id)}
                     onNavigate={onNavigate}
+                    detail={<BestScore score={bestForOpening(scores, opening.id)} />}
                   />
                 ))}
               </div>
@@ -52,4 +51,12 @@ export function Sidebar({ activeId, onNavigate }: SidebarProps) {
       </div>
     </div>
   );
+}
+
+function BestScore({ score }: { score: Best | null }) {
+  return score ? (
+    <span className="font-mono text-good" title="Best practice score">
+      {score.correct}/{score.total}
+    </span>
+  ) : null;
 }

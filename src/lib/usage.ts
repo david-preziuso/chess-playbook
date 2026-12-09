@@ -57,3 +57,17 @@ export function usageNote(usage: OpeningUsage, peakName: string): string {
     `The bar is scaled 0–100% relative to the most played opening on this sheet, the ${peakName}.`
   );
 }
+
+export type PopularityTier = "Very common" | "Common" | "Occasional" | "Rare";
+
+/** A plain-words label for a share of master games (0–1). Thresholds: 4%, 1.5% and 0.6%. */
+export function popularityTier(share: number): PopularityTier {
+  const percent = share * 100;
+  if (percent >= 4) return "Very common";
+  if (percent >= 1.5) return "Common";
+  if (percent >= 0.6) return "Occasional";
+  return "Rare";
+}
+
+/** Popularity tiers, most common first, as a sort rank (0 is most common). */
+export const POPULARITY_TIERS: readonly PopularityTier[] = ["Very common", "Common", "Occasional", "Rare"];

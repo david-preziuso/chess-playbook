@@ -13,14 +13,18 @@ interface MiniBoardProps {
   label: string;
   /** While true, replay the moves from the start up to `ply`. */
   playing?: boolean;
+  /** Faint file letters along the bottom and rank numbers down the left edge. */
+  coordinates?: boolean;
   className?: string;
 }
 
 const FILES = "abcdefgh";
 const LIGHT = "#efd9b4";
 const DARK = "#a97a50";
-const FROM = "#d9c05a";
-const TO = "#e8cf5c";
+// The last move: a clear yellow on both squares, with an outline on the square it landed on.
+const FROM = "#dcc04e";
+const TO = "#f0d544";
+const TO_RING = "inset 0 0 0 1.5px rgba(110, 72, 0, 0.6)";
 
 const WHITE_PIECE: CSSProperties = {
   transform: "scale(1.1)",
@@ -39,7 +43,15 @@ function cell(file: number, rank: number, orientation: Side) {
   return orientation === "white" ? { x: file, y: 8 - rank } : { x: 7 - file, y: rank - 1 };
 }
 
-export function MiniBoard({ moves, ply, orientation, label, playing = false, className }: MiniBoardProps) {
+export function MiniBoard({
+  moves,
+  ply,
+  orientation,
+  label,
+  playing = false,
+  coordinates = false,
+  className,
+}: MiniBoardProps) {
   const frames = useMemo(() => trackLine(moves, ply), [moves, ply]);
   const restIndex = frames.length - 1;
   const reducedMotion = useReducedMotion();
@@ -62,13 +74,18 @@ export function MiniBoard({ moves, ply, orientation, label, playing = false, cla
   const frame = frames[animating ? Math.min(step, restIndex) : restIndex] ?? frames[0];
 
   const squares = useMemo(() => {
-    const list: { key: string; color: string }[] = [];
+    const list: { key: string; color: string; fileLabel?: string; rankLabel?: string }[] = [];
     for (let y = 0; y < 8; y += 1) {
       for (let x = 0; x < 8; x += 1) {
         const file = orientation === "white" ? x : 7 - x;
         const rank = orientation === "white" ? 8 - y : y + 1;
         const name = `${FILES[file] ?? ""}${rank}`;
-        list.push({ key: name, color: (file + rank) % 2 === 0 ? DARK : LIGHT });
+        list.push({
+          key: name,
+          color: (file + rank) % 2 === 0 ? DARK : LIGHT,
+          fileLabel: y === 7 ? FILES[file] : undefined,
+          rankLabel: x === 0 ? String(rank) : undefined,
+        });
       }
     }
     return list;
@@ -78,12 +95,34 @@ export function MiniBoard({ moves, ply, orientation, label, playing = false, cla
     <div
       role="img"
       aria-label={label}
-      className={cx("relative aspect-square overflow-hidden rounded-[3px] shadow-sm ring-1 ring-black/30", className)}
+      className={cx(
+        "relative aspect-square overflow-hidden rounded-[3px] shadow-sm ring-1 ring-black/30 [container-type:inline-size]",
+        className,
+      )}
     >
       <div className="absolute inset-0 grid grid-cols-8 grid-rows-8">
         {squares.map((sq) => {
-          const highlight = frame?.last?.to === sq.key ? TO : frame?.last?.from === sq.key ? FROM : null;
-          return <div key={sq.key} style={{ backgroundColor: highlight ?? sq.color }} />;
+          const isTo = frame?.last?.to === sq.key;
+          const highlight = isTo ? TO : frame?.last?.from === sq.key ? FROM : null;
+          const ink = sq.color === LIGHT ? DARK : LIGHT;
+          return (
+            <div
+              key={sq.key}
+              className="relative"
+              style={{ backgroundColor: highlight ?? sq.color, boxShadow: isTo ? TO_RING : undefined }}
+            >
+              {coordinates && sq.rankLabel ? (
+                <span className="mini-coord left-[6%] top-[2%]" style={{ color: ink }} aria-hidden="true">
+                  {sq.rankLabel}
+                </span>
+              ) : null}
+              {coordinates && sq.fileLabel ? (
+                <span className="mini-coord bottom-[1%] right-[8%]" style={{ color: ink }} aria-hidden="true">
+                  {sq.fileLabel}
+                </span>
+              ) : null}
+            </div>
+          );
         })}
       </div>
       {frame?.pieces.map((piece) => {

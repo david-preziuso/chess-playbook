@@ -10,6 +10,8 @@ export const STICKY_OFFSET = 108;
 
 interface SectionNavProps {
   families: FamilyGroups;
+  /** Shown in place of the section links when there are none, e.g. while the table is sorted. */
+  status?: ReactNode;
   /** Actions at the right end of the bar, such as Print. */
   trailing?: ReactNode;
 }
@@ -18,7 +20,7 @@ interface SectionNavProps {
  * The sticky bar of first-move sections under the header. It marks the
  * section being read and scrolls to one on click.
  */
-export function SectionNav({ families, trailing }: SectionNavProps) {
+export function SectionNav({ families, status, trailing }: SectionNavProps) {
   const shown = families.filter((family) => family.count > 0);
   const ids = shown.map((family) => familySectionId(family.id));
   const active = useActiveSection(ids, STICKY_OFFSET);
@@ -29,7 +31,8 @@ export function SectionNav({ families, trailing }: SectionNavProps) {
       aria-label="Sections"
       className="no-print sticky top-[60px] z-20 -mx-4 flex h-12 items-center gap-3 border-b border-line bg-canvas/92 px-4 backdrop-blur-md"
     >
-      <ul className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+      {status ? <div className="min-w-0 flex-1 truncate">{status}</div> : null}
+      <ul className={cx("min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none]", status ? "hidden" : "flex")}>
         {shown.map((family) => {
           const id = familySectionId(family.id);
           const current = id === active;

@@ -11,28 +11,23 @@ import { MovePairs } from "./MovePairs.tsx";
 
 interface SheetViewProps {
   families: FamilyGroups;
-  /** Openings that will print. Anything else is hidden on paper and dimmed on screen. */
+  /** Openings that will print. Anything else is left off the paper. */
   printed: ReadonlySet<string>;
-  picks: ReadonlySet<string>;
-  /** Must keep one identity between renders, so ticking one card re-renders only that card. */
-  onTogglePick: (id: string) => void;
 }
 
-/** The compact, printable view of the library: every opening's key position, first moves, two ideas and its main trap. */
-export function SheetView({ families, printed, picks, onTogglePick }: SheetViewProps) {
+/**
+ * The printed cheat sheet: every printed opening's key position, first
+ * moves, two ideas and its main trap. On screen the Sheet view is a table
+ * (SheetTable); these cards are what goes on paper.
+ */
+export function SheetView({ families, printed }: SheetViewProps) {
   return (
     <FamilySections
       families={families}
       variant="sheet"
       printed={printed}
       renderCard={(opening) => (
-        <SheetCard
-          key={opening.id}
-          opening={opening}
-          prints={printed.has(opening.id)}
-          picked={picks.has(opening.id)}
-          onTogglePick={onTogglePick}
-        />
+        <SheetCard key={opening.id} opening={opening} prints={printed.has(opening.id)} />
       )}
     />
   );
@@ -41,14 +36,10 @@ export function SheetView({ families, printed, picks, onTogglePick }: SheetViewP
 const SheetCard = memo(function SheetCard({
   opening,
   prints,
-  picked,
-  onTogglePick,
 }: {
   opening: Opening;
-  /** False only when other openings are picked: the card is left off the paper and dimmed on screen. */
+  /** False only when other openings are picked: the card is left off the paper. */
   prints: boolean;
-  picked: boolean;
-  onTogglePick: (id: string) => void;
 }) {
   const trap = opening.traps?.[0];
   return (
@@ -57,8 +48,7 @@ const SheetCard = memo(function SheetCard({
         "cheat-card group relative flex flex-col rounded-xl border border-line bg-panel p-2.5 transition",
         "hover:border-line-strong",
         "print:rounded-[2mm] print:p-[2.5mm] print:opacity-100",
-        picked ? "ring-1 ring-brass print:ring-0" : undefined,
-        prints ? undefined : "opacity-55 hover:opacity-100 print:hidden",
+        prints ? undefined : "print:hidden",
       )}
     >
       <header className="flex items-start gap-2">
@@ -71,19 +61,6 @@ const SheetCard = memo(function SheetCard({
           </Link>
         </h4>
         <span className="mt-0.5 shrink-0 font-mono text-[11px] text-muted print:text-[8pt]">{opening.eco}</span>
-        <label
-          className="no-print relative z-10 -my-0.5 inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-line px-1.5 py-0.5 text-[10px] font-medium text-muted hover:border-brass hover:text-ink has-[:checked]:border-brass has-[:checked]:bg-brass-soft has-[:checked]:text-ink"
-          title={picked ? "Remove from the printed sheet" : "Put on the printed sheet"}
-        >
-          <input
-            type="checkbox"
-            checked={picked}
-            onChange={() => onTogglePick(opening.id)}
-            className="h-3 w-3 accent-[var(--accent)]"
-            aria-label={`Print ${opening.name}`}
-          />
-          Print
-        </label>
       </header>
 
       <div className="mt-1.5 grid grid-cols-[88px_minmax(0,1fr)] gap-x-2.5 print:grid-cols-[28mm_minmax(0,1fr)] print:gap-x-[2.5mm]">
@@ -95,12 +72,14 @@ const SheetCard = memo(function SheetCard({
           className="self-start"
         />
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-x-1.5 text-[10px] uppercase tracking-[0.1em] text-muted print:text-[6.5pt]">
+          <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-muted print:text-[7pt]">
             <span>{titleCase(opening.side)}</span>
             <span aria-hidden="true">·</span>
             <span>{titleCase(opening.style)}</span>
             <span aria-hidden="true">·</span>
-            <span className={difficultyTone[opening.difficulty].text}>{titleCase(opening.difficulty)}</span>
+            <span className={cx("font-medium", difficultyTone[opening.difficulty].text)}>
+              {titleCase(opening.difficulty)}
+            </span>
           </p>
           <MovePairs moves={opening.moves} limit={6} className="mt-1 text-[10.5px] text-ink print:text-[7.5pt]" />
         </div>
