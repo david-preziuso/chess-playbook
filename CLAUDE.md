@@ -19,6 +19,7 @@ npx vitest run -t "keeps every chapter"       # tests whose name matches
 
 - **Node 22.22+ is required for the tests.** `jsdom` needs it, and `src/hooks/useDemoPlayback.test.tsx` runs under jsdom. On Node 20, vitest reports an `ERR_REQUIRE_ESM` worker error for that file. The machine's default `/usr/local/bin/node` is 20.17; a Node 22 is under `~/.nvm/versions/node/`.
 - **Missing native bindings:** if `npm ci` leaves out the macOS bindings for rolldown, `@tailwindcss/oxide` or `lightningcss` ("Cannot find native binding"), install those packages with `npm install --no-save` at the versions in `package-lock.json`.
+- **Deploy:** pushing to `main` deploys to GitHub Pages at `/chess-playbook/` (`.github/workflows/pages.yml`). The build reads `BASE_PATH` into Vite's `base`, and the router takes its `basename` from `import.meta.env.BASE_URL`, so keep links as router links or `BASE_URL`-relative, never hard-coded `/...` paths. `404.html` is a copy of `index.html` so deep links load the app.
 - **Git remotes:** push to the `github` remote. `origin` points to `origin.cursor.com` and asks for credentials.
 
 ## Architecture

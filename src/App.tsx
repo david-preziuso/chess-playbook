@@ -21,7 +21,7 @@ function Missing() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <FiltersProvider>
         <div className="min-h-svh text-ink">
           <a

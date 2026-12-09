@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+Live at **https://david-preziuso.github.io/chess-playbook/**. Every push to `main` runs the tests, builds with `BASE_PATH=/chess-playbook/`, and deploys to GitHub Pages (`.github/workflows/pages.yml`).
+
 The dev server starts on port **4731**. `npm test` checks that every main line and variation is legal. `npm run build` typechecks and builds the static app.
 
 ## Features
