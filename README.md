@@ -2,6 +2,15 @@
 
 A single-page repertoire of classical chess openings. Pick a line, watch it play on the board, then sit on your side and play the book moves. Everything lives in the browser: no account, no server.
 
+[Open the library](https://david-preziuso.github.io/chess-playbook/) · [Practice the Italian Game](https://david-preziuso.github.io/chess-playbook/opening/italian-game?mode=practice)
+
+1. Watch a line with move-by-move explanations.
+2. Practice from either a main line or a named variation.
+3. Star openings and revisit the ones you need to practice.
+4. Print a compact reference sheet for your repertoire.
+
+Try **4.b4** after **1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5** in the Italian Game. Practice recognizes the Evans Gambit and lets you start it from move one. You can also retry the current move. A detour counts as a missed first attempt on the selected line. Recognition requires the same move order within the opening.
+
 ## Setup
 
 ```bash
@@ -13,7 +22,9 @@ Live at **https://david-preziuso.github.io/chess-playbook/**. Every push to `mai
 
 The dev server starts on port **4731**. `npm test` checks that every main line and variation is legal. `npm run build` typechecks and builds the static app.
 
-## Features
+<details>
+<summary>Full feature guide and keyboard shortcuts</summary>
+
 
 - **My Repertoire** (`/repertoire`): star openings anywhere (cards, Sheet rows, the opening page) and they gather here in As White and As Black columns, each with how many of its lines you've practiced, when you last practiced, and a **Practice** button that opens practice mode on the next line to do. A line counts as practiced once you finish it with every move right the first time. Once the repertoire has an opening, the app opens on it.
 - **Library** (`/library`) of 25 openings, grouped by first move (each family heading says in plain words what the first move is): 1.e4 open games, 1.e4 semi-open games, 1.d4 closed games, Indian defenses, and flank openings. Search by name, ECO code, or moves, and filter by color, style, and difficulty with dropdown chips. Filters, search, view and sort are in the URL (`?q=&color=&style=&difficulty=&view=&sort=`), so any view can be linked. A sticky section nav marks the 1.e4 / 1.d4 / Flank section you're reading and jumps between them. A slim banner offers two easy openings per color to new players; dismiss it and a **Beginner picks** link brings it back.
@@ -25,6 +36,8 @@ The dev server starts on port **4731**. `npm test` checks that every main line a
 - The board starts from the side the opening is for. Flip it whenever you want. The last opening you opened, the demo speed, captions on or off, the autoplay-next choice, the theme, practice scores, your repertoire and practice progress, the openings picked for printing, and whether you dismissed the beginner picks stay in `localStorage`.
 
 Routes: `/` (My Repertoire if it has an opening, otherwise the Library), `/library` (add `?view=sheet` for the Sheet view), `/repertoire`, `/opening/:id` (add `?mode=practice&line=variation-0` to open practice on a line). The old `/cheatsheet` link redirects to the Sheet view, and `/?view=sheet` still works.
+
+</details>
 
 ## Add an opening
 
