@@ -42,7 +42,7 @@ function requestedStart(params: URLSearchParams, lineIds: readonly string[]) {
 }
 
 export function OpeningDetail({ opening }: { opening: Opening }) {
-  const lines = studyLines(opening);
+  const lines = useMemo(() => studyLines(opening), [opening]);
   const [params, setParams] = useSearchParams();
   const start = requestedStart(params, lines.map((item) => item.id));
   const [lineId, setLineId] = useState(start.lineId);
@@ -94,7 +94,7 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
     enabled: mode === "demo",
     resetKey: `${opening.id}::${line.id}`,
   });
-  const practice = usePractice(opening.id, line.id, line.name, line.moves, opening.side, mode === "practice");
+  const practice = usePractice(opening.id, line.id, line.name, line.moves, opening.side, mode === "practice", lines);
   const scores = usePracticeScores();
   const best = bestForOpening(scores, opening.id);
   const category = categoryById(opening.category);
@@ -266,6 +266,8 @@ export function OpeningDetail({ opening }: { opening: Opening }) {
               waiting={practice.waitingForUser}
               done={practice.done}
               note={practice.note}
+              alternative={practice.alternative}
+              onSwitch={setLineId}
               correct={practice.correct}
               total={practice.total}
               saved={practice.saved}

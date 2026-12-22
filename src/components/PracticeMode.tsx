@@ -1,6 +1,6 @@
 import { completedUserMoves, titleCase } from "../lib/notation.ts";
 import type { PracticeScore } from "../lib/storage.ts";
-import type { Side } from "../types.ts";
+import type { Side, StudyLine } from "../types.ts";
 
 interface PracticeModeProps {
   side: Side;
@@ -8,6 +8,8 @@ interface PracticeModeProps {
   waiting: boolean;
   done: boolean;
   note: string | null;
+  alternative: StudyLine | null;
+  onSwitch: (id: string) => void;
   correct: number;
   total: number;
   saved: PracticeScore | null;
@@ -22,6 +24,8 @@ export function PracticeMode({
   waiting,
   done,
   note,
+  alternative,
+  onSwitch,
   correct,
   total,
   saved,
@@ -60,6 +64,15 @@ export function PracticeMode({
         <p className="text-sm text-muted">Score kept on this device.</p>
       ) : null}
       <div className="flex flex-wrap gap-2">
+        {alternative && waiting ? (
+          <button
+            type="button"
+            onClick={() => onSwitch(alternative.id)}
+            className="rounded-full border border-brass bg-brass-soft px-3 py-1.5 text-sm font-medium text-ink"
+          >
+            Start {alternative.name} from move one
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={onHint}

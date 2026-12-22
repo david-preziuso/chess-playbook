@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { openings, studyLines } from "../data/openings.ts";
 import { peekMove } from "../lib/line.ts";
 import { readProgress } from "../lib/storage.ts";
 import { usePractice } from "./usePractice.ts";
@@ -59,6 +60,28 @@ describe("usePractice progress", () => {
     opponentReplies();
     play(result);
     expect(result.current.done).toBe(true);
+    expect(readProgress(KNOWN_LINES)).toEqual({});
+  });
+
+  it("recognizes the Evans Gambit without crediting the selected line", () => {
+    const lines = studyLines(openings.find((opening) => opening.id === "italian-game")!);
+    const { result, rerender } = renderHook((index: number) => {
+      const line = lines[index];
+      return usePractice("italian-game", line.id, line.name, line.moves, "white", true, lines);
+    }, { initialProps: 0 });
+    for (const [from, to] of [["e2", "e4"], ["g1", "f3"], ["f1", "c4"]]) {
+      act(() => { result.current.onDrop(from, to); });
+      opponentReplies();
+    }
+    act(() => { result.current.onDrop("b2", "b4"); });
+    expect(result.current.alternative?.name).toBe("Evans Gambit");
+    expect(result.current.ply).toBe(6);
+    expect(result.current.correct).toBe(3);
+    expect(result.current.wrongTick).toBe(0);
+    rerender(lines.findIndex((line) => line.id === result.current.alternative?.id));
+    expect(result.current.ply).toBe(0);
+    expect(result.current.correct).toBe(0);
+    expect(result.current.alternative).toBeNull();
     expect(readProgress(KNOWN_LINES)).toEqual({});
   });
 });
